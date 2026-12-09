@@ -1,0 +1,16 @@
+// =============================================================
+// l-container：コンテンツ幅を揃える共通の枠
+// 使う場所：各セクションの内側
+// =============================================================
+@use '../foundation' as *;
+
+.l-container {
+  width: 100%;
+  max-width: calc(#{$content-width} + #{rem(40)} * 2);
+  padding-inline: rem(20);
+  margin-inline: auto;
+
+  @include mq('md') {
+    padding-inline: rem(40);
+  }
+}

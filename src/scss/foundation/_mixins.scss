@@ -1,0 +1,21 @@
+// =============================================================
+// mixin
+// =============================================================
+@use 'sass:map';
+@use 'variables' as v;
+
+/// ブレイクポイント以上で適用する。例：@include mq('md') { ... }
+@mixin mq($key) {
+  @media (width >= map.get(v.$breakpoints, $key)) {
+    @content;
+  }
+}
+
+/// マウス操作できる端末だけ hover を適用する（スマホでの hover 残りを防ぐ）
+@mixin hover {
+  @media (any-hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}

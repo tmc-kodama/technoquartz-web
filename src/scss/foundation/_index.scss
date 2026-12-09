@@ -1,0 +1,5 @@
+// foundation の変数・関数・mixin をまとめて読み込むための入口。
+// 各ファイルの先頭で `@use '../../foundation' as *;` と書けば使える。
+@forward 'variables';
+@forward 'functions';
+@forward 'mixins';

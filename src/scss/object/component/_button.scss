@@ -1,0 +1,30 @@
+// =============================================================
+// c-button：汎用ボタン（リンク・送信ボタン共通）
+// 使う場所：各ページの「詳しく見る」、お問い合わせの送信など
+// 修飾子：--secondary（白背景）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-button {
+  display: inline-flex;
+  gap: rem(8);
+  align-items: center;
+  justify-content: center;
+  min-width: rem(240);
+  padding: rem(16) rem(32);
+  font-size: fluid(14, 16);
+  color: $color-white;
+  text-decoration: none;
+  background-color: $color-black;
+  border: 1px solid $color-black;
+  transition: opacity 0.2s;
+
+  @include hover {
+    opacity: 0.8;
+  }
+
+  &--secondary {
+    color: $color-black;
+    background-color: $color-white;
+  }
+}

@@ -1,0 +1,6 @@
+dist/
+node_modules/
+vendor/
+wp/themes/technoquartz/assets/
+package-lock.json
+*.php

@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+dist/
+wp/themes/technoquartz/assets/
+.env
+.env.*
+wp-config.php
+*.log
+.DS_Store
+.wp-env.override.json

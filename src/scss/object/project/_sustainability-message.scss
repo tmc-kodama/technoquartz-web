@@ -85,13 +85,10 @@
     }
   }
 
-  &__footer {
-    padding-top: rem(20);
+  &__back {
     margin-top: rem(30);
-    border-top: 1px solid $color-line-gray;
 
     @include mq('lg') {
-      padding-top: rem(30);
       margin-top: rem(80);
     }
   }

@@ -34,6 +34,7 @@
 @use 'object/component/dot-heading';
 @use 'object/component/more-button';
 @use 'object/component/back-link';
+@use 'object/component/back-nav';
 
 // Project
 @use 'object/project/company';
@@ -43,6 +44,7 @@
 @use 'object/project/location-detail';
 @use 'object/project/sustainability';
 @use 'object/project/sustainability-message';
+@use 'object/project/sustainability-environment';
 
 // Utility
 @use 'object/utility/visually-hidden';

@@ -25,9 +25,13 @@
 @use 'object/component/page-hero';
 @use 'object/component/section-title';
 @use 'object/component/link-card';
+@use 'object/component/sub-hero';
+@use 'object/component/data-list';
+@use 'object/component/pill-button';
 
 // Project
 @use 'object/project/company';
+@use 'object/project/company-outline';
 
 // Utility
 @use 'object/utility/visually-hidden';

@@ -85,8 +85,10 @@ export function initMegaMenu() {
     if (event.key !== 'Escape') return;
     const opened = menus.find(isOpen);
     if (opened) {
+      // フォーカスがメニュー内にあったときだけトグルへ戻す（マウスで開いただけなら移動させない）
+      const hadFocus = opened.item.contains(document.activeElement);
       setOpen(opened, false);
-      opened.toggle.focus();
+      if (hadFocus) opened.toggle.focus();
     }
   });
 

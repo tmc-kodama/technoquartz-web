@@ -9,6 +9,10 @@
     // npm run build の出力先（vite.config.js の outDir と合わせる）
     "directory": "./dist",
   },
+  // 確認用の URL（workers.dev）とバージョンごとのプレビュー URL を使う。
+  // 初期値でも有効だが、書いておかないとデプロイのたびに警告が出るため明記する
+  "workers_dev": true,
+  "preview_urls": true,
   // PR・ブランチごとのプレビューURLを有効にする（中身は本番と同じ設定で良いので空）
   "previews": {},
 }

@@ -183,13 +183,16 @@
     }
   }
 
-  // Figma ではグレーの枠のみ（地図か写真か未確定）
+  // Googleマップ（js/modules/map-embed.js が読み込む）。読み込むまではグレーの枠
   // 右の列が長くなっても正方形を保つよう、上に寄せて伸ばさない
   &__map {
     display: block;
     align-self: start;
+    width: 100%;
+    height: auto;
     aspect-ratio: 1;
     background-color: $color-placeholder;
+    border: 0;
 
     @include mq('lg') {
       grid-area: map;

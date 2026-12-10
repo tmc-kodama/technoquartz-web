@@ -19,7 +19,10 @@ $color-gradient-end: #5c5c5c; // 英字見出しのグラデーション終点�
 $color-gradient-light-end: #acacac; // 濃色背景上の英字見出し（Figma: gradation_light）
 $color-overlay-dark: rgb(34 34 34 / 50%); // 写真の上に敷く半透明の黒（経営理念のスローガン）
 $color-overlay-white: rgb(255 255 255 / 30%); // カードのラベル背景
-$color-placeholder-dark: #cacaca; // 写真の読み込み前の背景
+// ページ見出しの写真に重ねる白いグラデーション（左上ほど濃い）
+$color-hero-fade-strong: rgb(255 255 255 / 90%);
+$color-hero-fade-weak: rgb(255 255 255 / 60%);
+$color-hero-fade-none: rgb(255 255 255 / 0%);
 $shadow-panel: 0 0.625rem 1.25rem rgb(0 0 0 / 5%); // メガメニューの影
 
 // 文字

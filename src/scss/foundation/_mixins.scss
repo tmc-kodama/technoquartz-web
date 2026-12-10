@@ -32,6 +32,10 @@
 @mixin text-gradient-dark {
   color: transparent;
   background-image: linear-gradient(to bottom, v.$color-black, v.$color-gradient-end);
+
+  // Chrome 119 以前・一部の Android ブラウザは接頭辞付きが必要（無いと文字が帯状に塗りつぶされる）
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-background-clip: text;
   background-clip: text;
 }
 
@@ -48,5 +52,9 @@
 @mixin text-gradient-light {
   color: transparent;
   background-image: linear-gradient(to bottom, v.$color-white, v.$color-gradient-light-end);
+
+  // Chrome 119 以前・一部の Android ブラウザは接頭辞付きが必要（無いと文字が帯状に塗りつぶされる）
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-background-clip: text;
   background-clip: text;
 }

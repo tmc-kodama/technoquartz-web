@@ -20,8 +20,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     row-gap: rem(30);
-    width: min(100% - #{rem(40)}, $content-width);
-    margin-inline: auto;
 
     @include mq('lg') {
       grid-template-areas:
@@ -32,7 +30,6 @@
       grid-template-rows: auto auto auto 1fr;
       grid-template-columns: minmax(0, 560fr) minmax(0, 560fr);
       gap: rem(40) fluid(40, 80, 1024, 1600);
-      width: min(100% - #{rem(80)}, $content-width);
     }
   }
 
@@ -63,10 +60,10 @@
     gap: rem(20);
     font-size: fluid(14, 16);
     line-height: 2;
+  }
 
-    p {
-      margin: 0;
-    }
+  &__paragraph {
+    margin: 0;
   }
 
   &__photo {
@@ -76,16 +73,16 @@
 
     align-self: start;
     margin: 0;
-    background-color: $color-placeholder-dark;
+    background-color: $color-placeholder;
+  }
 
-    img {
-      width: 100%;
-      aspect-ratio: 335 / 431;
-      object-fit: cover;
+  &__photo-image {
+    width: 100%;
+    aspect-ratio: 335 / 431;
+    object-fit: cover;
 
-      @include mq('lg') {
-        aspect-ratio: 560 / 720;
-      }
+    @include mq('lg') {
+      aspect-ratio: 560 / 720;
     }
   }
 
@@ -138,7 +135,7 @@
     content: '';
     background: url('@/images/company/philosophy-bg.webp') no-repeat center / cover;
     opacity: 0.2;
-    filter: blur(5px);
+    filter: blur(rem(5));
   }
 
   &__inner {
@@ -147,13 +144,10 @@
     flex-direction: column;
     gap: rem(30);
     align-items: center;
-    width: min(100% - #{rem(40)}, $content-width);
-    margin-inline: auto;
     text-align: center;
 
     @include mq('lg') {
       gap: rem(60);
-      width: min(100% - #{rem(80)}, $content-width);
     }
   }
 
@@ -182,14 +176,14 @@
     margin: 0;
     font-size: fluid(14, 16);
     line-height: 2;
+  }
 
-    // SP は文節（span）ごとに改行、PC は 1 行に続けて u-br-pc の位置で改行
-    span {
-      display: block;
+  // SP は文節ごとに改行、PC は 1 行に続けて u-br-pc の位置で改行
+  &__phrase {
+    display: block;
 
-      @include mq('lg') {
-        display: inline;
-      }
+    @include mq('lg') {
+      display: inline;
     }
   }
 }
@@ -207,12 +201,9 @@
     display: flex;
     flex-direction: column;
     gap: rem(30);
-    width: min(100% - #{rem(40)}, $content-width);
-    margin-inline: auto;
 
     @include mq('lg') {
       gap: rem(60);
-      width: min(100% - #{rem(80)}, $content-width);
     }
   }
 

@@ -12,18 +12,25 @@
   text-decoration: none;
   border-radius: $radius-card;
 
+  // Safari で拡大アニメーション中に角丸が四角くなるのを防ぐ
+  isolation: isolate;
+
+  // 画像の枠。拡大した画像がラベル側にはみ出さないよう、ここで切り取る
+  &__media {
+    display: block;
+    overflow: hidden;
+    background-color: $color-placeholder;
+  }
+
   &__image {
     display: block;
     width: 100%;
     aspect-ratio: 580 / 326;
     object-fit: cover;
-    background-color: $color-placeholder;
     transition: scale 0.4s;
   }
 
   &__label {
-    position: relative;
-    z-index: 1;
     display: flex;
     gap: rem(10);
     align-items: center;

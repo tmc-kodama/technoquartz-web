@@ -23,6 +23,7 @@
 | `c-sub-hero`          | 第 3 階層ページの見出し（淡い写真＋日本語）    | なし                               | `src/scss/object/component/_sub-hero.scss`      |
 | `c-data-list`         | 項目名と内容の一覧（会社概要の表など、`<dl>`） | なし                               | `src/scss/object/component/_data-list.scss`     |
 | `c-pill-button`       | 白い角丸ボタン（文字＋黒丸アイコン）           | `--download`                       | `src/scss/object/component/_pill-button.scss`   |
+| `c-heading`           | 日本語だけのセクション見出し（中央揃え）       | なし                               | `src/scss/object/component/_heading.scss`       |
 | `u-br-pc` / `u-br-sp` | PC だけ／SP だけ改行                           | なし                               | `src/scss/object/utility/_br.scss`              |
 | `u-skip-link`         | 「本文へ移動」リンク                           | なし                               | `src/scss/object/utility/_skip-link.scss`       |
 

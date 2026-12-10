@@ -1,0 +1,15 @@
+// =============================================================
+// c-heading：日本語だけのセクション見出し（中央揃え）
+// 使う場所：役員紹介の「取締役・監査役」など、英字の無い h2
+// Figma：H2（PC 40px / SP 28px）
+// 英字付きの見出しは c-section-title を使う
+// =============================================================
+@use '../../foundation' as *;
+
+.c-heading {
+  margin: 0;
+  font-size: fluid(28, 40);
+  font-weight: $font-weight-medium;
+  line-height: 1.5;
+  text-align: center;
+}

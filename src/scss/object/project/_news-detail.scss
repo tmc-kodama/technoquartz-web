@@ -1,0 +1,58 @@
+// =============================================================
+// p-news-article：ニュース詳細（/news/〇〇/）
+// Figma：ニュース詳細_pc 759:12620 / _sp 778:28690
+// 見出し（日付・分類・タイトル）→ 本文（c-post-body）→ 前後の記事（c-pager）
+// =============================================================
+@use '../../foundation' as *;
+
+.p-news-article {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  // 本文は読みやすい幅に絞る（Figma：960px）
+  &__inner {
+    display: grid;
+    gap: rem(40);
+    max-width: calc(#{rem(960)} + #{rem(40)} * 2); // l-container の左右の余白を足す
+  }
+
+  &__head {
+    display: grid;
+    gap: rem(16);
+    padding-bottom: rem(30);
+    border-bottom: 1px solid $color-black;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(12);
+    align-items: center;
+    margin: 0;
+  }
+
+  &__date {
+    font-family: $font-family-en;
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(24, 32);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // 記事画像が未支給のときのグレーの枠（Figma：DS/PhotoPlaceholder）
+  &__placeholder {
+    aspect-ratio: 16 / 9;
+    background-color: $color-placeholder;
+  }
+}

@@ -1,0 +1,71 @@
+// =============================================================
+// c-post-body：記事の本文（WordPress の本文エディターで入力した HTML）
+// 使う場所：ニュース詳細の本文
+// Figma：ニュース詳細 Body（PC 759:12629 / SP 778:28711）
+// 本文は管理画面で入力されるため、要素にクラスを付けられない。中のタグ（p・h2・ul・img）に直接スタイルを当てる
+// 記事タイトルが h1 なので、本文の小見出しは h2（Figma のレイヤー名は H3）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-post-body {
+  display: grid;
+  gap: rem(24);
+  font-size: rem(16);
+  line-height: 2;
+
+  > * {
+    margin: 0;
+  }
+
+  // 小見出し：左に赤い縦線（Figma：H3）
+  // 中に <strong> などが入っても崩れないよう、縦線は絶対配置にして文字は通常の流れのままにする
+  h2 {
+    position: relative;
+    padding-top: rem(16);
+    padding-left: rem(18);
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+
+    &::before {
+      position: absolute;
+      top: calc(#{rem(16)} + 0.15em);
+      left: 0;
+      width: rem(4);
+      height: 1.2em;
+      content: '';
+      background-color: $color-red;
+    }
+  }
+
+  // 箇条書き：白い箱に黒い点（Figma：List）。点はブラウザ標準の印（::marker）を使い、読み上げでもリストと伝わるようにする
+  ul,
+  ol {
+    display: grid;
+    gap: rem(10);
+    padding: rem(24) rem(20) rem(24) rem(38);
+    line-height: 1.9;
+    background-color: $color-white;
+
+    @include mq('lg') {
+      padding-inline: rem(48) rem(30);
+    }
+  }
+
+  // 入れ子のリストは白い箱にしない
+  li ul,
+  li ol {
+    padding: rem(10) 0 0 rem(18);
+    background-color: transparent;
+  }
+
+  li::marker {
+    color: $color-black;
+  }
+
+  // 画像は元の大きさを上限に、本文の幅に収める（管理画面で選んだサイズを生かす）
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}

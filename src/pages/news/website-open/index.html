@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ウェブサイトを公開しました。｜ニュース｜テクノクオーツ株式会社</title>
+    <meta
+      name="description"
+      content="テクノクオーツ株式会社のウェブサイトを公開しました。事業内容や当社の特長、実績などをご紹介しています。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body>
+    <!-- ニュース詳細（Figma: ニュース詳細_pc 759:12620 / _sp 778:28690） -->
+    <!-- 記事のサンプル。WordPress では投稿のテンプレート（single.php）になり、本文は管理画面で入力する -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し（カテゴリー名。このページの h1 は記事のタイトル） -->
+      <div class="c-sub-hero">
+        <img
+          class="c-sub-hero__image"
+          src="@/images/common/sub-hero/default.webp"
+          alt=""
+          width="1000"
+          height="667"
+          fetchpriority="high"
+        />
+        <div class="l-container c-sub-hero__container">
+          <p class="c-sub-hero__title">ニュース</p>
+        </div>
+      </div>
+
+      <article class="p-news-article">
+        <div class="l-container p-news-article__inner">
+          <header class="p-news-article__head">
+            <p class="p-news-article__meta">
+              <time class="p-news-article__date" datetime="2026-09-01">2026.09.01</time>
+              <span class="c-tag">お知らせ</span>
+            </p>
+            <h1 class="p-news-article__title">ウェブサイトを公開しました。</h1>
+          </header>
+
+          <!-- ここから本文（WordPress では the_content() で出力） -->
+          <div class="c-post-body">
+            <p>
+              このたび、テクノクオーツ株式会社のウェブサイトを公開しました。<br />
+              事業内容や当社の特長、実績などをご紹介しています。
+            </p>
+            <!-- 記事画像は未支給のためグレーの枠を置いている（Figma でも「記事画像（任意）」） -->
+            <div class="p-news-article__placeholder"></div>
+            <h2>本サイトでご覧いただける情報</h2>
+            <ul>
+              <li>事業・サービスのご紹介</li>
+              <li>当社が選ばれる理由</li>
+              <li>実績・事例のご紹介</li>
+            </ul>
+            <p>今後とも、どうぞよろしくお願いいたします。</p>
+          </div>
+
+          <!-- 前後の記事と一覧への移動。次の記事が無いため NEXT は置いていない。PREV の記事は未作成のため href は仮（#） -->
+          <nav class="c-pager c-pager--list-full-sp" aria-label="前後の記事">
+            <a class="c-pager__link c-pager__link--prev" href="#">
+              <span class="c-pager__label" lang="en"><span aria-hidden="true">← </span>PREV</span>
+              試作支援に関するご相談を受け付けています。
+            </a>
+            <a class="c-pager__list" href="/news/">ニュース一覧へ戻る</a>
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/news/">ニュース</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">ウェブサイトを公開しました。</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

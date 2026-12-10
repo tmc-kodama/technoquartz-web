@@ -1,0 +1,108 @@
+// =============================================================
+// c-news-list：ニュースの一覧（日付・分類・タイトル・リンクの種類）
+// 使う場所：ニュース一覧（トップページの新着にも使える想定）
+// Figma：News List / Row（PC 759:12391 / SP 778:28506）
+// リンクの種類は __link の修飾子で切り替える
+//   --article  記事ページ（矢印）
+//   --pdf      PDF（「PDF」の黒いラベル＋容量、ダウンロードの矢印）
+//   --external 外部サイト（「外部サイト」の文字、別ウィンドウのアイコン）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-news-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid $color-black;
+
+  &__link {
+    display: grid;
+    gap: rem(20);
+    justify-items: start;
+    padding: rem(30) rem(10);
+    text-decoration: none;
+    border-bottom: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      grid-template-columns: rem(90) auto minmax(0, 1fr) rem(170);
+      column-gap: rem(30);
+      align-items: center;
+    }
+  }
+
+  &__date {
+    font-family: $font-family-en;
+    font-size: 1rem;
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  // 分類のラベル（c-tag）の幅を揃える
+  &__tag {
+    min-width: rem(120);
+    text-align: center;
+  }
+
+  &__title {
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // リンクの種類（丸アイコンと補足）。幅 170px の中で右寄せ。SP も Figma どおり行の左側に置く
+  &__type {
+    display: flex;
+    gap: rem(12);
+    align-items: center;
+    justify-content: flex-end;
+    width: rem(170);
+
+    &::after {
+      transition: translate $duration-base;
+    }
+  }
+
+  // マウスを乗せたとき・キーボードで選んだとき、丸アイコンを少し右へ動かす
+  // （hover は mixin と同じく、マウスで操作できる端末だけに限る）
+  &__link:focus-visible &__type::after {
+    translate: rem(3) 0;
+  }
+
+  @media (any-hover: hover) {
+    &__link:hover &__type::after {
+      translate: rem(3) 0;
+    }
+  }
+
+  &__link--article &__type::after {
+    @include icon-circle('@/images/icons/arrow-line.svg', 14);
+  }
+
+  &__link--pdf &__type::after {
+    @include icon-circle('@/images/icons/download-line.svg', 12);
+  }
+
+  &__link--external &__type::after {
+    @include icon-circle('@/images/icons/external.svg', 14);
+  }
+
+  // 「PDF」の黒いラベル
+  &__badge {
+    padding: rem(3) rem(10);
+    font-family: $font-family-en;
+    font-size: rem(12);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-white;
+    background-color: $color-black;
+    border-radius: rem(2);
+  }
+
+  // 容量・「外部サイト」などの小さな補足
+  &__note {
+    font-size: rem(12);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+}

@@ -18,55 +18,54 @@
   }
 
   // 小見出し：左に赤い縦線（Figma：H3）
+  // 中に <strong> などが入っても崩れないよう、縦線は絶対配置にして文字は通常の流れのままにする
   h2 {
-    display: flex;
-    gap: rem(14);
+    position: relative;
     padding-top: rem(16);
+    padding-left: rem(18);
     font-size: fluid(18, 22);
     font-weight: $font-weight-medium;
     line-height: 1.5;
 
     &::before {
-      flex-shrink: 0;
+      position: absolute;
+      top: calc(#{rem(16)} + 0.15em);
+      left: 0;
       width: rem(4);
       height: 1.2em;
-      margin-top: 0.15em;
       content: '';
       background-color: $color-red;
     }
   }
 
-  // 箇条書き：白い箱に黒い点（Figma：List）
-  ul {
+  // 箇条書き：白い箱に黒い点（Figma：List）。点はブラウザ標準の印（::marker）を使い、読み上げでもリストと伝わるようにする
+  ul,
+  ol {
     display: grid;
     gap: rem(10);
-    padding: rem(24) rem(20);
-    list-style: none;
+    padding: rem(24) rem(20) rem(24) rem(38);
+    line-height: 1.9;
     background-color: $color-white;
 
     @include mq('lg') {
-      padding-inline: rem(30);
+      padding-inline: rem(48) rem(30);
     }
   }
 
-  li {
-    display: flex;
-    gap: rem(12);
-    line-height: 1.9;
-
-    &::before {
-      flex-shrink: 0;
-      width: rem(6);
-      height: rem(6);
-      margin-top: 0.75em;
-      content: '';
-      background-color: $color-black;
-      border-radius: 50%;
-    }
+  // 入れ子のリストは白い箱にしない
+  li ul,
+  li ol {
+    padding: rem(10) 0 0 rem(18);
+    background-color: transparent;
   }
 
+  li::marker {
+    color: $color-black;
+  }
+
+  // 画像は元の大きさを上限に、本文の幅に収める（管理画面で選んだサイズを生かす）
   img {
-    width: 100%;
+    max-width: 100%;
     height: auto;
   }
 }

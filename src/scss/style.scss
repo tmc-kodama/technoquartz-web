@@ -38,6 +38,7 @@
 @use 'object/component/arrow-card';
 @use 'object/component/tag';
 @use 'object/component/file-list';
+@use 'object/component/file-card';
 
 // Project
 @use 'object/project/company';
@@ -58,6 +59,7 @@
 // IR
 @use 'object/project/ir';
 @use 'object/project/ir-announcement';
+@use 'object/project/ir-library';
 
 // Utility
 @use 'object/utility/visually-hidden';

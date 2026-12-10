@@ -33,6 +33,7 @@
 | `c-arrow-card`        | 白い帯のリンク（文字＋枠線の丸矢印）                                  | なし                               | `src/scss/object/component/_arrow-card.scss`    |
 | `c-tag`               | 分類の小さな枠付きラベル（「寄付」など）                              | なし                               | `src/scss/object/component/_tag.scss`           |
 | `c-file-list`         | 日付＋タイトルの PDF リンク一覧（決算公告など）                       | なし                               | `src/scss/object/component/_file-list.scss`     |
+| `c-file-card`         | 白い四角の PDF リンク（事業報告書・決算短信）                         | `--compact`                        | `src/scss/object/component/_file-card.scss`     |
 | `u-br-pc` / `u-br-sp` | PC だけ／SP だけ改行                                                  | なし                               | `src/scss/object/utility/_br.scss`              |
 | `u-skip-link`         | 「本文へ移動」リンク                                                  | なし                               | `src/scss/object/utility/_skip-link.scss`       |
 

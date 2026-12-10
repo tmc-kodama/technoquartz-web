@@ -2,6 +2,7 @@
 // c-data-list：項目名と内容を左右に並べる一覧（<dl>）
 // 使う場所：会社概要、拠点の所在地・連絡先など
 // Figma：会社概要の表（PC 756:12214 / SP 756:12315）
+// 修飾子：--narrow（PC の項目名の幅を 80px にする。拠点カードなど項目名が短く、横幅が狭い所）
 // 項目名の下線は黒、内容の下線はグレー。どちらも行の下端に揃える
 // =============================================================
 @use '../../foundation' as *;
@@ -46,5 +47,11 @@
 
   &__desc {
     border-bottom: 1px solid $color-line-gray;
+  }
+
+  &--narrow &__row {
+    @include mq('lg') {
+      grid-template-columns: rem(80) minmax(0, 1fr);
+    }
   }
 }

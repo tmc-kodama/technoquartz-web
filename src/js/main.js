@@ -11,7 +11,9 @@ import '../scss/style.scss';
 import { initDrawer } from './modules/drawer.js';
 import { initMegaMenu } from './modules/mega-menu.js';
 import { initAccordion } from './modules/accordion.js';
+import { initMapEmbed } from './modules/map-embed.js';
 
 initDrawer();
 initMegaMenu();
 initAccordion();
+initMapEmbed();

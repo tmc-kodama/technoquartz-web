@@ -45,7 +45,7 @@
     padding-block: rem(30);
     border-bottom: 1px solid $color-line-gray;
 
-    // PC は番号を左にはみ出させ、見出し・本文を右に揃える（番号の幅 36px ＋間隔 30px）
+    // PC は番号を左に置き、見出し・本文を右に揃える（番号の幅 36px ＋間隔 30px。__num の文字サイズを変えたらここも直す）
     @include mq('lg') {
       padding: rem(40) 0 rem(40) rem(66);
     }
@@ -91,11 +91,11 @@
     line-height: 1.9;
     color: $color-dark-gray;
     list-style-type: disc; // <ol> の中の <ul> はブラウザ標準だと白丸になるため、黒丸に揃える
+  }
 
-    li::marker {
-      font-size: 0.8em;
-      color: $color-black;
-    }
+  &__note::marker {
+    font-size: 0.8em;
+    color: $color-black;
   }
 
   // お問い合わせの案内（グレーの箱）

@@ -1,0 +1,565 @@
+// =============================================================
+// p-service-*：事業紹介の下層 5 ページで共通の部品
+// 使う場所：石英ガラス・結晶シリコンとは／洗浄サービス／耐プラズマ表面処理／
+//           フッ素樹脂コーティング／各種分析・評価（/business/ の下）
+// Figma：事業紹介_各ページ（PC のみ。SP デザインは無いため、PC をもとに 1 列に積んでいる）
+// 5 ページとも同じデザインシステム（導入・活用分野・特長・カード一覧・関連コンテンツ）で
+// 組まれているため、ページごとに Block を分けず共通にしている
+// 写真・アイコンは未支給のため、グレーの枠・空の丸で表示している
+// =============================================================
+@use '../../foundation' as *;
+
+// -------------------------------------------------------------
+// 導入（英字見出し・キャッチ・本文・写真）
+// -------------------------------------------------------------
+.p-service-intro {
+  padding-block: fluid(80, 150);
+  background-color: $color-light-gray;
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+    align-items: center;
+
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 1fr) rem(560);
+      gap: rem(80);
+    }
+  }
+
+  &__text {
+    display: grid;
+    gap: rem(30);
+
+    @include mq('lg') {
+      gap: rem(40);
+    }
+  }
+
+  &__catch {
+    font-size: fluid(24, 36);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+  }
+
+  &__body {
+    font-size: fluid(15, 16);
+    font-weight: $font-weight-medium;
+    line-height: 2;
+  }
+
+  &__photo {
+    display: block;
+    aspect-ratio: 1;
+    background-color: $color-placeholder;
+  }
+}
+
+// -------------------------------------------------------------
+// ページ内リンク（石英ガラス・結晶シリコンとは のみ）
+// -------------------------------------------------------------
+.p-service-anchors {
+  padding-bottom: fluid(60, 100);
+  background-color: $color-light-gray;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(12);
+    justify-content: center;
+
+    @include mq('lg') {
+      gap: rem(16);
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    gap: rem(20);
+    align-items: center;
+    padding: rem(12) rem(22) rem(12) rem(24);
+    font-size: fluid(14, 15);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-decoration: none;
+    background-color: $color-white;
+    border: 1px solid $color-black;
+    border-radius: rem(30);
+    transition: background-color $duration-base;
+
+    @include mq('lg') {
+      padding: rem(16) rem(28) rem(16) rem(32);
+    }
+
+    @include hover {
+      background-color: $color-light-gray1;
+    }
+
+    &::after {
+      flex-shrink: 0;
+      width: rem(8);
+      height: rem(14);
+      content: '';
+      background-color: currentcolor;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-mask: url('@/images/icons/arrow-line-down.svg') no-repeat center / contain;
+      mask: url('@/images/icons/arrow-line-down.svg') no-repeat center / contain;
+    }
+  }
+}
+
+// -------------------------------------------------------------
+// セクション（背景色は修飾子で切り替え）
+// -------------------------------------------------------------
+.p-service-section {
+  padding-block: fluid(80, 150);
+
+  &--light {
+    background-color: $color-light-gray;
+  }
+
+  &--gray {
+    background-color: $color-light-gray1;
+  }
+
+  &--dark {
+    color: $color-white;
+    background-color: $color-dark-gray;
+  }
+
+  &__inner {
+    display: grid;
+    gap: fluid(40, 60);
+  }
+
+  // 小見出し（p-service-sub）を含むセクションは区切り線の前後を広く取る
+  &__inner:has(> .p-service-sub) {
+    gap: fluid(48, 80);
+  }
+
+  &__head {
+    display: grid;
+    gap: rem(30);
+  }
+
+  &__lead {
+    font-size: fluid(15, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      text-align: center;
+    }
+  }
+
+  &__divider {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid $color-line-gray;
+  }
+}
+
+// -------------------------------------------------------------
+// 小見出しのまとまり（石英ガラスとは、石英ガラスの加工 など）
+// -------------------------------------------------------------
+.p-service-sub {
+  display: grid;
+  gap: rem(30);
+  scroll-margin-top: rem(100);
+
+  @include mq('lg') {
+    gap: rem(40);
+  }
+
+  &__title {
+    display: flex;
+    gap: rem(16);
+    align-items: center;
+    font-size: fluid(22, 28);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+
+    // 左の縦棒（Figma: 4 × 30 の黒い帯）
+    &::before {
+      flex-shrink: 0;
+      width: rem(4);
+      height: fluid(24, 30);
+      content: '';
+      background-color: $color-black;
+    }
+  }
+
+  &__lead {
+    font-size: fluid(15, 16);
+    line-height: 2;
+  }
+
+  &__group {
+    display: grid;
+    gap: rem(24);
+  }
+}
+
+// -------------------------------------------------------------
+// カード一覧
+// -------------------------------------------------------------
+.p-service-grid {
+  display: grid;
+  gap: rem(24);
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &--4 {
+    @include mq('lg') {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &--3 {
+    @include mq('lg') {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.p-service-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $color-white;
+
+  &__photo {
+    display: block;
+    aspect-ratio: 282 / 200;
+    background-color: $color-placeholder;
+
+    &--wide {
+      aspect-ratio: 373 / 246;
+    }
+
+    &--low {
+      aspect-ratio: 282 / 180;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    gap: rem(12);
+    align-items: flex-start;
+    padding: rem(22) rem(22) rem(26);
+
+    @include mq('lg') {
+      padding: rem(26) rem(26) rem(30);
+    }
+  }
+
+  &--plain &__body {
+    @include mq('lg') {
+      padding: rem(32);
+    }
+  }
+
+  // 番号＋縦線＋名前
+  &__head {
+    display: flex;
+    gap: rem(14);
+    align-items: center;
+  }
+
+  &__num {
+    display: flex;
+    flex-shrink: 0;
+    gap: rem(14);
+    align-items: center;
+    font-family: $font-family-en;
+    font-size: fluid(36, 44);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+
+    &::after {
+      width: 1px;
+      height: rem(36);
+      content: '';
+      background-color: $color-black;
+    }
+  }
+
+  &__title {
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    font-size: rem(15);
+    line-height: 1.8;
+  }
+
+  // 素材などのタグは下端に揃える
+  .c-tag {
+    margin-top: auto;
+  }
+}
+
+// -------------------------------------------------------------
+// 活用分野（濃色背景・3 列）
+// -------------------------------------------------------------
+.p-service-fields {
+  display: grid;
+  border-block: 1px solid $color-white-line-strong;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: rem(20);
+    align-items: center;
+    padding: rem(40) rem(20);
+    text-align: center;
+
+    @include mq('lg') {
+      gap: rem(24);
+      padding: rem(56) rem(40);
+    }
+
+    & + & {
+      border-top: 1px solid $color-white-line-strong;
+
+      @include mq('lg') {
+        border-top: 0;
+        border-left: 1px solid $color-white-line-strong;
+      }
+    }
+  }
+
+  &__icon {
+    width: fluid(96, 120);
+    aspect-ratio: 1;
+    background-color: $color-overlay-white-faint;
+    border: 1px solid $color-overlay-white-half;
+    border-radius: 50%;
+  }
+
+  &__title {
+    font-size: fluid(20, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    font-size: rem(15);
+    line-height: 1.9;
+    color: $color-line-light;
+    text-align: left;
+  }
+}
+
+// -------------------------------------------------------------
+// 特長（写真と文章を交互に左右に置く）
+// -------------------------------------------------------------
+.p-service-points {
+  display: grid;
+  gap: fluid(48, 60);
+
+  &__item {
+    display: grid;
+    gap: rem(24);
+    align-items: center;
+
+    @include mq('lg') {
+      grid-template-columns: rem(520) minmax(0, 1fr);
+      gap: rem(60);
+    }
+  }
+
+  // 偶数番目は写真を右に置く
+  &__item:nth-child(even) &__photo {
+    @include mq('lg') {
+      order: 1;
+    }
+  }
+
+  &__item:nth-child(even) {
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 1fr) rem(520);
+    }
+  }
+
+  &__photo {
+    display: block;
+    aspect-ratio: 520 / 340;
+    background-color: $color-placeholder;
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(16);
+
+    @include mq('lg') {
+      gap: rem(20);
+    }
+  }
+
+  &__label {
+    display: flex;
+    gap: rem(10);
+    align-items: baseline;
+    font-family: $font-family-en;
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-medium;
+    line-height: 1;
+  }
+
+  &__label-num {
+    font-size: fluid(44, 56);
+    font-weight: $font-weight-semibold;
+  }
+
+  &__title {
+    font-size: fluid(22, 28);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+  }
+
+  &__text {
+    font-size: fluid(15, 16);
+    line-height: 2;
+  }
+}
+
+// -------------------------------------------------------------
+// 技術資料のダウンロード（耐プラズマ表面処理）
+// -------------------------------------------------------------
+.p-service-document {
+  display: grid;
+  gap: rem(24);
+  padding: rem(28) rem(24);
+  background-color: $color-white;
+  border-radius: rem(10);
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: rem(40);
+    align-items: center;
+    padding: rem(36) rem(40);
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(8);
+  }
+
+  &__en {
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    color: $color-red;
+    letter-spacing: 0.1em;
+  }
+
+  &__title {
+    font-size: fluid(20, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    font-size: rem(15);
+    line-height: 1.8;
+  }
+
+  &__button {
+    display: inline-flex;
+    gap: rem(16);
+    align-items: center;
+    justify-content: center;
+    padding: rem(18) rem(32);
+    font-size: fluid(15, 16);
+    font-weight: $font-weight-medium;
+    color: $color-white;
+    text-decoration: none;
+    background-color: $color-black;
+    border-radius: rem(40);
+    transition: background-color $duration-base;
+
+    @include mq('lg') {
+      padding: rem(20) rem(36);
+    }
+
+    @include hover {
+      background-color: $color-dark-gray;
+    }
+
+    &::after {
+      flex-shrink: 0;
+      width: rem(14);
+      height: rem(14);
+      content: '';
+      background-color: currentcolor;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-mask: url('@/images/icons/download-line.svg') no-repeat center / contain;
+      mask: url('@/images/icons/download-line.svg') no-repeat center / contain;
+    }
+  }
+}
+
+// -------------------------------------------------------------
+// 関連コンテンツ（写真＋名前のカード 3 枚）
+// -------------------------------------------------------------
+.p-service-related {
+  display: grid;
+  gap: rem(24);
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(40);
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    text-decoration: none;
+    background-color: $color-white;
+    border-radius: rem(10);
+  }
+
+  &__photo {
+    display: block;
+    aspect-ratio: 373 / 240;
+    background-color: $color-placeholder;
+    transition: opacity $duration-base;
+  }
+
+  @media (any-hover: hover) {
+    &__card:hover &__photo {
+      opacity: 0.8;
+    }
+  }
+
+  &__label {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    justify-content: space-between;
+    padding: rem(20);
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+
+    &::after {
+      @include icon-circle('@/images/icons/arrow-line.svg', 14);
+    }
+  }
+}

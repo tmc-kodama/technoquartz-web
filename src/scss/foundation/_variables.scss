@@ -28,6 +28,9 @@ $color-layer-buffer: #d9d9d9;
 $color-layer-quartz: #e8eef5;
 $color-white: #fff;
 $color-white-line: rgb(255 255 255 / 10%); // 濃色背景上の区切り線
+$color-white-line-strong: rgb(
+  255 255 255 / 25%
+); // 濃色背景上のはっきりした区切り線（事業紹介の活用分野）
 $color-red: #fb1730;
 $color-navy: #20222a; // Figma: 20222A
 $color-gradient-end: #5c5c5c; // 英字見出しのグラデーション終点（Figma: gradation_dark）

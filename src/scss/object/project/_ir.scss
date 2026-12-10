@@ -1,0 +1,113 @@
+// =============================================================
+// p-ir-*：IRトップ（/ir/）
+// Figma：IR_トップ（PC 759:13092 / SP 778:27045）
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- イントロ（中央揃えの前書き） ----
+.p-ir-intro {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(120);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(18, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+    text-align: center;
+  }
+}
+
+// ---- IR 情報（下層ページへのカード） ----
+.p-ir-menu {
+  padding-block: rem(80);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  &__list {
+    display: grid;
+    gap: rem(20);
+    padding: 0;
+    margin: rem(40) 0 0;
+
+    @include mq('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq('lg') {
+      gap: rem(40);
+      margin-top: rem(60);
+    }
+  }
+
+  &__item {
+    display: flex;
+  }
+}
+
+// 写真＋タイトル（右に枠線の丸矢印）＋説明
+.p-ir-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-decoration: none;
+  background-color: $color-white;
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: fluid(133, 230);
+    object-fit: cover;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: rem(14) rem(16);
+    align-items: center;
+    padding: rem(28) rem(30) rem(34);
+
+    // 枠線の丸の中に右矢印（c-arrow-card と同じ見た目）
+    &::after {
+      grid-row: 1;
+      grid-column: 2;
+      width: rem(36);
+      height: rem(36);
+      content: '';
+      background: url('@/images/icons/arrow-line.svg') no-repeat center / rem(14) auto;
+      border: 1px solid $color-black;
+      border-radius: 50%;
+      transition: translate $duration-base;
+    }
+  }
+
+  &__title {
+    grid-row: 1;
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    grid-column: 1 / -1;
+    font-size: rem(15);
+    line-height: 1.8;
+  }
+
+  @include hover {
+    .p-ir-card__body::after {
+      translate: rem(3) 0;
+    }
+  }
+
+  &:focus-visible .p-ir-card__body::after {
+    translate: rem(3) 0;
+  }
+}

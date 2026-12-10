@@ -3,6 +3,7 @@
 // 使う場所：会社概要、拠点の所在地・連絡先など
 // Figma：会社概要の表（PC 756:12214 / SP 756:12315）
 // 修飾子：--narrow（PC の項目名の幅を 80px にする。拠点カードなど項目名が短く、横幅が狭い所）
+//         --stack-sp（SP で項目名と内容を縦に積む。内容が長い所。品質方針の認証情報など）
 // 項目名の下線は黒、内容の下線はグレー。どちらも行の下端に揃える
 // =============================================================
 @use '../../foundation' as *;
@@ -52,6 +53,20 @@
   &--narrow &__row {
     @include mq('lg') {
       grid-template-columns: rem(80) minmax(0, 1fr);
+    }
+  }
+
+  // SP は項目名の下に内容を置き、内容を 20px 字下げする（Figma：品質方針 SP 774:27204）
+  &--stack-sp &__row {
+    @include mq-down('lg') {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &--stack-sp &__desc {
+    @include mq-down('lg') {
+      padding-top: rem(15);
+      padding-left: rem(20);
     }
   }
 }

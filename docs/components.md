@@ -21,7 +21,7 @@
 | `c-section-title`     | セクション見出し（英字＋日本語）               | `--center` `--center-pc` `--light` | `src/scss/object/component/_section-title.scss` |
 | `c-link-card`         | 写真＋ラベルの大きなリンクカード               | なし                               | `src/scss/object/component/_link-card.scss`     |
 | `c-sub-hero`          | 第 3 階層ページの見出し（淡い写真＋日本語）    | なし                               | `src/scss/object/component/_sub-hero.scss`      |
-| `c-data-list`         | 項目名と内容の一覧（会社概要の表など、`<dl>`） | `--narrow`                         | `src/scss/object/component/_data-list.scss`     |
+| `c-data-list`         | 項目名と内容の一覧（会社概要の表など、`<dl>`） | `--narrow` `--stack-sp`            | `src/scss/object/component/_data-list.scss`     |
 | `c-pill-button`       | 白い角丸ボタン（文字＋黒丸アイコン）           | `--download` `--small`             | `src/scss/object/component/_pill-button.scss`   |
 | `c-heading`           | 日本語だけのセクション見出し（中央揃え）       | なし                               | `src/scss/object/component/_heading.scss`       |
 | `c-anchor-nav`        | ページ内リンク（セクションへ移動）             | なし                               | `src/scss/object/component/_anchor-nav.scss`    |
@@ -30,6 +30,7 @@
 | `c-more-button`       | 「VIEW MORE」の角丸ボタン（英字）              | `--light`                          | `src/scss/object/component/_more-button.scss`   |
 | `c-back-link`         | 「〇〇トップへ」の戻るリンク（左向き山括弧）   | なし                               | `src/scss/object/component/_back-link.scss`     |
 | `c-back-nav`          | ページ末尾の戻るリンクの帯（上に区切り線）     | なし                               | `src/scss/object/component/_back-nav.scss`      |
+| `c-arrow-card`        | 白い帯のリンク（文字＋枠線の丸矢印）           | なし                               | `src/scss/object/component/_arrow-card.scss`    |
 | `u-br-pc` / `u-br-sp` | PC だけ／SP だけ改行                           | なし                               | `src/scss/object/utility/_br.scss`              |
 | `u-skip-link`         | 「本文へ移動」リンク                           | なし                               | `src/scss/object/utility/_skip-link.scss`       |
 

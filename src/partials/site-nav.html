@@ -1,0 +1,129 @@
+<!--
+  サイト全体のメニュー（Figma: footer_pc のリンク群 / footer_sp の menu）
+  フッターと SP ドロワーの両方で使う。
+  - 1280px 以上（フッター）：4 列に並べ、下層リンクを常に表示
+  - それ未満：1 列。＋ボタンで下層リンクを開閉（js/modules/accordion.js）
+  リンクを追加・変更するときはこのファイルだけを直せばよい。
+  WordPress 化：wp_nav_menu() の「フッターナビ」に置き換える。
+-->
+<div class="c-site-nav">
+  <ul class="c-site-nav__column" role="list">
+    <li class="c-site-nav__item">
+      <a class="c-site-nav__link" href="/about/">テクノクオーツを知る</a>
+    </li>
+    <li class="c-site-nav__item">
+      <a class="c-site-nav__link" href="/research/">研究・開発</a>
+    </li>
+    <li class="c-site-nav__item js-accordion">
+      <div class="c-site-nav__head">
+        <a class="c-site-nav__link" href="/business/">事業紹介</a>
+        <button class="c-site-nav__toggle js-accordion-toggle" type="button" aria-expanded="false">
+          <span class="u-visually-hidden">事業紹介の下層メニュー</span>
+        </button>
+      </div>
+      <ul class="c-site-nav__sub js-accordion-panel" role="list">
+        <li>
+          <a class="c-site-nav__sub-link" href="/business/quartz-silicon/"
+            >石英ガラス・結晶シリコンとは</a
+          >
+        </li>
+        <li><a class="c-site-nav__sub-link" href="/business/cleaning/">洗浄サービス</a></li>
+        <li>
+          <a class="c-site-nav__sub-link" href="/business/plasma-resistant/">耐プラズマ表面処理</a>
+        </li>
+        <li>
+          <a class="c-site-nav__sub-link" href="/business/fluororesin-coating/"
+            >フッ素樹脂コーティング</a
+          >
+        </li>
+        <li><a class="c-site-nav__sub-link" href="/business/analysis/">各種分析・評価</a></li>
+      </ul>
+    </li>
+  </ul>
+  <ul class="c-site-nav__column" role="list">
+    <li class="c-site-nav__item js-accordion">
+      <div class="c-site-nav__head">
+        <a class="c-site-nav__link" href="/company/">企業情報</a>
+        <button class="c-site-nav__toggle js-accordion-toggle" type="button" aria-expanded="false">
+          <span class="u-visually-hidden">企業情報の下層メニュー</span>
+        </button>
+      </div>
+      <ul class="c-site-nav__sub js-accordion-panel" role="list">
+        <li><a class="c-site-nav__sub-link" href="/company/outline/">会社概要</a></li>
+        <li><a class="c-site-nav__sub-link" href="/company/officers/">役員紹介</a></li>
+        <li><a class="c-site-nav__sub-link" href="/company/history/">テクノクオーツの歩み</a></li>
+        <li><a class="c-site-nav__sub-link" href="/company/locations/">拠点情報</a></li>
+      </ul>
+    </li>
+  </ul>
+  <ul class="c-site-nav__column" role="list">
+    <li class="c-site-nav__item js-accordion">
+      <div class="c-site-nav__head">
+        <a class="c-site-nav__link" href="/sustainability/">サステナビリティ</a>
+        <button class="c-site-nav__toggle js-accordion-toggle" type="button" aria-expanded="false">
+          <span class="u-visually-hidden">サステナビリティの下層メニュー</span>
+        </button>
+      </div>
+      <ul class="c-site-nav__sub js-accordion-panel" role="list">
+        <li>
+          <a class="c-site-nav__sub-link" href="/sustainability/message/">トップメッセージ</a>
+        </li>
+        <li><a class="c-site-nav__sub-link" href="/sustainability/environment/">環境</a></li>
+        <li>
+          <a class="c-site-nav__sub-link" href="/sustainability/childcare/">子育てへの支援</a>
+        </li>
+        <li><a class="c-site-nav__sub-link" href="/sustainability/women/">女性の活躍推進</a></li>
+        <li>
+          <a class="c-site-nav__sub-link" href="/sustainability/health/"
+            >社員の健康・働きやすさへの支援</a
+          >
+        </li>
+        <li><a class="c-site-nav__sub-link" href="/sustainability/community/">地域貢献一覧</a></li>
+        <li>
+          <a class="c-site-nav__sub-link" href="/sustainability/governance/"
+            >コーポレートガバナンス</a
+          >
+        </li>
+        <li>
+          <a class="c-site-nav__sub-link" href="/sustainability/compliance/">コンプライアンス</a>
+        </li>
+        <li>
+          <a class="c-site-nav__sub-link" href="/sustainability/risk-management/"
+            >リスクマネジメント</a
+          >
+        </li>
+        <li><a class="c-site-nav__sub-link" href="/sustainability/policy/">各種方針</a></li>
+      </ul>
+    </li>
+  </ul>
+  <ul class="c-site-nav__column" role="list">
+    <li class="c-site-nav__item">
+      <a class="c-site-nav__link" href="/sustainability/sdgs/">SDGsへの取組</a>
+    </li>
+    <li class="c-site-nav__item">
+      <a class="c-site-nav__link" href="/news/">ニュース</a>
+    </li>
+    <li class="c-site-nav__item">
+      <a class="c-site-nav__link" href="/media/">メディア掲載情報</a>
+    </li>
+    <li class="c-site-nav__item js-accordion">
+      <div class="c-site-nav__head">
+        <a class="c-site-nav__link" href="/ir/">投資家向け情報</a>
+        <button class="c-site-nav__toggle js-accordion-toggle" type="button" aria-expanded="false">
+          <span class="u-visually-hidden">投資家向け情報の下層メニュー</span>
+        </button>
+      </div>
+      <ul class="c-site-nav__sub js-accordion-panel" role="list">
+        <li><a class="c-site-nav__sub-link" href="/ir/message/">メッセージ</a></li>
+        <li><a class="c-site-nav__sub-link" href="/ir/announcement/">決算公告（電子公告）</a></li>
+        <li><a class="c-site-nav__sub-link" href="/ir/archive/">過去の決算公告</a></li>
+      </ul>
+    </li>
+    <li class="c-site-nav__item">
+      <a class="c-site-nav__link" href="/recruit/">採用情報</a>
+    </li>
+    <li class="c-site-nav__item">
+      <a class="c-site-nav__link" href="/contact/">お問い合わせ</a>
+    </li>
+  </ul>
+</div>

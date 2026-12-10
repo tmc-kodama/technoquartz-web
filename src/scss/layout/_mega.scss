@@ -1,0 +1,81 @@
+// =============================================================
+// l-mega：メガメニュー（PC ヘッダーの「企業情報」「サステナビリティ」から開くパネル）
+// 使う場所：src/partials/mega-*.html
+// Figma：mega menu panel（756:14151 / 756:16230）
+// =============================================================
+@use '../foundation' as *;
+
+.l-mega {
+  position: absolute;
+  inset: 100% 0 auto;
+  background-color: $color-light-gray;
+  border-top: 1px solid $color-line-gray;
+  box-shadow: $shadow-panel;
+
+  // ヘッダー（position: sticky）を基準に全幅で出す。親の li には position を付けないこと
+  &__inner {
+    display: flex;
+    gap: rem(40);
+    justify-content: space-between;
+    max-width: $content-width;
+    padding-block: rem(60);
+    margin-inline: auto;
+  }
+
+  &__category {
+    display: flex;
+    flex-direction: column;
+    gap: rem(20);
+    align-items: flex-start;
+    width: rem(300);
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    gap: rem(5);
+    margin: 0;
+  }
+
+  &__title-en {
+    @include text-gradient-dark;
+
+    font-family: $font-family-en;
+    font-size: rem(40);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  &__title-ja {
+    font-size: rem(18);
+    font-weight: $font-weight-medium;
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: rem(14);
+    line-height: 1.8;
+  }
+
+  &__links {
+    display: flex;
+    gap: rem(20);
+    width: rem(860);
+  }
+
+  &__cards {
+    display: flex;
+    gap: rem(20);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__list {
+    width: rem(420);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+}

@@ -1,0 +1,243 @@
+// =============================================================
+// l-header：共通ヘッダー
+// 使う場所：全ページ（src/partials/header.html）
+// Figma：header_pc（756:14151 内）／header_sp（756:12125）
+// - 1280px 未満：ロゴ＋ハンバーガー（高さ 60px）
+// - 1280px 以上：横並びナビ（高さ 100px）
+// =============================================================
+@use 'sass:map';
+@use '../foundation' as *;
+
+// 現在地・メガメニュー展開中の見た目（太字＋赤い下線）
+%l-header-menu-active {
+  font-weight: $font-weight-medium;
+
+  &::after {
+    transform: scaleX(1);
+  }
+}
+
+.l-header {
+  position: sticky;
+  top: 0;
+  z-index: map.get($z-index, 'header');
+  background-color: $color-white;
+
+  &__inner {
+    display: flex;
+    gap: rem(20);
+    align-items: center;
+    justify-content: space-between;
+    height: $header-height-sp;
+    padding-inline: rem(10) rem(4);
+
+    @include mq('xl') {
+      height: $header-height-pc;
+      padding-inline: rem(30);
+    }
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    width: rem(140);
+
+    // 1280px 付近ではメニューが入りきらないため、画面幅に合わせて縮める
+    @include mq('xl') {
+      width: fluid(160, 240, 1280, 1600);
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+
+  // ---- PC ナビ ----
+  &__nav {
+    display: none;
+
+    @include mq('xl') {
+      display: flex;
+      gap: fluid(20, 40, 1280, 1600);
+      align-items: center;
+      align-self: stretch;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    gap: fluid(20, 40, 1280, 1600);
+    align-self: stretch;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  // 項目をヘッダーの高さいっぱいに広げ、マウスを項目からメガメニューへ動かす途中で
+  // 項目の外に出ない（メニューが閉じない）ようにする
+  &__menu-item {
+    display: flex;
+    align-items: center;
+  }
+
+  // メニュー項目。現在のカテゴリー・メガメニューを開いている項目は赤い下線
+  &__menu-link {
+    position: relative;
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    padding: rem(9) 0;
+    font-size: rem(16);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    background: none;
+    border: 0;
+
+    &::after {
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      content: '';
+      background-color: $color-red;
+      transform: scaleX(0);
+      transition: transform $duration-base;
+    }
+
+    &.is-current,
+    &[aria-expanded='true'] {
+      @extend %l-header-menu-active;
+    }
+
+    @include hover {
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+
+    // メガメニューを持つ項目の下向き矢印
+    &--toggle::before {
+      order: 1;
+      width: rem(9);
+      height: rem(5);
+      content: '';
+      background: url('@/images/icons/chevron-down.svg') no-repeat center / contain;
+    }
+  }
+
+  &__search {
+    display: block;
+    width: rem(20);
+
+    img {
+      width: 100%;
+    }
+  }
+
+  &__lang {
+    display: flex;
+    gap: rem(20);
+    align-items: center;
+    padding: 0 rem(10);
+    margin: 0;
+    list-style: none;
+
+    li + li {
+      padding-left: rem(20);
+      border-left: 1px solid $color-line-gray;
+    }
+  }
+
+  &__lang-link {
+    display: block;
+    font-size: rem(14);
+    font-weight: $font-weight-light;
+    line-height: 1.2;
+    text-decoration: none;
+
+    &.is-current {
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  &__contact {
+    display: block;
+    padding: rem(10) rem(20);
+    font-size: rem(14);
+    line-height: 1.2;
+    color: $color-white;
+    white-space: nowrap;
+    text-decoration: none;
+    background-color: $color-black;
+    border-radius: rem(20);
+    transition: opacity $duration-base;
+
+    @include hover {
+      opacity: 0.8;
+    }
+  }
+
+  // ---- SP ハンバーガーボタン（3 本線 → 開くと ×）----
+  &__drawer-toggle {
+    position: relative;
+    width: rem(46);
+    height: rem(46);
+    padding: 0;
+    background: none;
+    border: 0;
+
+    @include mq('xl') {
+      display: none;
+    }
+  }
+
+  &__drawer-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: rem(28);
+    height: 1px;
+    background-color: $color-black;
+    translate: -50% 0;
+
+    &::before,
+    &::after {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      content: '';
+      background-color: $color-black;
+      transition: transform $duration-base;
+    }
+
+    &::before {
+      top: rem(-8);
+    }
+
+    &::after {
+      top: rem(8);
+    }
+  }
+
+  &__drawer-toggle[aria-expanded='true'] &__drawer-icon {
+    background-color: transparent;
+
+    &::before {
+      transform: translateY(rem(8)) rotate(45deg);
+    }
+
+    &::after {
+      transform: translateY(rem(-8)) rotate(-45deg);
+    }
+  }
+}
+
+// 現在のカテゴリーに下線を付ける。
+// 静的 HTML では <body data-category="company"> で指定する（WordPress では PHP で is-current を付ける）。
+$categories: about, business, research, company, sustainability, recruit;
+
+@each $category in $categories {
+  [data-category='#{$category}'] .l-header__menu-link[data-category-link='#{$category}'] {
+    @extend %l-header-menu-active;
+  }
+}

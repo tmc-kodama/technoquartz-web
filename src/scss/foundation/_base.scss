@@ -2,10 +2,19 @@
 // 要素の基本スタイル
 // =============================================================
 @use 'variables' as v;
+@use 'functions' as f;
+@use 'mixins' as m;
 
 html {
   scroll-behavior: smooth;
   font-size: 100%;
+
+  // 固定ヘッダーの下にページ内リンク先が隠れないようにする
+  scroll-padding-top: v.$header-height-sp;
+
+  @include m.mq('xl') {
+    scroll-padding-top: v.$header-height-pc;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     scroll-behavior: auto;
@@ -14,15 +23,26 @@ html {
 
 body {
   font-family: v.$font-family-base;
+  font-size: f.rem(14);
+  font-weight: v.$font-weight-regular;
   line-height: v.$line-height-base;
   color: v.$color-black;
   background-color: v.$color-white;
   text-rendering: optimizespeed;
   -webkit-font-smoothing: antialiased;
+
+  // SP ドロワーを開いている間は背面をスクロールさせない
+  &.is-drawer-open {
+    overflow: hidden;
+  }
 }
 
 a {
   color: inherit;
+}
+
+address {
+  font-style: normal;
 }
 
 :focus-visible {

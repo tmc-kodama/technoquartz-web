@@ -3,8 +3,37 @@
 再利用する部品（`c-`）とレイアウト（`l-`）を記録します。新しく作ったら追記してください。
 同じ見た目の部品を作る前に、まずここを確認すること。
 
-| クラス              | 役割                   | 修飾子        | ファイル                                        |
-| ------------------- | ---------------------- | ------------- | ----------------------------------------------- |
-| `l-container`       | コンテンツ幅を揃える枠 | なし          | `src/scss/layout/_container.scss`               |
-| `c-button`          | 汎用ボタン             | `--secondary` | `src/scss/object/component/_button.scss`        |
-| `u-visually-hidden` | 読み上げ専用テキスト   | なし          | `src/scss/object/utility/_visually-hidden.scss` |
+| クラス              | 役割                                           | 修飾子                 | ファイル                                        |
+| ------------------- | ---------------------------------------------- | ---------------------- | ----------------------------------------------- |
+| `l-container`       | コンテンツ幅を揃える枠                         | なし                   | `src/scss/layout/_container.scss`               |
+| `c-button`          | 汎用ボタン                                     | `--secondary`          | `src/scss/object/component/_button.scss`        |
+| `u-visually-hidden` | 読み上げ専用テキスト                           | なし                   | `src/scss/object/utility/_visually-hidden.scss` |
+| `l-header`          | 共通ヘッダー（PC ナビ／SP ハンバーガー）       | なし                   | `src/scss/layout/_header.scss`                  |
+| `l-mega`            | メガメニューのパネル                           | なし                   | `src/scss/layout/_mega.scss`                    |
+| `l-drawer`          | SP メニュー（ドロワー）                        | なし                   | `src/scss/layout/_drawer.scss`                  |
+| `l-footer`          | 共通フッター                                   | なし                   | `src/scss/layout/_footer.scss`                  |
+| `c-site-nav`        | サイト全体のメニュー（フッター・ドロワー共通） | なし                   | `src/scss/object/component/_site-nav.scss`      |
+| `c-arrow-link`      | 文字＋丸矢印のリンク                           | なし                   | `src/scss/object/component/_arrow-link.scss`    |
+| `c-arrow-row`       | 下線付き 1 行リンク                            | なし                   | `src/scss/object/component/_arrow-row.scss`     |
+| `c-menu-card`       | 画像＋ラベルのリンクカード                     | `__image--placeholder` | `src/scss/object/component/_menu-card.scss`     |
+| `c-breadcrumb`      | ぱんくずリスト                                 | なし                   | `src/scss/object/component/_breadcrumb.scss`    |
+| `u-skip-link`       | 「本文へ移動」リンク                           | なし                   | `src/scss/object/utility/_skip-link.scss`       |
+
+## 共通パーツ（HTML）
+
+`src/partials/` に置き、ページから `<!-- @include ファイル名 -->` で読み込みます。
+
+| ファイル                                         | 内容                  | WordPress での置き場所          |
+| ------------------------------------------------ | --------------------- | ------------------------------- |
+| `header.html`                                    | ヘッダー・SP ドロワー | `header.php`                    |
+| `mega-company.html` / `mega-sustainability.html` | メガメニュー          | `template-parts/mega-*.php`     |
+| `site-nav.html`                                  | サイト全体のメニュー  | `wp_nav_menu()`（フッターナビ） |
+| `footer.html`                                    | フッター              | `footer.php`                    |
+
+## JS
+
+| ファイル                      | 役割                                               |
+| ----------------------------- | -------------------------------------------------- |
+| `src/js/modules/drawer.js`    | SP ドロワーの開閉                                  |
+| `src/js/modules/mega-menu.js` | メガメニューの開閉（マウス・クリック・キーボード） |
+| `src/js/modules/accordion.js` | サイトメニューの＋ボタン開閉                       |

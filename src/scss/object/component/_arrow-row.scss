@@ -1,0 +1,31 @@
+// =============================================================
+// c-arrow-row：下線付きの 1 行リンク（右端に丸矢印）
+// 使う場所：メガメニュー（サステナビリティ）の文字リンク
+// =============================================================
+@use '../../foundation' as *;
+
+.c-arrow-row {
+  display: flex;
+  gap: rem(10);
+  align-items: center;
+  justify-content: space-between;
+  height: rem(50);
+  padding: rem(10);
+  font-size: rem(14);
+  font-weight: $font-weight-medium;
+  line-height: 1.7;
+  text-decoration: none;
+  border-bottom: 1px solid $color-line-gray;
+
+  &::after {
+    @include arrow-circle;
+
+    transition: translate $duration-base;
+  }
+
+  @include hover {
+    &::after {
+      translate: rem(3) 0;
+    }
+  }
+}

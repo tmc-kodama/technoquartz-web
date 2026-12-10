@@ -1,0 +1,72 @@
+// =============================================================
+// l-drawer：SP のメニュー（ハンバーガーボタンで開く）
+// 使う場所：src/partials/header.html（1280px 未満のみ）
+// Figma にデザインが無いため、SP フッターのメニュー（footer_sp）と同じ見た目にしている。
+// =============================================================
+@use 'sass:map';
+@use '../foundation' as *;
+
+.l-drawer {
+  position: fixed;
+  inset: $header-height-sp 0 0;
+  z-index: map.get($z-index, 'drawer');
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: $color-white;
+  background-color: $color-dark-gray;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include mq('xl') {
+    display: none;
+  }
+
+  &__inner {
+    padding-block: rem(20) rem(60);
+  }
+
+  &__actions {
+    display: flex;
+    gap: rem(30);
+    align-items: center;
+    justify-content: space-between;
+    padding: rem(40) rem(20) 0;
+  }
+
+  &__contact {
+    flex: 1;
+    padding: rem(14) rem(20);
+    font-size: rem(14);
+    line-height: 1.2;
+    color: $color-black;
+    text-align: center;
+    text-decoration: none;
+    background-color: $color-white;
+    border-radius: rem(24);
+  }
+
+  &__lang {
+    display: flex;
+    gap: rem(20);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    li + li {
+      padding-left: rem(20);
+      border-left: 1px solid $color-white-line;
+    }
+  }
+
+  &__lang-link {
+    font-size: rem(14);
+    font-weight: $font-weight-light;
+    text-decoration: none;
+
+    &.is-current {
+      font-weight: $font-weight-medium;
+    }
+  }
+}

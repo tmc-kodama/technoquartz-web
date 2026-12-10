@@ -49,3 +49,23 @@ Figma ファイル「WF」のページ「デザイン」が正です。node-id �
 - 「02_テクノクオーツを知る」はデザインが未作成
 - 事業紹介の下層5画面、研究・開発、拠点詳細2画面に SP デザインが無い（PC から実装側で設計し、レビューで確認する）
 - 「旧デザイン」セクションは対象外
+
+## URL 設計（案）
+
+共通パーツのリンク先に使っている URL です。確定したら「案」を外してください。
+
+| 区分                 | URL                                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| テクノクオーツを知る | `/about/`                                                                                                                                                           |
+| 事業紹介             | `/business/`（下層：`quartz-silicon/` `cleaning/` `plasma-resistant/` `fluororesin-coating/` `analysis/`）                                                          |
+| 研究・開発           | `/research/`                                                                                                                                                        |
+| 企業情報             | `/company/`（下層：`outline/` `officers/` `history/` `locations/`）                                                                                                 |
+| サステナビリティ     | `/sustainability/`（下層：`message/` `environment/` `sdgs/` `childcare/` `women/` `health/` `community/` `governance/` `compliance/` `risk-management/` `policy/`） |
+| ニュース             | `/news/`                                                                                                                                                            |
+| メディア掲載情報     | `/media/`                                                                                                                                                           |
+| 投資家向け情報       | `/ir/`（下層：`message/` `announcement/` `archive/`）                                                                                                               |
+| 採用情報             | `/recruit/`                                                                                                                                                         |
+| お問い合わせ         | `/contact/`                                                                                                                                                         |
+| プライバシーポリシー | `/privacy/`                                                                                                                                                         |
+| サイト内検索         | `/search/`                                                                                                                                                          |
+| 英語サイト           | `/en/`                                                                                                                                                              |

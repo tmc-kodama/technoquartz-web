@@ -1,5 +1,16 @@
-// エントリーポイント：スタイルと各機能を読み込む
+// エントリーポイント：フォント・スタイル・各機能を読み込む
+
+// Web フォント（npm の @fontsource から自前配信。外部 CDN は使わない）
+// Noto Sans JP は可変フォント（1 ファイルで全ての太さ）。文字範囲ごとに分割されており、
+// ページで使う文字の分だけダウンロードされる。Roboto Condensed は英字見出し用に 600 のみ。
+import '@fontsource-variable/noto-sans-jp/wght.css';
+import '@fontsource/roboto-condensed/600.css';
+
 import '../scss/style.scss';
 import { initDrawer } from './modules/drawer.js';
+import { initMegaMenu } from './modules/mega-menu.js';
+import { initAccordion } from './modules/accordion.js';
 
 initDrawer();
+initMegaMenu();
+initAccordion();

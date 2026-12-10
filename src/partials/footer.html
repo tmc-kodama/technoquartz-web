@@ -1,0 +1,52 @@
+<!--
+  共通フッター（Figma: footer_pc / footer_sp）
+  ぱんくずリストはページごとに内容が違うため、各ページ側でフッターの読み込みより前に書く。
+  WordPress 化：footer.php に移す。
+-->
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <nav class="l-footer__nav" aria-label="サイトマップ">
+      <!-- @include site-nav.html -->
+    </nav>
+
+    <div class="l-footer__info">
+      <img
+        class="l-footer__logo"
+        src="@/images/common/logo-white.png"
+        alt="TECHNO QUARTZ 株式会社テクノクオーツ"
+        width="200"
+        height="29"
+        loading="lazy"
+      />
+      <address class="l-footer__address">
+        <p>〒164-0012<br />東京都中野区本町1-32-2<br />ハーモニータワー12F</p>
+        <p>TEL：03-5354-8171<br />FAX：03-5354-8191</p>
+      </address>
+      <ul class="l-footer__certs" role="list">
+        <li>
+          <img
+            src="@/images/common/iso-9001.webp"
+            alt="ISO 9001 認証取得"
+            width="80"
+            height="100"
+            loading="lazy"
+          />
+        </li>
+        <li>
+          <img
+            src="@/images/common/iso-14001.webp"
+            alt="ISO 14001 認証取得"
+            width="80"
+            height="100"
+            loading="lazy"
+          />
+        </li>
+      </ul>
+    </div>
+
+    <div class="l-footer__legal">
+      <a class="l-footer__privacy" href="/privacy/">プライバシーポリシー</a>
+      <small class="l-footer__copyright">Copyright © Techno Quartz Inc.</small>
+    </div>
+  </div>
+</footer>

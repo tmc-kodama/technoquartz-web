@@ -61,6 +61,9 @@
 @use 'object/project/ir-announcement';
 @use 'object/project/ir-library';
 
+// ニュースなど
+@use 'object/project/privacy';
+
 // Utility
 @use 'object/utility/visually-hidden';
 @use 'object/utility/skip-link';

@@ -1,0 +1,811 @@
+// =============================================================
+// p-governance-*：ガバナンスページ（/sustainability/governance/）
+// Figma：サステナビリティ_ガバナンス（PC 759:13240 / SP 777:27181）
+// 構成：イントロ → 章の見出し（01〜03）→ 章ごとの小見出しのブロック。
+// ブロックの背景は薄いグレー（標準）と濃いグレー（--dark）を交互に置く
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- イントロ（文章＋3 章へのページ内リンク） ----
+.p-governance-intro {
+  padding-block: rem(80);
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(18);
+    line-height: 2;
+  }
+
+  &__nav {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+}
+
+.p-governance-anchors {
+  display: grid;
+  gap: rem(20);
+  padding: 0;
+  margin: 0;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(40);
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  // タイトルの右に下向き矢印の丸を置くため、タイトルの行だけ 2 列にする
+  &__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: rem(12);
+    align-content: start;
+    align-items: center;
+    width: 100%;
+    padding: rem(24) rem(20);
+    text-decoration: none;
+    background-color: $color-light-gray;
+    border: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      padding: rem(40);
+    }
+
+    // 枠線の丸の中に下向きの矢印（右向きの矢印を 90 度回す）
+    &::after {
+      grid-row: 2;
+      grid-column: 2;
+      width: rem(36);
+      height: rem(36);
+      content: '';
+      background: url('@/images/icons/arrow-line.svg') no-repeat center / rem(14) auto;
+      border: 1px solid $color-black;
+      border-radius: 50%;
+      rotate: 90deg;
+      transition: translate $duration-base;
+    }
+
+    @include hover {
+      &::after {
+        translate: 0 rem(3);
+      }
+    }
+
+    &:focus-visible::after {
+      translate: 0 rem(3);
+    }
+  }
+
+  &__en {
+    grid-column: 1 / -1;
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    color: $color-text-gray;
+    word-spacing: 0.3em; // 番号と英字の間を Figma と同じく広めに空ける
+    letter-spacing: 0.04em;
+  }
+
+  &__title {
+    grid-row: 2;
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.4;
+  }
+
+  &__topics {
+    grid-column: 1 / -1;
+    font-size: rem(14);
+    line-height: 1.7;
+    color: $color-text-gray;
+  }
+}
+
+// ---- 章の見出し（赤い線＋番号、英字、日本語、前書き、下に黒い線） ----
+.p-governance-category {
+  padding-top: rem(80);
+  padding-bottom: rem(60);
+
+  @include mq('lg') {
+    padding-top: rem(140);
+  }
+
+  // 下の黒い線は l-container の内側（コンテンツ幅）に引く
+  > .l-container::after {
+    display: block;
+    height: 1px;
+    margin-top: rem(48);
+    content: '';
+    background-color: $color-black;
+  }
+
+  &__number {
+    display: flex;
+    gap: rem(12);
+    align-items: center;
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    color: $color-text-gray;
+    letter-spacing: 0.04em;
+
+    &::before {
+      width: rem(24);
+      height: rem(3);
+      content: '';
+      background-color: $color-red;
+    }
+  }
+
+  &__title {
+    display: grid;
+    gap: rem(8);
+    margin: rem(8) 0 0;
+    font-weight: $font-weight-medium;
+  }
+
+  &__en {
+    @include text-gradient-dark;
+
+    font-family: $font-family-en;
+    font-size: fluid(28, 60);
+    font-weight: $font-weight-semibold;
+    line-height: 1.17;
+  }
+
+  &__ja {
+    font-size: fluid(20, 24);
+    line-height: 1.2;
+  }
+
+  &__lead {
+    margin: rem(24) 0 0;
+    font-size: rem(16);
+    line-height: 1.875;
+  }
+}
+
+// ---- 章の中の小見出しごとのブロック ----
+.p-governance-block {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &--dark {
+    background-color: $color-light-gray1;
+  }
+
+  // Figma の H2 は PC 32px／SP 24px（他ページの c-heading より小さい）
+  &__title {
+    font-size: fluid(24, 32);
+  }
+
+  // 見出しの下の中身（カード・図など）
+  &__body {
+    margin-top: rem(40);
+
+    &--wide {
+      @include mq('lg') {
+        margin-top: rem(60);
+      }
+    }
+  }
+
+  // 見出しの下の中央揃えの小見出し（「職務の執行が〜体制」など）
+  &__subtitle {
+    margin: rem(40) 0 0;
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  &__text {
+    margin: rem(40) 0 0;
+    font-size: rem(16);
+    line-height: 2;
+  }
+
+  // 図の下の注記
+  &__note {
+    margin: rem(40) 0 0;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+}
+
+// ---- 白いカード（主な機関・監査部と企業行動指針・反社会的勢力の排除） ----
+.p-governance-cards {
+  display: grid;
+  gap: rem(20);
+  padding: 0;
+  margin-bottom: 0; // 上の間隔は p-governance-block__body で付ける
+
+  @include mq('lg') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(40);
+  }
+}
+
+.p-governance-card {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  align-items: flex-start;
+  padding: rem(24) rem(20);
+  background-color: $color-white;
+
+  @include mq('lg') {
+    padding: rem(50);
+  }
+
+  &__number {
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    color: $color-text-gray;
+  }
+
+  &__en {
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    color: $color-text-gray;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(20, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+
+    &--large {
+      font-size: fluid(22, 30);
+    }
+  }
+
+  &__tag {
+    padding: rem(4) rem(12);
+    margin: 0;
+    font-size: rem(14);
+    background-color: $color-light-gray1;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 1.875;
+  }
+
+  // 枠線の角丸ボタン（文字＋右矢印）
+  &__button {
+    display: inline-flex;
+    gap: rem(16);
+    align-items: center;
+    padding: rem(12) rem(24) rem(12) rem(28);
+    margin-top: rem(8);
+    font-size: rem(15);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-decoration: none;
+    border: 1px solid $color-black;
+    border-radius: rem(30);
+
+    &::after {
+      width: rem(14);
+      height: rem(8);
+      content: '';
+      background: url('@/images/icons/arrow-line.svg') no-repeat center / contain;
+      transition: translate $duration-base;
+    }
+
+    @include hover {
+      &::after {
+        translate: rem(3) 0;
+      }
+    }
+
+    &:focus-visible::after {
+      translate: rem(3) 0;
+    }
+  }
+}
+
+// ---- 体制図（画像＋凡例） ----
+.p-governance-chart {
+  padding: rem(24) rem(20);
+  margin-inline: 0;
+  margin-bottom: 0;
+  background-color: $color-white;
+
+  @include mq('lg') {
+    padding: rem(40);
+  }
+
+  &__frame {
+    padding: rem(24) rem(20);
+
+    @include mq('lg') {
+      padding: rem(56) 0;
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    max-width: rem(992);
+    height: auto;
+    margin-inline: auto;
+  }
+}
+
+// 線の見本（左の短い線）＋名前
+.p-governance-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(10);
+  padding: 0;
+  margin: rem(24) 0 0;
+  font-size: rem(12);
+  line-height: 1.2;
+  color: $color-text-sub;
+
+  @include mq('lg') {
+    column-gap: rem(28);
+    justify-content: center;
+  }
+
+  &__item {
+    display: flex;
+    gap: rem(12);
+    align-items: center;
+
+    &::before {
+      width: rem(24);
+      content: '';
+      border-top: 2px solid $color-diagram-gray;
+    }
+
+    &--audit::before {
+      border-top-color: $color-diagram-green;
+    }
+
+    &--instruct::before {
+      border-top-color: $color-diagram-blue;
+    }
+
+    &--consult::before {
+      border-top-color: $color-diagram-orange;
+    }
+
+    &--link::before {
+      border-top-style: dashed;
+    }
+  }
+}
+
+// ---- コンプライアンス体制の要点（上に黒い線の白い箱 × 3） ----
+.p-governance-points {
+  display: grid;
+  gap: rem(20);
+  margin: rem(40) 0 0;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(40);
+  }
+
+  &__item {
+    padding: rem(36);
+    background-color: $color-white;
+    border-top: 2px solid $color-black;
+  }
+
+  &__term {
+    display: grid;
+    gap: rem(12);
+    font-size: rem(16);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__en {
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1;
+  }
+
+  &__desc {
+    margin: rem(12) 0 0;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+  }
+}
+
+// ---- 内部統制システムの 9 項目（番号＋赤い線＋本文） ----
+.p-governance-controls {
+  display: grid;
+  gap: rem(20);
+  padding: 0;
+  margin: rem(40) 0 0;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(24);
+  }
+
+  &__item {
+    padding: rem(30);
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.7;
+    background-color: $color-white;
+  }
+
+  // 番号の下に赤い短い線（番号 → 線 → 本文の間隔は 14px）
+  &__number {
+    display: block;
+    margin-bottom: rem(14);
+    font-family: $font-family-en;
+    font-size: fluid(24, 32);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+
+    &::after {
+      display: block;
+      width: rem(24);
+      height: rem(2);
+      margin-top: rem(14);
+      content: '';
+      background-color: $color-red;
+    }
+  }
+}
+
+// ---- コーポレート・ガバナンス報告書（PDF へのリンク） ----
+.p-governance-report {
+  display: flex;
+  gap: rem(10);
+  align-items: center;
+  padding: rem(36) rem(20);
+  text-decoration: none;
+  background-color: $color-white;
+  border: 1px solid $color-line-gray;
+  border-radius: rem(8);
+
+  @include mq('lg') {
+    gap: rem(24);
+    padding-inline: rem(40);
+  }
+
+  // 右端の枠線の丸＋右矢印
+  &::after {
+    flex-shrink: 0;
+    width: rem(44);
+    height: rem(44);
+    margin-left: auto;
+    content: '';
+    background: url('@/images/icons/arrow-line.svg') no-repeat center / rem(14) auto;
+    border: 1px solid $color-black;
+    border-radius: 50%;
+    transition: translate $duration-base;
+  }
+
+  @include hover {
+    &::after {
+      translate: rem(3) 0;
+    }
+  }
+
+  &:focus-visible::after {
+    translate: rem(3) 0;
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    padding: rem(6) rem(10);
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-semibold;
+    line-height: 1.15;
+    color: $color-white;
+    background-color: $color-red;
+    border-radius: rem(4);
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(6);
+  }
+
+  &__title {
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.2;
+  }
+
+  &__text {
+    font-size: rem(14);
+    line-height: 1.2;
+    color: $color-text-gray;
+  }
+}
+
+// ---- リスクマネジメント推進体制の図（HTML で組む。SP は 1 列） ----
+.p-governance-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: rem(30) rem(20);
+  margin-inline: 0;
+  margin-bottom: 0;
+  background-color: $color-white;
+
+  @include mq('lg') {
+    padding: rem(60);
+  }
+
+  &__node {
+    display: grid;
+    gap: rem(4);
+    width: 100%;
+    padding: rem(16) rem(24);
+    margin: 0;
+    font-size: rem(18);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-align: center;
+    border: 1px solid $color-black;
+
+    @include mq('lg') {
+      width: rem(360);
+    }
+
+    &--dark {
+      padding-block: rem(17); // 枠線の分を引いて Figma の上下 18px に合わせる
+      color: $color-white;
+      background-color: $color-black;
+    }
+
+    &--light {
+      background-color: $color-light-gray1;
+      border-color: $color-light-gray1;
+
+      @include mq('lg') {
+        width: rem(340);
+      }
+    }
+  }
+
+  &__sub {
+    font-size: rem(13);
+    font-weight: $font-weight-regular;
+    color: $color-dark-gray;
+  }
+
+  // 下向きの矢印（文字があれば右に添える）
+  &__arrow {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    padding-block: rem(10);
+    margin: 0;
+    font-size: rem(13);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+
+    &::before {
+      width: rem(14);
+      height: rem(36);
+      content: '';
+      background: url('@/images/icons/flow-arrow-down.svg') no-repeat center / contain;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: rem(20);
+    align-items: center;
+    width: 100%;
+
+    @include mq('lg') {
+      flex-direction: row;
+      gap: rem(40);
+      justify-content: center;
+    }
+
+    &--pair {
+      @include mq('lg') {
+        gap: rem(20);
+      }
+    }
+  }
+
+  // 経営会議とリスク検討会の間の左右の矢印
+  &__both {
+    flex-shrink: 0;
+    width: rem(40);
+    height: rem(18);
+    background: url('@/images/icons/flow-arrow-both.svg') no-repeat center / contain;
+  }
+}
+
+// ---- リスクマネジメントの取り組み（4 つのステップ。間に矢印） ----
+.p-governance-steps {
+  display: grid;
+  gap: rem(56); // カード 16px＋矢印 24px＋16px
+  padding: 0;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(12);
+    padding: rem(30);
+    background-color: $color-white;
+
+    // 前のステップからの矢印（SP は下向き、PC は右向き）
+    & + &::before {
+      position: absolute;
+      top: rem(-35);
+      left: 50%;
+      width: rem(24);
+      height: rem(14);
+      content: '';
+      background: url('@/images/icons/flow-arrow-right.svg') no-repeat center / contain;
+      rotate: 90deg;
+      translate: -50% 0;
+
+      @include mq('lg') {
+        top: 50%;
+        left: rem(-40);
+        rotate: none;
+        translate: 0 -50%;
+      }
+    }
+  }
+
+  &__number {
+    display: flex;
+    gap: rem(8);
+    align-items: baseline;
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: fluid(24, 32);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+  }
+
+  &__label {
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    color: $color-red;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: rem(18);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(14);
+    line-height: 1.7;
+    color: $color-dark-gray;
+  }
+}
+
+// サイクルを回すことの説明（白い角丸の帯＋赤い循環アイコン）
+.p-governance-loop {
+  display: flex;
+  gap: rem(12);
+  align-items: center;
+  width: fit-content;
+  padding: rem(16) rem(30);
+  margin: rem(40) auto 0;
+  font-size: rem(16);
+  font-weight: $font-weight-medium;
+  line-height: 1.5;
+  background-color: $color-white;
+  border-radius: rem(40);
+
+  &::before {
+    flex-shrink: 0;
+    width: rem(20);
+    height: rem(20);
+    content: '';
+    background: url('@/images/icons/cycle.svg') no-repeat center / contain;
+  }
+}
+
+// ---- 事業継続計画（BCP）：文章＋要点（左）、画像（右） ----
+.p-governance-bcp {
+  display: grid;
+  gap: rem(20);
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 1fr) fluid(400, 520, 1024, 1600);
+    gap: rem(60);
+    align-items: start;
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(24);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+  }
+
+  &__point {
+    display: grid;
+    gap: rem(8);
+    padding: rem(30);
+    background-color: $color-white;
+    border-left: 3px solid $color-red;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.7;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: rem(346);
+    object-fit: cover;
+
+    &--placeholder {
+      background-color: $color-placeholder;
+    }
+  }
+}
+
+// ---- ページ末尾の「サステナビリティトップへ」 ----
+.p-governance-back {
+  padding-top: rem(60);
+  padding-bottom: rem(80);
+
+  @include mq('lg') {
+    padding-bottom: rem(100);
+  }
+}

@@ -13,6 +13,11 @@ $color-text-sub: #666; // 補足の小さい文字（「創立以来の永久ス
 $color-light-gray: #f8f8f8; // Figma: color/light-gray2（メガメニュー・メッセージ背景）
 $color-light-gray1: #eee; // Figma: color/light-gray1（企業情報カードの背景）
 $color-placeholder: #c7c7c7; // 画像未支給の枠
+// ガバナンス体制図の線の色（凡例で使う。図の画像の線の色と合わせる）
+$color-diagram-gray: #8a9095; // 選任・解任、連携
+$color-diagram-green: #3f7e44; // 監督・監査
+$color-diagram-blue: #2f6db5; // 指示・報告
+$color-diagram-orange: #d9822b; // 相談・助言
 $color-white: #fff;
 $color-white-line: rgb(255 255 255 / 10%); // 濃色背景上の区切り線
 $color-red: #fb1730;

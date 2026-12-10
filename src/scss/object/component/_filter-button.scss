@@ -1,6 +1,6 @@
 // =============================================================
 // c-filter-button：分類で絞り込む角丸ボタン（「すべて」「お知らせ」など）
-// 使う場所：ニュース一覧の分類
+// 使う場所：ニュース一覧の分類（リンク）、地域貢献一覧の分類（JS で絞り込むボタン）
 // Figma：DS/FilterButton（Default / Active）
 // 選択中は、ページを切り替えるリンクなら aria-current="page"、JS で絞り込むボタンなら aria-pressed="true" を付ける
 // =============================================================
@@ -15,6 +15,7 @@
   color: $color-black;
   white-space: nowrap;
   text-decoration: none;
+  cursor: pointer;
   background-color: $color-white;
   border: 1px solid $color-line-gray;
   border-radius: rem(20);

@@ -28,17 +28,6 @@
       column-gap: rem(30);
       align-items: center;
     }
-
-    // マウスを乗せたとき・キーボードで選んだとき、丸アイコンを少し右へ動かす
-    @include hover {
-      .c-news-list__type::after {
-        translate: rem(3) 0;
-      }
-    }
-
-    &:focus-visible .c-news-list__type::after {
-      translate: rem(3) 0;
-    }
   }
 
   &__date {
@@ -61,7 +50,7 @@
     line-height: 1.5;
   }
 
-  // リンクの種類（右端の丸アイコンと補足）。SP も Figma どおり幅 170px の右寄せ
+  // リンクの種類（丸アイコンと補足）。幅 170px の中で右寄せ。SP も Figma どおり行の左側に置く
   &__type {
     display: flex;
     gap: rem(12);
@@ -71,6 +60,18 @@
 
     &::after {
       transition: translate $duration-base;
+    }
+  }
+
+  // マウスを乗せたとき・キーボードで選んだとき、丸アイコンを少し右へ動かす
+  // （hover は mixin と同じく、マウスで操作できる端末だけに限る）
+  &__link:focus-visible &__type::after {
+    translate: rem(3) 0;
+  }
+
+  @media (any-hover: hover) {
+    &__link:hover &__type::after {
+      translate: rem(3) 0;
     }
   }
 

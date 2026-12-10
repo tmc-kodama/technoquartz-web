@@ -36,6 +36,7 @@
 @use 'object/component/back-link';
 @use 'object/component/back-nav';
 @use 'object/component/arrow-card';
+@use 'object/component/tag';
 
 // Project
 @use 'object/project/company';
@@ -46,6 +47,7 @@
 @use 'object/project/sustainability';
 @use 'object/project/sustainability-message';
 @use 'object/project/sustainability-environment';
+@use 'object/project/sustainability-community';
 @use 'object/project/sustainability-sdgs';
 @use 'object/project/sustainability-policy';
 

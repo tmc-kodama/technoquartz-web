@@ -30,6 +30,7 @@
 | `c-more-button`       | 「VIEW MORE」の角丸ボタン（英字）              | `--light`                          | `src/scss/object/component/_more-button.scss`   |
 | `c-back-link`         | 「〇〇トップへ」の戻るリンク（左向き山括弧）   | なし                               | `src/scss/object/component/_back-link.scss`     |
 | `c-back-nav`          | ページ末尾の戻るリンクの帯（上に区切り線）     | なし                               | `src/scss/object/component/_back-nav.scss`      |
+| `c-arrow-card`        | 白い帯のリンク（文字＋枠線の丸矢印）           | なし                               | `src/scss/object/component/_arrow-card.scss`    |
 | `u-br-pc` / `u-br-sp` | PC だけ／SP だけ改行                           | なし                               | `src/scss/object/utility/_br.scss`              |
 | `u-skip-link`         | 「本文へ移動」リンク                           | なし                               | `src/scss/object/utility/_skip-link.scss`       |
 

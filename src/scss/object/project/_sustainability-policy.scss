@@ -1,0 +1,200 @@
+// =============================================================
+// p-policy-*：各種方針ページ（/sustainability/policy/〜）で共通のスタイル
+// Figma：サステナビリティ_基本方針_pc（758:11286）／_sp（773:26773）
+// 背景は 基本理念・関連する方針 が薄いグレー、基本方針 が濃いグレー
+// =============================================================
+@use '../../foundation' as *;
+
+// 各セクションの外枠（見出し → 中身 の間隔は SP 40px／PC 60px）
+.p-policy-section {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &--dark {
+    background-color: $color-light-gray1;
+  }
+
+  &__body {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+
+  // 「基本方針」のカードは見出しとの間隔が PC でも 40px（Figma）
+  &--dark &__body {
+    @include mq('lg') {
+      margin-top: rem(40);
+    }
+  }
+
+  &__back {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+}
+
+// ---- 基本理念：スローガンの枠＋説明文（SP は縦、PC は横） ----
+.p-policy-philosophy {
+  display: grid;
+  gap: rem(20);
+  align-items: center;
+
+  @include mq('lg') {
+    grid-template-columns: fluid(320, 440, 1024, 1600) minmax(0, 1fr);
+    gap: rem(60);
+  }
+
+  // 上に赤い短い線、その下にラベルとスローガン
+  &__slogan {
+    display: grid;
+    gap: rem(16);
+    justify-items: center;
+    padding: rem(25) rem(20);
+    margin: 0;
+    text-align: center;
+    background-color: $color-white;
+    border: 1px solid $color-line-light;
+
+    @include mq('lg') {
+      padding: rem(50) rem(40);
+    }
+
+    &::before {
+      width: rem(32);
+      height: rem(3);
+      content: '';
+      background-color: $color-red;
+    }
+  }
+
+  &__label {
+    margin: 0;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-sub;
+  }
+
+  &__phrase {
+    margin: 0;
+    font-size: fluid(22, 28);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    display: grid;
+    gap: rem(20);
+    font-size: rem(16);
+    line-height: 2;
+  }
+
+  &__paragraph {
+    margin: 0;
+  }
+}
+
+// ---- 基本方針：番号付きのカード（SP 縦並び、PC 3 列） ----
+.p-policy-cards {
+  display: grid;
+  gap: rem(20);
+  padding: 0;
+  margin-bottom: 0; // 上の余白は p-policy-section__body で指定する
+  list-style: none;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(40);
+  }
+}
+
+.p-policy-card {
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+  padding: rem(24) rem(20);
+  background-color: $color-white;
+
+  @include mq('lg') {
+    min-height: rem(373);
+    padding: rem(40);
+  }
+
+  // 番号と「POLICY」はベースラインで揃え、下に灰色の線
+  &__head {
+    display: flex;
+    gap: rem(10);
+    align-items: baseline;
+    padding-bottom: rem(20);
+    margin: 0;
+    font-family: $font-family-en;
+    line-height: 1;
+    border-bottom: 1px solid $color-line-gray;
+  }
+
+  &__num {
+    font-size: fluid(28, 48);
+    font-weight: $font-weight-semibold;
+  }
+
+  &__en {
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    color: $color-text-gray;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__list {
+    display: grid;
+    gap: rem(10);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  // 先頭の赤い丸は 1 行目の高さの中央に置く
+  &__item {
+    display: flex;
+    gap: rem(12);
+    font-size: rem(15);
+    line-height: 1.8;
+
+    &::before {
+      flex-shrink: 0;
+      width: rem(5);
+      height: rem(5);
+      margin-top: calc((1lh - #{rem(5)}) / 2);
+      content: '';
+      background-color: $color-red;
+      border-radius: 50%;
+    }
+  }
+}
+
+// ---- 関連する方針：リンクの帯（SP 縦並び、PC 3 列） ----
+.p-policy-links {
+  display: grid;
+  gap: rem(20);
+  padding: 0;
+  margin-bottom: 0; // 上の余白は p-policy-section__body で指定する
+  list-style: none;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(40);
+  }
+}

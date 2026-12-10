@@ -1,0 +1,42 @@
+// =============================================================
+// c-form-control：入力欄（input・select・textarea 共通）
+// 使う場所：お問い合わせフォーム
+// 修飾子：--select（白地＋下向き矢印）、--textarea（高さ 200px）
+// 文字は 16px 以上にする（iOS で 16px 未満だと入力時に画面が拡大されるため）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-form-control {
+  display: block;
+  width: 100%;
+  padding: rem(14) rem(16);
+  font: inherit;
+  font-size: rem(16);
+  line-height: 1.6;
+  color: $color-black;
+  background-color: $color-light-gray;
+  border: 1px solid $color-line-gray;
+  border-radius: rem(4);
+
+  @include mq('lg') {
+    padding: rem(16) rem(20);
+  }
+
+  &::placeholder {
+    color: $color-placeholder-text;
+    opacity: 1;
+  }
+
+  &--select {
+    padding-right: rem(48);
+    appearance: none;
+    cursor: pointer;
+    background: $color-white url('@/images/icons/select-arrow.svg') no-repeat right rem(20) center /
+      rem(11) auto;
+  }
+
+  &--textarea {
+    height: rem(200);
+    resize: vertical;
+  }
+}

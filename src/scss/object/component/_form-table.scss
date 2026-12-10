@@ -1,0 +1,63 @@
+// =============================================================
+// c-form-table：フォームの項目名と入力欄を並べる表
+// 使う場所：お問い合わせの入力（div＋label）・確認（dl＋dt＋dd、--confirm）
+// Figma：お問い合わせ_pc 759:11670 / _sp 778:27933
+// SP は項目名を入力欄の上に置き、PC（lg 以上）で左右に並べる
+// 修飾子：__row--top と __head--top（テキストエリアなど高さのある行で、項目名を上揃えにする）、
+//         --confirm（確認画面。値が複数行になるので項目名を上揃えにする）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-form-table {
+  margin: 0;
+  border-top: 1px solid $color-line-gray;
+
+  &__row {
+    display: grid;
+    gap: rem(12);
+    padding: rem(20) 0;
+    border-bottom: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      grid-template-columns: rem(250) minmax(0, 1fr);
+      gap: rem(40);
+      align-items: center;
+      padding: rem(28) 0;
+    }
+  }
+
+  &__row--top {
+    align-items: start;
+  }
+
+  &--confirm > &__row {
+    align-items: start;
+  }
+
+  // 上揃えの行の項目名。入力欄の内側の余白に合わせ、欄の 1 行目と並ぶようにする
+  &__head--top {
+    @include mq('lg') {
+      padding-top: rem(16);
+    }
+  }
+
+  &__head,
+  &__body {
+    margin: 0;
+  }
+
+  &__label {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    font-size: fluid(15, 16);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+  }
+
+  &__value {
+    font-size: fluid(15, 16);
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+}

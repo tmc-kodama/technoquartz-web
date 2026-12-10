@@ -1,0 +1,58 @@
+// =============================================================
+// c-form-steps：フォームの手順（入力 → 確認 → 完了）
+// 使う場所：お問い合わせの入力・確認・完了
+// Figma：お問い合わせ_pc 759:11670 のステップ
+// いまの段階は aria-current="step" で示し、その項目だけ黒地にする
+// =============================================================
+@use '../../foundation' as *;
+
+.c-form-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: rem(6);
+  width: 100%; // SP は横幅いっぱいに 3 等分（Figma SP 778:27933）
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('md') {
+    display: flex;
+    gap: rem(10);
+    justify-content: center;
+    width: auto;
+  }
+
+  &__item {
+    display: flex;
+    gap: rem(6);
+    align-items: center;
+    justify-content: center;
+    padding: rem(8) rem(10);
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+    background-color: $color-white;
+    border: 1px solid $color-line-gray;
+
+    @include mq('md') {
+      gap: rem(10);
+      padding: rem(10) rem(28);
+    }
+
+    &[aria-current='step'] {
+      color: $color-white;
+      background-color: $color-black;
+      border-color: $color-black;
+    }
+  }
+
+  &__num {
+    font-family: $font-family-en;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__item[aria-current='step'] &__num {
+    color: $color-red;
+  }
+}

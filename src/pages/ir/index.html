@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IR｜テクノクオーツ株式会社</title>
+    <meta
+      name="description"
+      content="テクノクオーツの株主・投資家の皆さま向け情報。決算公告（電子公告）や事業報告書などの IR 資料をご覧いただけます。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body>
+    <!-- IRトップ（Figma: IR_トップ_pc 759:13092 / _sp 778:27045） -->
+    <!-- ヘッダーのメニューに IR の項目が無いため、body に data-category は付けていない -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-page-hero">
+        <img
+          class="c-page-hero__image"
+          src="@/images/ir/hero.webp"
+          alt=""
+          width="2400"
+          height="690"
+          fetchpriority="high"
+        />
+        <div class="l-container c-page-hero__container">
+          <h1 class="c-page-hero__title">
+            <span class="c-page-hero__title-en" lang="en">INVESTOR RELATIONS</span>
+            <span class="c-page-hero__title-ja">IR</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- イントロ -->
+      <div class="p-ir-intro">
+        <div class="l-container">
+          <p class="p-ir-intro__text">
+            株主・投資家の皆さまに向けて、<br />決算公告やIR資料などの情報をご紹介します。（仮の文章）
+          </p>
+        </div>
+      </div>
+
+      <!-- IR 情報（下層ページへのリンク） -->
+      <section class="p-ir-menu" aria-labelledby="ir-menu-title">
+        <div class="l-container">
+          <h2 class="c-section-title c-section-title--center" id="ir-menu-title">
+            <span class="c-section-title__en" lang="en">IR INFORMATION</span>
+            <span class="c-section-title__ja">IR情報</span>
+          </h2>
+          <ul class="p-ir-menu__list" role="list">
+            <li class="p-ir-menu__item">
+              <a class="p-ir-card" href="/ir/announcement/">
+                <img
+                  class="p-ir-card__image"
+                  src="@/images/ir/card-announcement.webp"
+                  alt=""
+                  width="1160"
+                  height="497"
+                  loading="lazy"
+                />
+                <span class="p-ir-card__body">
+                  <span class="p-ir-card__title">決算公告（電子公告）</span>
+                  <span class="p-ir-card__text"
+                    >会社法に基づく決算公告を掲載しています。過去の決算公告もご覧いただけます。</span
+                  >
+                </span>
+              </a>
+            </li>
+            <li class="p-ir-menu__item">
+              <!-- IR資料の URL は案（docs/pages.md の URL 設計に無いため /ir/library/ にしている） -->
+              <a class="p-ir-card" href="/ir/library/">
+                <img
+                  class="p-ir-card__image"
+                  src="@/images/ir/card-library.webp"
+                  alt=""
+                  width="1160"
+                  height="497"
+                  loading="lazy"
+                />
+                <span class="p-ir-card__body">
+                  <span class="p-ir-card__title">IR資料</span>
+                  <span class="p-ir-card__text"
+                    >事業報告書など、各種IR資料をご覧いただけます。</span
+                  >
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">IR</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

@@ -37,6 +37,7 @@
 @use 'object/component/back-nav';
 @use 'object/component/arrow-card';
 @use 'object/component/tag';
+@use 'object/component/file-card';
 
 // Project
 @use 'object/project/company';
@@ -54,6 +55,9 @@
 @use 'object/project/sustainability-policy';
 @use 'object/project/sustainability-childcare';
 @use 'object/project/ir';
+
+// IR
+@use 'object/project/ir-library';
 
 // Utility
 @use 'object/utility/visually-hidden';

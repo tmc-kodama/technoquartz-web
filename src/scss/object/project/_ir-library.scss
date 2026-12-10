@@ -1,0 +1,170 @@
+// =============================================================
+// p-ir-library：IR資料ページ（/ir/library/）
+// Figma：IR資料_pc 532:23989 / _sp 778:27323
+// イントロ（グループ会社サイトへの案内）→ 事業報告書（カードの格子）→ 決算短信（年度ごとの行）
+// =============================================================
+@use '../../foundation' as *;
+
+// イントロ
+.p-ir-library-intro {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+    justify-items: center;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+    text-align: center;
+  }
+
+  // グループ会社（別サイト）へのリンク。白地に黒い枠の角丸
+  &__link {
+    display: inline-flex;
+    gap: rem(14);
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: rem(16) rem(24);
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-decoration: none;
+    background-color: $color-white;
+    border: 1px solid $color-black;
+    border-radius: rem(30);
+    transition: background-color $duration-base;
+
+    @include mq('md') {
+      width: auto;
+      padding-inline: rem(40);
+    }
+
+    @include hover {
+      background-color: $color-light-gray1;
+    }
+
+    // キーボード操作でもマウスと同じく背景を変える
+    &:focus-visible {
+      background-color: $color-light-gray1;
+    }
+  }
+
+  &__link-icon {
+    flex-shrink: 0;
+  }
+}
+
+// 事業報告書・決算短信の共通の外枠
+.p-ir-library-section {
+  padding-block: rem(80);
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &--reports {
+    background-color: $color-light-gray1;
+  }
+
+  &--tanshin {
+    background-color: $color-light-gray;
+  }
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      gap: rem(60);
+    }
+  }
+
+  // 決算短信は見出し・注記・一覧の間隔を詰める（Figma：見出しの下 40px）
+  &--tanshin &__inner {
+    @include mq('lg') {
+      gap: rem(40);
+    }
+  }
+
+  &__note {
+    margin: 0;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__note--center-pc {
+    @include mq('lg') {
+      text-align: center;
+    }
+  }
+}
+
+// 事業報告書のカードの格子（SP 1 列、タブレット 2 列、PC 3 列）
+.p-ir-library-reports {
+  display: grid;
+  gap: rem(16);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(24);
+  }
+}
+
+// 決算短信：年度ごとの行（PC は左に年度、右に 2 列のリンク）
+.p-ir-library-years {
+  border-top: 1px solid $color-black;
+
+  &__row {
+    display: grid;
+    gap: rem(20);
+    padding-block: rem(30);
+    border-bottom: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      grid-template-columns: rem(200) minmax(0, 1fr);
+      column-gap: rem(40);
+    }
+  }
+
+  &__year {
+    margin: 0;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+
+    // リンクの文字の高さに揃える（Figma：上に 14px）
+    @include mq('lg') {
+      padding-top: rem(14);
+    }
+  }
+
+  &__links {
+    display: grid;
+    gap: rem(16);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @include mq('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

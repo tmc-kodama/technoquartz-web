@@ -1,0 +1,79 @@
+// =============================================================
+// c-file-card：白い四角の PDF などへのリンク（タイトル＋アイコン、右端に山括弧）
+// 使う場所：IR資料の事業報告書・決算短信
+// Figma：Report / 第48期（PC 532:24037）、Link / 決算短信（PC 576:25263）
+// 修飾子：--compact（決算短信の小さいリンク。余白と文字を小さくする）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-file-card {
+  display: flex;
+  gap: rem(12);
+  align-items: center;
+  height: 100%;
+  padding: rem(24) rem(24) rem(24) rem(28);
+  text-decoration: none;
+  background-color: $color-white;
+
+  &::after {
+    flex-shrink: 0;
+    width: rem(12);
+    height: rem(12);
+    content: '';
+    background: url('@/images/icons/chevron-small.svg') no-repeat center / contain;
+    transition: translate $duration-base;
+  }
+
+  @include hover {
+    &::after {
+      translate: rem(3) 0;
+    }
+  }
+
+  // キーボード操作でもマウスと同じく山括弧を動かす
+  &:focus-visible::after {
+    translate: rem(3) 0;
+  }
+
+  &__body {
+    display: grid;
+    flex: 1;
+    gap: rem(4);
+    min-width: 0;
+  }
+
+  // 「2023年3月期」などの小さな補足
+  &__label {
+    font-size: rem(13);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  // 最新版の目印（「LATEST｜2024年3月期」）は赤くする
+  &__label--latest {
+    color: $color-red;
+  }
+
+  &__title {
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // タイトルの後ろに置くアイコン（PDF・別サイト）。文字に続けて並べ、折り返しても行末に付く
+  &__icon {
+    display: inline-block;
+    height: auto;
+    margin-left: rem(6);
+    vertical-align: middle;
+  }
+
+  &--compact {
+    padding: rem(18) rem(20) rem(18) rem(24);
+  }
+
+  &--compact &__title {
+    font-size: rem(15);
+  }
+}

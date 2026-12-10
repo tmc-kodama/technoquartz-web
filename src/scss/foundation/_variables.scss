@@ -8,13 +8,18 @@ $color-black: #222;
 $color-dark-gray: #464646;
 $color-text-gray: #888; // Figma: color/text-gray（ぱんくずの非現在地）
 $color-line-gray: #ccc;
-$color-light-gray: #f8f8f8; // Figma: color/light-gray2（メガメニュー背景）
+$color-light-gray: #f8f8f8; // Figma: color/light-gray2（メガメニュー・メッセージ背景）
+$color-light-gray1: #eee; // Figma: color/light-gray1（企業情報カードの背景）
 $color-placeholder: #c7c7c7; // 画像未支給の枠
 $color-white: #fff;
 $color-white-line: rgb(255 255 255 / 10%); // 濃色背景上の区切り線
 $color-red: #fb1730;
 $color-navy: #20222a; // Figma: 20222A
 $color-gradient-end: #5c5c5c; // 英字見出しのグラデーション終点（Figma: gradation_dark）
+$color-gradient-light-end: #acacac; // 濃色背景上の英字見出し（Figma: gradation_light）
+$color-overlay-dark: rgb(34 34 34 / 50%); // 写真の上に敷く半透明の黒（経営理念のスローガン）
+$color-overlay-white: rgb(255 255 255 / 30%); // カードのラベル背景
+$color-placeholder-dark: #cacaca; // 写真の読み込み前の背景
 $shadow-panel: 0 0.625rem 1.25rem rgb(0 0 0 / 5%); // メガメニューの影
 
 // 文字
@@ -28,6 +33,7 @@ $font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-medium: 500;
 $font-weight-semibold: 600;
+$font-weight-bold: 700;
 
 // ブレイクポイント（min-width で上書きしていくモバイルファースト）
 // xl はヘッダー・フッターの PC 表示専用。項目数が多く 1024px では収まらないため。
@@ -46,6 +52,7 @@ $header-height-pc: 6.25rem; // 100px
 
 // 動き
 $duration-base: 0.2s;
+$radius-card: 1.25rem; // 20px
 
 // z-index（重なり順は一覧で管理する）
 $z-index: (

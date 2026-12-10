@@ -1,0 +1,58 @@
+// =============================================================
+// c-section-title：セクション見出し（英字＋日本語）
+// 使う場所：各ページのセクション見出し（h2）
+// Figma：H2（PC: 英字 60px / 日本語 16px、SP: 36px / 14px）
+// 修飾子：
+//   --center    中央揃え
+//   --center-pc PC だけ中央揃え（SP は左揃え）
+//   --light     濃色背景用（白いグラデーション文字）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-section-title {
+  display: flex;
+  flex-direction: column;
+  gap: rem(10);
+  align-items: flex-start;
+  margin: 0;
+  font-weight: $font-weight-medium;
+
+  @include mq('lg') {
+    gap: rem(20);
+  }
+
+  &__en {
+    @include text-gradient-dark;
+
+    font-family: $font-family-en;
+    font-size: fluid(36, 60);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  &__ja {
+    font-size: fluid(14, 16);
+    line-height: 1.8;
+  }
+
+  &--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  &--center-pc {
+    @include mq('lg') {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &--light {
+    color: $color-white;
+  }
+
+  &--light &__en {
+    @include text-gradient-light;
+  }
+}

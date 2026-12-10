@@ -1,0 +1,62 @@
+// =============================================================
+// c-link-card：写真＋ラベルの大きなリンクカード（角丸）
+// 使う場所：企業情報トップの「会社概要」「役員紹介」など、下層ページへの入口
+// Figma：COMPANY INFORMATION の set（PC 580px 幅 / SP 335px 幅）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-link-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  border-radius: $radius-card;
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 580 / 326;
+    object-fit: cover;
+    background-color: $color-placeholder;
+    transition: scale 0.4s;
+  }
+
+  &__label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    justify-content: space-between;
+    padding: rem(15);
+    font-size: fluid(16, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+    background-color: $color-overlay-white;
+
+    @include mq('lg') {
+      padding: rem(20);
+    }
+
+    &::after {
+      @include arrow-circle(24);
+
+      transition: translate $duration-base;
+
+      @include mq('lg') {
+        width: rem(28);
+        height: rem(28);
+      }
+    }
+  }
+
+  @include hover {
+    .c-link-card__image {
+      scale: 1.05;
+    }
+
+    .c-link-card__label::after {
+      translate: rem(4) 0;
+    }
+  }
+}

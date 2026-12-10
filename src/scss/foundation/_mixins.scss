@@ -43,3 +43,10 @@
   content: '';
   background: url('@/images/icons/arrow-circle.svg') no-repeat center / contain;
 }
+
+/// 濃色背景上の英字見出しのグラデーション文字（Figma: gradation_light）
+@mixin text-gradient-light {
+  color: transparent;
+  background-image: linear-gradient(to bottom, v.$color-white, v.$color-gradient-light-end);
+  background-clip: text;
+}

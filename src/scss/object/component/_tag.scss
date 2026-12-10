@@ -1,0 +1,18 @@
+// =============================================================
+// c-tag：分類を表す小さな枠付きラベル（「寄付」「教育」など）
+// 使う場所：地域貢献の一覧カード・詳細ページの分類
+// Figma：DS/Tag
+// =============================================================
+@use '../../foundation' as *;
+
+.c-tag {
+  display: inline-block;
+  padding: rem(2) rem(12);
+  font-size: rem(12);
+  font-weight: $font-weight-regular;
+  line-height: 1.6;
+  white-space: nowrap;
+  background-color: $color-white;
+  border: 1px solid $color-black;
+  border-radius: rem(14);
+}

@@ -15,9 +15,11 @@ import { initMegaMenu } from './modules/mega-menu.js';
 import { initAccordion } from './modules/accordion.js';
 import { initMapEmbed } from './modules/map-embed.js';
 import { initDisclosureGroup } from './modules/disclosure-group.js';
+import { initCardFilter } from './modules/card-filter.js';
 
 initDrawer();
 initMegaMenu();
 initAccordion();
 initMapEmbed();
 initDisclosureGroup();
+initCardFilter();

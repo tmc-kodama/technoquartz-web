@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>地域貢献｜サステナビリティ｜テクノクオーツ株式会社</title>
+    <meta
+      name="description"
+      content="テクノクオーツの地域貢献活動。事業所のある山形で、企業版ふるさと納税による寄付、教育・文化・スポーツへの支援、地域行事への協力などを行っています。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body data-category="sustainability">
+    <!-- 地域貢献一覧（Figma: サステナビリティ_地域貢献一覧_pc 759:15044 / _sp 776:27186） -->
+    <!-- WordPress 化のときは、カード 1 枚を 1 件の投稿（分類はタクソノミー）から出力する想定 -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-sub-hero">
+        <img
+          class="c-sub-hero__image"
+          src="@/images/common/sub-hero/default.webp"
+          alt=""
+          width="1000"
+          height="667"
+          fetchpriority="high"
+        />
+        <div class="l-container c-sub-hero__container">
+          <h1 class="c-sub-hero__title">地域貢献</h1>
+        </div>
+      </div>
+
+      <div class="p-community-list js-card-filter">
+        <div class="l-container">
+          <p class="p-community-list__lead">
+            テクノクオーツは、事業所のある山形の一員として、教育・文化・スポーツなど地域のさまざまな活動を支援しています。（仮の文章）
+          </p>
+
+          <!-- 分類で絞り込むボタン（押すと下のカードが切り替わる） -->
+          <div class="p-community-filter" role="group" aria-label="分類で絞り込む">
+            <button
+              class="p-community-filter__button js-card-filter-button"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              すべて
+            </button>
+            <button
+              class="p-community-filter__button js-card-filter-button"
+              type="button"
+              data-filter="donation"
+              aria-pressed="false"
+            >
+              寄付
+            </button>
+            <button
+              class="p-community-filter__button js-card-filter-button"
+              type="button"
+              data-filter="education"
+              aria-pressed="false"
+            >
+              教育
+            </button>
+            <button
+              class="p-community-filter__button js-card-filter-button"
+              type="button"
+              data-filter="culture"
+              aria-pressed="false"
+            >
+              文化・スポーツ
+            </button>
+            <button
+              class="p-community-filter__button js-card-filter-button"
+              type="button"
+              data-filter="event"
+              aria-pressed="false"
+            >
+              地域行事
+            </button>
+          </div>
+          <p class="u-visually-hidden js-card-filter-status" role="status"></p>
+
+          <ul class="p-community-cards p-community-list__cards" role="list">
+            <li class="p-community-cards__item js-card-filter-item" data-category="education">
+              <a class="p-community-card" href="/sustainability/community/internship/">
+                <!-- 写真が未支給のためグレーの枠を置いている。支給後に <img> に差し替える -->
+                <span class="p-community-card__image p-community-card__image--placeholder"></span>
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">教育</span>
+                    <span class="p-community-card__date">毎年</span>
+                  </p>
+                  <h2 class="p-community-card__title">地元高校・短大生のインターンシップ</h2>
+                  <p class="p-community-card__text">
+                    毎年、高校生・短大生の職業体験を受け入れています。2020年度は感染拡大防止のため見合わせました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="donation">
+              <a class="p-community-card" href="/sustainability/community/furusato-2025/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/furusato-2025.webp"
+                  alt=""
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">寄付</span>
+                    <span class="p-community-card__date">2025年</span>
+                  </p>
+                  <h2 class="p-community-card__title">
+                    企業版ふるさと納税（Y-biz運営事業・ラーメンプロジェクト推進事業など）
+                  </h2>
+                  <p class="p-community-card__text">
+                    山形市売上増進支援センター（Y-biz）運営事業、ラーメンプロジェクト推進事業などへ寄付し、山形市長より感謝状をいただきました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="donation">
+              <a class="p-community-card" href="/sustainability/community/yamagata-pref-2024/">
+                <!-- 写真が未支給のためグレーの枠を置いている。支給後に <img> に差し替える -->
+                <span class="p-community-card__image p-community-card__image--placeholder"></span>
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">寄付</span>
+                    <span class="p-community-card__date">2024年</span>
+                  </p>
+                  <h2 class="p-community-card__title">
+                    山形県への寄付（景観魅力発信事業・大雨災害義援金）
+                  </h2>
+                  <p class="p-community-card__text">
+                    「やまがたの誇れる景観魅力発信事業」へ200万円を寄附。令和6年7月の大雨災害の被災者へ義援金100万円を寄附しました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="donation">
+              <a class="p-community-card" href="/sustainability/community/suksk-2025/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/suksk-2025.webp"
+                  alt=""
+                  width="800"
+                  height="586"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">寄付</span>
+                    <span class="p-community-card__date">2025年2月</span>
+                  </p>
+                  <h2 class="p-community-card__title">
+                    SUKSK生活推進事業・Y-biz運営事業・五堰整備事業への寄付
+                  </h2>
+                  <p class="p-community-card__text">
+                    3つの事業へ500万円を寄付し、山形市長より感謝状をいただきました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="donation">
+              <a class="p-community-card" href="/sustainability/community/bunka-2023/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/bunka-2023.webp"
+                  alt=""
+                  width="800"
+                  height="583"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">寄付</span>
+                    <span class="p-community-card__date">2023年</span>
+                  </p>
+                  <h2 class="p-community-card__title">
+                    文化創造市推進事業（やまがた秋の芸術祭開催事業ほか）への寄付
+                  </h2>
+                  <p class="p-community-card__text">
+                    文化創造市推進事業へ500万円を寄付し、山形市長より感謝状をいただきました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="donation">
+              <a class="p-community-card" href="/sustainability/community/bunka-uij-2022/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/bunka-uij-2022.webp"
+                  alt=""
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">寄付</span>
+                    <span class="p-community-card__date">2022年</span>
+                  </p>
+                  <h2 class="p-community-card__title">
+                    文化創造市推進事業・UIJターン就業応援事業・若者定着促進事業への寄付
+                  </h2>
+                  <p class="p-community-card__text">
+                    4つの事業の支援として1,000万円を寄付し、山形市長より感謝状をいただきました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="donation">
+              <a class="p-community-card" href="/sustainability/community/q1-project/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/q1-project.webp"
+                  alt=""
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">寄付</span>
+                    <span class="p-community-card__date">2021年</span>
+                  </p>
+                  <h2 class="p-community-card__title">
+                    Q1プロジェクト推進事業・若者定着促進事業への寄付
+                  </h2>
+                  <p class="p-community-card__text">
+                    企業版ふるさと納税として500万円を寄付。山形新聞（2021年12月4日）にも掲載されました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="culture">
+              <a class="p-community-card" href="/sustainability/community/yamakyo/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/yamakyo.webp"
+                  alt=""
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">文化・スポーツ</span>
+                    <span class="p-community-card__date">2020年</span>
+                  </p>
+                  <h2 class="p-community-card__title">山形交響楽団への支援</h2>
+                  <p class="p-community-card__text">
+                    活動自粛を余儀なくされた山形交響楽団の支援として、企業版ふるさと納税で500万円を寄付しました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="culture">
+              <a class="p-community-card" href="/sustainability/community/montedio/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/montedio.webp"
+                  alt=""
+                  width="800"
+                  height="439"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">文化・スポーツ</span>
+                    <span class="p-community-card__date">継続</span>
+                  </p>
+                  <h2 class="p-community-card__title">
+                    地元プロサッカー「モンテディオ山形」の応援
+                  </h2>
+                  <p class="p-community-card__text">
+                    CSRパートナー（正会員）として、障がい者の方々や県内の小中高生などの招待にチケットを活用いただいています。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="education">
+              <a class="p-community-card" href="/sustainability/community/school-materials/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/school-materials.webp"
+                  alt=""
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">教育</span>
+                    <span class="p-community-card__date">2021年・2016年</span>
+                  </p>
+                  <h2 class="p-community-card__title">地元養護学校・聾学校への教材寄贈</h2>
+                  <p class="p-community-card__text">
+                    創業45周年・40周年を記念し、山形聾学校と上山高等養護学校へ教材を寄贈しました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+            <li class="p-community-cards__item js-card-filter-item" data-category="event">
+              <a class="p-community-card" href="/sustainability/community/imoni/">
+                <img
+                  class="p-community-card__image"
+                  src="@/images/sustainability/community/imoni.webp"
+                  alt=""
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+                <div class="p-community-card__body">
+                  <p class="p-community-card__meta">
+                    <span class="c-tag">地域行事</span>
+                    <span class="p-community-card__date">2018年</span>
+                  </p>
+                  <h2 class="p-community-card__title">
+                    日本一の芋煮会フェスティバル「三代目鍋太郎」製作費の寄付
+                  </h2>
+                  <p class="p-community-card__text">
+                    山形市の秋の風物詩で使用する大鍋「三代目鍋太郎」の製作費を寄付しました。
+                  </p>
+                  <span class="p-community-card__more" aria-hidden="true">詳しく見る</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+
+          <div class="c-back-nav p-community-list__back">
+            <a class="c-back-link" href="/sustainability/">サステナビリティトップへ</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item">
+          <a class="c-breadcrumb__link" href="/sustainability/">サステナビリティ</a>
+        </li>
+        <li class="c-breadcrumb__item" aria-current="page">地域貢献</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

@@ -1,0 +1,376 @@
+// =============================================================
+// p-community-*：地域貢献の一覧（/sustainability/community/）と詳細（/sustainability/community/〇〇/）
+// Figma：地域貢献一覧（PC 759:15044 / SP 776:27186）、地域貢献詳細（PC 759:15174 / SP 777:27003）
+// カード（p-community-card）は一覧と詳細の「その他の地域貢献」で共通
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- 一覧ページ ----
+.p-community-list {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+    text-align: center;
+  }
+
+  &__cards,
+  &__back {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(50);
+    }
+  }
+}
+
+// 分類で絞り込むボタン（押されているものは黒）
+.p-community-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(10) rem(12);
+  margin-top: rem(40);
+
+  @include mq('lg') {
+    margin-top: rem(50);
+  }
+
+  &__button {
+    padding: rem(7) rem(23); // 枠線の分を引いて Figma の上下 8px・左右 24px に合わせる
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-black;
+    cursor: pointer;
+    background-color: $color-white;
+    border: 1px solid $color-line-gray;
+    border-radius: rem(20);
+    transition: border-color $duration-base;
+
+    @include hover {
+      border-color: $color-black;
+    }
+
+    &[aria-pressed='true'] {
+      color: $color-white;
+      background-color: $color-black;
+      border-color: $color-black;
+    }
+  }
+}
+
+// ---- カード（写真＋分類・年＋タイトル＋説明＋詳しく見る） ----
+.p-community-cards {
+  display: grid;
+  gap: rem(20);
+  padding: 0;
+  margin-bottom: 0;
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(40);
+  }
+
+  // 絞り込みで非表示にしたカード（display を指定しているため hidden 属性だけでは消えない）
+  &__item {
+    display: flex;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.p-community-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-decoration: none;
+  background-color: $color-white;
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: rem(230);
+    object-fit: cover;
+
+    &--placeholder {
+      background-color: $color-placeholder;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: rem(12);
+    padding: rem(24) rem(30) rem(30);
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+    align-items: center;
+    margin: 0;
+  }
+
+  &__date {
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.8;
+  }
+
+  // 「詳しく見る」はカードの下端に揃える（説明の長さが違っても位置が揃うように）
+  &__more {
+    display: inline-flex;
+    gap: rem(8);
+    align-items: center;
+    align-self: flex-start;
+    padding-top: rem(13);
+    margin-top: auto;
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+
+    &::after {
+      @include arrow-circle(24);
+
+      transition: translate $duration-base;
+    }
+  }
+
+  @include hover {
+    .p-community-card__more::after {
+      translate: rem(3) 0;
+    }
+  }
+
+  &:focus-visible .p-community-card__more::after {
+    translate: rem(3) 0;
+  }
+}
+
+// ---- 詳細ページ：記事 ----
+.p-community-article {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  // 記事は本文が読みやすい 960px 幅（Figma：左右 320px の余白）
+  &__inner {
+    display: grid;
+    gap: rem(40);
+    max-width: rem(960 + 80);
+  }
+
+  &__head {
+    display: grid;
+    gap: rem(16);
+    padding-bottom: rem(30);
+    border-bottom: 1px solid $color-black;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+    align-items: center;
+    margin: 0;
+  }
+
+  &__date {
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(24, 32);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 335 / 208;
+    object-fit: cover;
+
+    @include mq('lg') {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(24);
+    font-size: rem(16);
+    line-height: 2;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+// 記事の下の写真（キャプション付き。SP は 1 列）
+.p-community-gallery {
+  display: grid;
+  gap: rem(20);
+  padding: 0;
+  margin: 0;
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(24);
+  }
+
+  &__item {
+    display: grid;
+    gap: rem(12);
+    margin: 0;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: rem(208);
+    object-fit: cover;
+
+    @include mq('lg') {
+      height: rem(320);
+    }
+
+    // 新聞記事など、切り取らずに全体を見せる画像（余白は白）
+    &--contain {
+      object-fit: contain;
+      background-color: $color-white;
+    }
+
+    &--placeholder {
+      background-color: $color-placeholder;
+    }
+  }
+
+  &__caption {
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+}
+
+// 前後の記事・一覧へ戻る（SP は縦に並べる）
+.p-community-pager {
+  display: grid;
+  gap: rem(20);
+  align-items: center;
+  padding-top: rem(24);
+  border-top: 1px solid $color-line-gray;
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: rem(40);
+    padding-top: rem(40);
+  }
+
+  &__link {
+    display: grid;
+    gap: rem(6);
+    font-size: rem(15);
+    font-weight: $font-weight-medium;
+    line-height: 1.7;
+    text-decoration: none;
+
+    @include hover {
+      text-decoration: underline;
+    }
+
+    &--next {
+      @include mq('lg') {
+        grid-column: 3;
+        text-align: right;
+      }
+    }
+  }
+
+  &__label {
+    font-family: $font-family-en;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__list {
+    justify-self: start;
+    padding: rem(14) rem(20);
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-decoration: none;
+    background-color: $color-white;
+    border: 1px solid $color-black;
+    border-radius: rem(30);
+    transition:
+      color $duration-base,
+      background-color $duration-base;
+
+    @include mq('lg') {
+      grid-column: 2;
+      padding-inline: rem(40);
+    }
+
+    @include hover {
+      color: $color-white;
+      background-color: $color-black;
+    }
+  }
+}
+
+// ---- 詳細ページ：その他の地域貢献 ----
+.p-community-related {
+  padding-block: rem(80);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__cards,
+  &__back {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+}

@@ -46,10 +46,12 @@
 @use 'object/project/location-detail';
 @use 'object/project/sustainability';
 @use 'object/project/sustainability-message';
+@use 'object/project/sustainability-health';
 @use 'object/project/sustainability-environment';
 @use 'object/project/sustainability-community';
 @use 'object/project/sustainability-sdgs';
 @use 'object/project/sustainability-policy';
+@use 'object/project/sustainability-childcare';
 
 // Utility
 @use 'object/utility/visually-hidden';

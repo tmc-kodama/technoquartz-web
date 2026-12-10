@@ -1,0 +1,225 @@
+// =============================================================
+// p-childcare-*：子育て支援・女性の活躍推進（/sustainability/childcare/）固有のスタイル
+// Figma：サステナビリティ_子育て支援・女性の活躍推進_pc（466:20748）／_sp（776:26944）
+// 行動計画書（白い枠の文書）と、女性の活躍に関する数値の表で構成する
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- 導入文 ----
+.p-childcare-intro {
+  padding-block: rem(80);
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+
+    @include mq('lg') {
+      text-align: center;
+    }
+  }
+}
+
+// ---- 各セクションの外枠（背景は薄いグレー。--dark で濃いグレー） ----
+.p-childcare-section {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &--dark {
+    background-color: $color-light-gray1;
+  }
+
+  &__body {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+
+  &__back {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+}
+
+// ---- 行動計画書：白い枠の文書。要素どうしの間隔はすべて 24px ----
+.p-childcare-plan {
+  display: grid;
+  gap: rem(24);
+  padding: rem(30) rem(20);
+  background-color: $color-white;
+
+  @include mq('lg') {
+    padding: rem(60);
+  }
+
+  // 表題と会社名・日付。SP は縦に積み、PC は左右に置いて下端を揃える
+  &__head {
+    display: grid;
+    padding-bottom: rem(24);
+    border-bottom: 1px solid $color-black;
+
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: rem(20);
+      align-items: end;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(22, 30);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // 会社名と日付は右揃え（SP は Figma どおり左に置いたまま、行の中で右揃え）
+  &__meta {
+    display: grid;
+    gap: rem(2);
+    justify-items: end;
+    justify-self: start;
+    font-size: rem(14);
+    line-height: 1.6;
+    color: $color-text-gray;
+
+    @include mq('lg') {
+      justify-self: end;
+    }
+  }
+
+  &__meta-line {
+    margin: 0;
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+  }
+
+  // 「1．計画期間」など
+  &__heading {
+    margin: 0;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // 「【目標1】」「【対　策】」
+  &__label {
+    margin: 0;
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+  }
+
+  // 1 字下げの本文
+  &__indent {
+    display: grid;
+    gap: rem(4);
+    padding-left: rem(24);
+    margin: 0;
+    font-size: rem(16);
+    line-height: 1.8;
+    list-style: none;
+  }
+
+  &__item {
+    margin: 0;
+  }
+
+  &__note {
+    margin: 0;
+    font-size: rem(14);
+    color: $color-text-gray;
+  }
+}
+
+// ---- 女性の活躍に関する情報の公表：見出し＋表＋注記のまとまりを縦に並べる ----
+.p-childcare-data {
+  display: grid;
+  gap: rem(40);
+
+  @include mq('lg') {
+    gap: rem(60);
+  }
+
+  &__item {
+    display: grid;
+    gap: rem(16);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__notes {
+    margin: 0;
+    font-size: rem(14);
+    line-height: 1.7;
+    color: $color-text-gray;
+  }
+}
+
+// 数値の表。1 列目（区分）は固定幅、数値の列は残りを等分する
+.p-childcare-table {
+  width: 100%;
+  font-size: rem(16);
+  line-height: 1.6;
+  table-layout: fixed;
+  border-collapse: collapse;
+
+  &__col-head {
+    width: rem(120);
+
+    @include mq('lg') {
+      width: rem(280);
+    }
+  }
+
+  &__th,
+  &__td {
+    padding: rem(12) rem(10);
+    border: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      padding: rem(14) rem(24);
+    }
+  }
+
+  &__th {
+    font-weight: $font-weight-medium;
+    text-align: left;
+    background-color: $color-light-gray;
+  }
+
+  // 1 行目（男性・女性など）
+  &__th--col {
+    text-align: center;
+    background-color: $color-light-gray1;
+  }
+
+  &__td {
+    font-family: $font-family-en;
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+    text-align: center;
+    background-color: $color-white;
+  }
+}

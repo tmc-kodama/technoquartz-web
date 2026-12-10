@@ -4,17 +4,19 @@
  *
  * HTML 側の約束：
  *   <div class="js-tabs">
- *     <div role="tablist">
- *       <button class="js-tabs-tab" role="tab" aria-selected="true" aria-controls="panel-1" data-label="01 熱酸化">…</button>
+ *     <div class="js-tabs-list" aria-label="…">
+ *       <button class="js-tabs-tab" id="tab-1" aria-controls="panel-1" data-label="01 熱酸化">…</button>
  *     </div>
- *     <div class="js-tabs-panel" id="panel-1" role="tabpanel">…</div>
+ *     <div class="js-tabs-panel" id="panel-1" aria-labelledby="tab-1">…</div>
  *     <div class="js-tabs-pager" hidden>（前後への移動。省略可）
  *       <button class="js-tabs-prev"><span class="js-tabs-prev-label" data-prefix="前："></span></button>
- *       <span class="js-tabs-current"></span>
+ *       <span class="js-tabs-current"></span> / <span class="js-tabs-total"></span>
  *       <button class="js-tabs-next"><span class="js-tabs-next-label" data-prefix="次："></span></button>
  *     </div>
  *   </div>
- * JS が動かない環境では、すべてのパネルが縦に並んで表示される（隠すのは JS が動いたときだけ）。
+ * role（tablist・tab・tabpanel）・aria-selected・tabindex は JS が付ける。
+ * JS が動かない環境ではタブとして扱われず、すべてのパネルが縦に並んで表示される。
+ * 最初に選ぶのは 1 つ目のタブ。
  * キーボード：← → で隣のタブ、Home / End で最初・最後のタブへ移動して切り替える。
  */
 export function initTabs() {
@@ -23,17 +25,25 @@ export function initTabs() {
     if (tabs.length === 0) return;
     const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
 
+    root.querySelector('.js-tabs-list')?.setAttribute('role', 'tablist');
+    tabs.forEach((tab) => tab.setAttribute('role', 'tab'));
+    panels.forEach((panel) => {
+      if (!panel) return;
+      panel.setAttribute('role', 'tabpanel');
+      // パネル内に操作できる要素が無くても、Tab キーで内容へ移れるようにする
+      panel.tabIndex = 0;
+    });
+
     const pager = root.querySelector('.js-tabs-pager');
     const prev = root.querySelector('.js-tabs-prev');
     const next = root.querySelector('.js-tabs-next');
     const prevLabel = root.querySelector('.js-tabs-prev-label');
     const nextLabel = root.querySelector('.js-tabs-next-label');
     const current = root.querySelector('.js-tabs-current');
+    const total = root.querySelector('.js-tabs-total');
+    const pad = (n) => String(n).padStart(2, '0');
 
-    let index = Math.max(
-      0,
-      tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'),
-    );
+    let index = 0;
 
     const select = (newIndex, { focus = false } = {}) => {
       index = newIndex;
@@ -67,7 +77,7 @@ export function initTabs() {
       // 「前のプロセス：」などの前置きは data-prefix に書く（HTML の改行で余計な空白が入らないよう、まとめて差し込む）
       if (prevLabel) prevLabel.textContent = `${prevLabel.dataset.prefix ?? ''}${label(index - 1)}`;
       if (nextLabel) nextLabel.textContent = `${nextLabel.dataset.prefix ?? ''}${label(index + 1)}`;
-      if (current) current.textContent = String(index + 1).padStart(2, '0');
+      if (current) current.textContent = pad(index + 1);
     };
 
     tabs.forEach((tab, i) => {
@@ -85,16 +95,19 @@ export function initTabs() {
       });
     });
 
-    // 前後のボタンはタブ列から離れた下端にあるため、切り替えたらタブ列の位置まで戻す
+    // 前後のボタンはタブ列から離れた下端にあるため、切り替えたらタブ列の位置まで戻す。
+    // 動きを減らす設定の人にはアニメーションさせない（base.scss の scroll-behavior と同じ考え方）
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const move = (newIndex) => {
       if (newIndex < 0 || newIndex >= tabs.length) return;
       select(newIndex);
       tabs[newIndex].focus({ preventScroll: true });
-      root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      root.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     };
     prev?.addEventListener('click', () => move(index - 1));
     next?.addEventListener('click', () => move(index + 1));
 
+    if (total) total.textContent = pad(tabs.length);
     if (pager) pager.hidden = false;
     select(index);
   });

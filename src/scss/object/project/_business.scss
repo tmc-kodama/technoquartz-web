@@ -272,9 +272,14 @@
       transition: translate $duration-base;
     }
 
-    // 最初・最後の工程では押せないボタンを隠す（PC の左右の位置は保つ）
+    // 最初・最後の工程では押せないボタンを隠す。SP は行ごと詰め、PC は左右の位置を保つ
     &.is-hidden {
-      visibility: hidden;
+      display: none;
+
+      @include mq('lg') {
+        display: inline-flex;
+        visibility: hidden;
+      }
     }
   }
 

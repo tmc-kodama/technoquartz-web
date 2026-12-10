@@ -49,13 +49,11 @@
 
           <div class="p-business-process__body js-tabs">
             <!-- SP はタブが画面に収まらないため、横にスクロールさせる -->
-            <div class="p-business-process__tabs" role="tablist" aria-label="対象プロセス">
+            <div class="p-business-process__tabs js-tabs-list" aria-label="対象プロセス">
               <button
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-01"
                 type="button"
-                role="tab"
-                aria-selected="true"
                 aria-controls="process-01"
                 data-label="01 熱酸化"
               >
@@ -66,11 +64,8 @@
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-02"
                 type="button"
-                role="tab"
-                aria-selected="false"
                 aria-controls="process-02"
                 data-label="02 成膜"
-                tabindex="-1"
               >
                 <span class="p-business-process__tab-num" lang="en">02</span
                 ><span class="p-business-process__tab-name">成膜</span>
@@ -79,11 +74,8 @@
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-03"
                 type="button"
-                role="tab"
-                aria-selected="false"
                 aria-controls="process-03"
                 data-label="03 レジスト・露光・現像"
-                tabindex="-1"
               >
                 <span class="p-business-process__tab-num" lang="en">03</span
                 ><span class="p-business-process__tab-name">レジスト・<br />露光・現像</span>
@@ -92,11 +84,8 @@
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-04"
                 type="button"
-                role="tab"
-                aria-selected="false"
                 aria-controls="process-04"
                 data-label="04 エッチング"
-                tabindex="-1"
               >
                 <span class="p-business-process__tab-num" lang="en">04</span
                 ><span class="p-business-process__tab-name">エッチング</span>
@@ -105,11 +94,8 @@
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-05"
                 type="button"
-                role="tab"
-                aria-selected="false"
                 aria-controls="process-05"
                 data-label="05 アッシャー"
-                tabindex="-1"
               >
                 <span class="p-business-process__tab-num" lang="en">05</span
                 ><span class="p-business-process__tab-name">アッシャー</span>
@@ -118,11 +104,8 @@
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-06"
                 type="button"
-                role="tab"
-                aria-selected="false"
                 aria-controls="process-06"
                 data-label="06 イオン注入"
-                tabindex="-1"
               >
                 <span class="p-business-process__tab-num" lang="en">06</span
                 ><span class="p-business-process__tab-name">イオン注入</span>
@@ -131,11 +114,8 @@
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-07"
                 type="button"
-                role="tab"
-                aria-selected="false"
                 aria-controls="process-07"
                 data-label="07 アニール・活性化"
-                tabindex="-1"
               >
                 <span class="p-business-process__tab-num" lang="en">07</span
                 ><span class="p-business-process__tab-name">アニール・<br />活性化</span>
@@ -144,11 +124,8 @@
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-08"
                 type="button"
-                role="tab"
-                aria-selected="false"
                 aria-controls="process-08"
                 data-label="08 CMP"
-                tabindex="-1"
               >
                 <span class="p-business-process__tab-num" lang="en">08</span
                 ><span class="p-business-process__tab-name">CMP</span>
@@ -157,11 +134,8 @@
                 class="p-business-process__tab js-tabs-tab"
                 id="process-tab-09"
                 type="button"
-                role="tab"
-                aria-selected="false"
                 aria-controls="process-09"
                 data-label="09 洗浄"
-                tabindex="-1"
               >
                 <span class="p-business-process__tab-num" lang="en">09</span
                 ><span class="p-business-process__tab-name">洗浄</span>
@@ -171,9 +145,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-01"
-              role="tabpanel"
               aria-labelledby="process-tab-01"
-              tabindex="0"
             >
               <div class="p-business-process__intro">
                 <h3 class="p-business-process__title">
@@ -304,9 +276,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-02"
-              role="tabpanel"
               aria-labelledby="process-tab-02"
-              tabindex="0"
             >
               <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
               <div class="p-business-process__intro">
@@ -319,9 +289,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-03"
-              role="tabpanel"
               aria-labelledby="process-tab-03"
-              tabindex="0"
             >
               <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
               <div class="p-business-process__intro">
@@ -334,9 +302,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-04"
-              role="tabpanel"
               aria-labelledby="process-tab-04"
-              tabindex="0"
             >
               <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
               <div class="p-business-process__intro">
@@ -349,9 +315,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-05"
-              role="tabpanel"
               aria-labelledby="process-tab-05"
-              tabindex="0"
             >
               <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
               <div class="p-business-process__intro">
@@ -364,9 +328,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-06"
-              role="tabpanel"
               aria-labelledby="process-tab-06"
-              tabindex="0"
             >
               <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
               <div class="p-business-process__intro">
@@ -379,9 +341,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-07"
-              role="tabpanel"
               aria-labelledby="process-tab-07"
-              tabindex="0"
             >
               <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
               <div class="p-business-process__intro">
@@ -394,9 +354,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-08"
-              role="tabpanel"
               aria-labelledby="process-tab-08"
-              tabindex="0"
             >
               <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
               <div class="p-business-process__intro">
@@ -409,9 +367,7 @@
             <div
               class="p-business-process__panel js-tabs-panel"
               id="process-09"
-              role="tabpanel"
               aria-labelledby="process-tab-09"
-              tabindex="0"
             >
               <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
               <div class="p-business-process__intro">
@@ -422,7 +378,7 @@
               </div>
             </div>
 
-            <!-- 前後の工程へ移動する。文言・表示の切り替えは JS で行う（JS が無い環境では表示しない） -->
+            <!-- 前後の工程へ移動する。文言・番号は JS で書き込む（JS が無い環境では表示しない） -->
             <div class="p-business-process__pager js-tabs-pager" hidden>
               <button
                 class="p-business-process__pager-button p-business-process__pager-button--prev js-tabs-prev"
@@ -431,7 +387,7 @@
                 <span class="js-tabs-prev-label" data-prefix="前のプロセス："></span>
               </button>
               <p class="p-business-process__pager-count" lang="en">
-                <span class="js-tabs-current">01</span> / 09
+                <span class="js-tabs-current">01</span> / <span class="js-tabs-total">09</span>
               </p>
               <button
                 class="p-business-process__pager-button p-business-process__pager-button--next js-tabs-next"

@@ -1,0 +1,1078 @@
+// =============================================================
+// p-top-*：トップページ（/）固有のスタイル
+// Figma：トップページ_pc（756:11305）／_sp（756:11667）
+// メインビジュアル → 技術 → 設備 → 工場 → わたしたちについて → 採用情報 → お知らせ
+// トップページはコンテンツ幅が他のページ（1200px）より広い 1320px のため、l-container は使わず各 Block で幅を決めている
+// 写真の切り抜き・重ね合わせは Figma の配置に合わせて書き出した画像（images/top/）で再現している
+// =============================================================
+@use '../../foundation' as *;
+
+// トップページのコンテンツ幅（左右の余白 SP 20px／PC 40px は l-container と同じ）
+%p-top-container {
+  width: 100%;
+  max-width: calc(#{$content-width-wide} + #{rem(40)} * 2);
+  padding-inline: rem(20);
+  margin-inline: auto;
+
+  @include mq('md') {
+    padding-inline: rem(40);
+  }
+}
+
+// -------------------------------------------------------------
+// 見出し（英字＋日本語）。他のページの c-section-title より大きい（英字 90px／日本語 24px）
+// 修飾子：--light 濃色背景用、--center 中央揃え、--center-sp SP だけ中央揃え、--small お知らせ用（英字 72px）
+// -------------------------------------------------------------
+.p-top-heading {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(10, 24);
+  align-items: flex-start;
+  margin: 0;
+
+  &__en {
+    @include text-gradient-dark;
+
+    font-family: $font-family-en;
+    font-size: fluid(48, 90);
+    font-weight: $font-weight-semibold;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  &__ja {
+    font-size: fluid(16, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+  }
+
+  &--light {
+    color: $color-white;
+  }
+
+  &--light &__en {
+    @include text-gradient-light;
+  }
+
+  &--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  &--center-sp {
+    @include mq-down('lg') {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &--small &__en {
+    font-size: fluid(48, 72);
+  }
+
+  &--small &__ja {
+    font-size: fluid(16, 20);
+    font-weight: $font-weight-regular;
+  }
+}
+
+// -------------------------------------------------------------
+// メインビジュアル
+// -------------------------------------------------------------
+.p-top-mv {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-white;
+
+  // 左上から斜めにかかる白い光の帯（Figma の回転した長方形）
+  &::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+    background-image: linear-gradient(
+      155deg,
+      $color-hero-fade-none 15%,
+      $color-light-band 30%,
+      $color-hero-fade-none 50%
+    );
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 75% center;
+  }
+
+  // 石英ガラスのレンズ。SP は文章の下、PC は右側に大きく置く
+  &__lens {
+    position: absolute;
+    top: rem(258);
+    left: rem(-92);
+    width: rem(545);
+    max-width: none;
+    height: auto;
+    opacity: 0.9;
+
+    @include mq('md') {
+      right: -10%;
+      left: auto;
+      width: 80%;
+    }
+
+    @include mq('lg') {
+      top: 0;
+      right: 2.4%;
+      width: 68.8%;
+    }
+  }
+
+  &__inner {
+    @extend %p-top-container;
+
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: rem(755);
+    padding-top: rem(40);
+    padding-bottom: rem(40);
+
+    @include mq('lg') {
+      min-height: rem(800);
+      padding-top: rem(120);
+      padding-bottom: rem(60);
+    }
+  }
+
+  &__title {
+    @include text-gradient-dark;
+
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: fluid(60, 130);
+    font-weight: $font-weight-bold;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  &__lead {
+    margin-top: fluid(20, 40);
+    font-size: fluid(16, 18);
+    line-height: 2;
+  }
+
+  // 最新のお知らせ 1 件（すりガラスの帯）
+  &__topics {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    padding: rem(20);
+    margin-top: auto;
+    background-color: $color-overlay-white-faint;
+    border: 1px solid $color-overlay-white-half;
+    backdrop-filter: blur(rem(4));
+
+    @include mq('lg') {
+      flex-direction: row;
+      gap: rem(30);
+      align-items: center;
+      padding: rem(25) rem(40);
+    }
+  }
+
+  // 「TOPICS」の横の赤い丸。SP は両側、PC は右側だけ
+  &__topics-label {
+    display: flex;
+    gap: rem(12);
+    align-items: center;
+    align-self: center;
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: fluid(20, 24);
+    font-weight: $font-weight-semibold;
+    line-height: 0.9;
+
+    &::before,
+    &::after {
+      width: rem(8);
+      height: rem(8);
+      content: '';
+      background-color: $color-red;
+      border-radius: 50%;
+
+      @include mq('lg') {
+        width: rem(12);
+        height: rem(12);
+      }
+    }
+
+    @include mq('lg') {
+      gap: rem(30);
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  &__topics-link {
+    display: flex;
+    flex-direction: column;
+    gap: rem(4);
+    text-decoration: none;
+
+    @include mq('lg') {
+      flex-direction: row;
+      gap: rem(20);
+      align-items: center;
+    }
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__topics-date {
+    font-family: $font-family-en;
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-semibold;
+    line-height: 1.6;
+  }
+
+  &__topics-title {
+    font-size: rem(16);
+    line-height: 1.6;
+  }
+}
+
+// -------------------------------------------------------------
+// 技術（濃色の写真の上に中央揃えの文章）
+// -------------------------------------------------------------
+.p-top-technology {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: rem(775);
+  overflow: hidden;
+  color: $color-white;
+  background-color: $color-black;
+
+  @include mq('lg') {
+    min-height: rem(900);
+  }
+
+  // SP は写真の左側（石英のリング）を見せる
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 10% center;
+
+    @include mq('lg') {
+      object-position: center;
+    }
+  }
+
+  &__inner {
+    @extend %p-top-container;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(40);
+    align-items: center;
+    padding-block: rem(80);
+  }
+
+  &__text {
+    font-size: fluid(14, 16);
+    line-height: 2;
+    text-align: center;
+  }
+}
+
+// -------------------------------------------------------------
+// 設備（写真 3 枚＋文章）
+// SP：大きい写真 → 炎の写真（右に重ねる） → 文章 → 機械の写真（全幅）
+// PC：左に大きい写真と機械の写真、右に文章と炎の写真
+// -------------------------------------------------------------
+.p-top-facilities {
+  padding-block: rem(60) 0;
+  background: $color-light-gray url('@/images/top/texture-bg.webp') no-repeat center / cover;
+
+  @include mq('lg') {
+    padding-block: rem(120);
+  }
+
+  &__inner {
+    display: grid;
+
+    @include mq('lg') {
+      // 右の列が高いときも、余りを 2 行目に回して機械の写真を大きい写真に重ねたままにする
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 50% minmax(0, 1fr);
+      column-gap: fluid(40, 150, 1024, 1600);
+      padding-right: fluid(20, 140, 1024, 1600);
+    }
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  &__photo--main {
+    order: 1;
+    width: calc(100% - #{rem(40)});
+    aspect-ratio: 335 / 400;
+
+    @include mq('md') {
+      aspect-ratio: 800 / 660;
+    }
+
+    @include mq('lg') {
+      grid-column: 1;
+      order: 0;
+      width: 100%;
+    }
+  }
+
+  // 機械の写真：SP は最後に全幅、PC は大きい写真の下に少し重ねる
+  &__photo--sub {
+    order: 4;
+    aspect-ratio: 375 / 160;
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      position: relative;
+      grid-column: 1;
+      align-self: start;
+      order: 0;
+      width: 50%;
+      aspect-ratio: 400 / 280;
+      margin-top: rem(-56);
+      margin-left: 17.5%;
+    }
+  }
+
+  // 右の列：SP では中の要素を親の並びに参加させ、写真と文章の順番を入れ替える
+  &__side {
+    display: contents;
+
+    @include mq('lg') {
+      display: flex;
+      flex-direction: column;
+      grid-row: 1 / 3;
+      grid-column: 2;
+      gap: rem(60);
+      max-width: rem(510);
+      padding-top: rem(60);
+    }
+  }
+
+  &__photo--side {
+    position: relative;
+    order: 2;
+    width: rem(260);
+    aspect-ratio: 260 / 200;
+    margin-top: rem(-40);
+    margin-left: auto;
+
+    @include mq('lg') {
+      order: 0;
+      width: 100%;
+      aspect-ratio: 510 / 360;
+      margin: 0;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: rem(40);
+    align-items: flex-start;
+    order: 3;
+    padding: rem(40) rem(20) 0;
+
+    @include mq('lg') {
+      order: 0;
+      padding: 0;
+    }
+  }
+
+  &__text {
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+}
+
+// -------------------------------------------------------------
+// 工場（世界地図の上に文章、右に蔵王工場の写真と説明）
+// -------------------------------------------------------------
+.p-top-factory {
+  position: relative;
+  padding-bottom: rem(60);
+  overflow: hidden;
+  background: $color-light-gray url('@/images/top/texture-bg.webp') no-repeat center / cover;
+
+  @include mq('lg') {
+    padding-bottom: rem(120);
+  }
+
+  // 世界地図（装飾）
+  &::before {
+    position: absolute;
+    top: rem(-197);
+    left: rem(-364);
+    width: rem(1435);
+    aspect-ratio: 2204 / 1132;
+    pointer-events: none;
+    content: '';
+    background: url('@/images/top/world-map.svg') no-repeat center / contain;
+
+    @include mq('lg') {
+      top: 0;
+      left: -23%;
+      width: 137.75%;
+    }
+  }
+
+  &__inner {
+    position: relative;
+    display: grid;
+
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 1fr) 50%;
+      column-gap: rem(40);
+      align-items: start;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: rem(40);
+    align-items: flex-start;
+    padding: rem(60) rem(20) rem(40);
+
+    @include mq('md') {
+      padding-inline: rem(40);
+    }
+
+    @include mq('lg') {
+      padding: rem(60) 0 0 fluid(40, 140, 1024, 1600);
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+  }
+
+  // 赤い丸の付いた小見出し
+  &__title {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    margin: 0;
+    font-size: fluid(20, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+
+    &::before {
+      flex-shrink: 0;
+      width: rem(8);
+      height: rem(8);
+      content: '';
+      background-color: $color-red;
+      border-radius: 50%;
+
+      @include mq('lg') {
+        width: rem(12);
+        height: rem(12);
+      }
+    }
+  }
+
+  &__text,
+  &__names {
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+
+  &__figure {
+    margin: 0;
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 375 / 320;
+    object-fit: cover;
+
+    @include mq('lg') {
+      aspect-ratio: 800 / 720;
+    }
+  }
+
+  // 写真の下に重ねる説明の帯
+  &__caption {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    padding: rem(20);
+    margin: rem(-80) rem(20) 0;
+    color: $color-white;
+    background-color: $color-overlay-caption;
+    box-shadow: $shadow-more-button;
+
+    @include mq('lg') {
+      flex-direction: row;
+      gap: rem(40);
+      align-items: center;
+      padding: rem(30) rem(40);
+      margin: rem(-70) 0 0 rem(40);
+    }
+  }
+
+  &__caption-title {
+    flex-shrink: 0;
+    font-size: fluid(16, 24);
+    font-weight: $font-weight-bold;
+    line-height: 1.6;
+  }
+
+  &__caption-text {
+    font-size: fluid(14, 16);
+    line-height: 1.6;
+  }
+}
+
+// -------------------------------------------------------------
+// わたしたちについて（4 つの強み）＋ 会社情報・サステナビリティのカード
+// -------------------------------------------------------------
+.p-top-about {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: rem(60);
+  padding-block: rem(60);
+  overflow: hidden;
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    gap: rem(120);
+    padding-block: rem(120);
+  }
+
+  // 左側のレンズ（装飾、左右反転）。SP では表示しない
+  &__lens {
+    display: none;
+
+    @include mq('lg') {
+      position: absolute;
+      top: rem(309);
+      left: 0;
+      display: block;
+      width: 67.3%;
+      max-width: none;
+      height: auto;
+      pointer-events: none;
+      opacity: 0.15;
+      transform: scaleX(-1);
+    }
+  }
+
+  &__inner {
+    @extend %p-top-container;
+
+    position: relative;
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+  }
+
+  // SP は見出し → 強み → ボタンの順にするため、見出しの枠を外して並べ替える
+  &__head {
+    display: contents;
+
+    @include mq('lg') {
+      display: flex;
+      flex-direction: column;
+      gap: rem(40);
+      align-items: flex-start;
+    }
+  }
+
+  &__button {
+    justify-self: center;
+    order: 3;
+
+    @include mq('lg') {
+      order: 0;
+    }
+  }
+}
+
+.p-top-strengths {
+  border-top: 1px solid $color-black;
+
+  @include mq('lg') {
+    border-top: 0;
+  }
+
+  &__item {
+    border-bottom: 1px solid $color-black;
+  }
+
+  // PC は 1 つ目の上に線が無いため、上の余白も無くす
+  &__item:first-child &__toggle {
+    @include mq('lg') {
+      padding-top: 0;
+    }
+  }
+
+  // 項目名＋右端の ＋／− の線（Figma は 47px の線 2 本）
+  &__toggle {
+    position: relative;
+    display: grid;
+    gap: rem(10);
+    justify-items: start;
+    width: 100%;
+    padding: rem(20) rem(60) rem(20) 0;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: none;
+    border: 0;
+
+    @include mq('lg') {
+      padding-block: rem(40);
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: rem(36);
+      height: 1px;
+      content: '';
+      background-color: $color-black;
+      transition: transform $duration-base;
+
+      @include mq('lg') {
+        width: rem(47);
+      }
+    }
+
+    &::after {
+      transform: rotate(90deg);
+    }
+
+    &[aria-expanded='true']::after {
+      transform: rotate(0deg);
+    }
+  }
+
+  &__en {
+    font-family: $font-family-en;
+    font-size: fluid(28, 40);
+    font-weight: $font-weight-semibold;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  &__ja {
+    font-size: fluid(14, 18);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+  }
+
+  &__panel {
+    display: grid;
+    gap: rem(10);
+    padding-bottom: rem(20);
+
+    @include mq('lg') {
+      padding-bottom: rem(40);
+      margin-top: rem(-20);
+    }
+  }
+
+  &__title {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    margin: 0;
+    font-size: fluid(16, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+
+    &::before {
+      flex-shrink: 0;
+      width: rem(8);
+      height: rem(8);
+      content: '';
+      background-color: $color-red;
+      border-radius: 50%;
+
+      @include mq('lg') {
+        width: rem(12);
+        height: rem(12);
+      }
+    }
+  }
+
+  &__text {
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+}
+
+.p-top-cards {
+  position: relative;
+  display: grid;
+  gap: rem(20);
+  padding-inline: rem(20);
+
+  @include mq('lg') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(40);
+    padding-inline: rem(40);
+  }
+
+  &__card {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 335 / 200;
+    overflow: hidden;
+    text-decoration: none;
+    background-color: $color-white;
+    border-radius: rem(20);
+
+    @include mq('lg') {
+      aspect-ratio: 740 / 400;
+      border-radius: rem(40);
+    }
+  }
+
+  &__card--gradient {
+    background-image: linear-gradient(to bottom, $color-white, $color-line-light);
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+
+    // Figma ではカードの写真がすりガラス越しのようにぼけている
+    filter: blur(rem(6));
+    transition: opacity $duration-base;
+  }
+
+  @media (any-hover: hover) {
+    &__card:hover &__image {
+      opacity: 0.7;
+    }
+  }
+
+  &__label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    align-items: center;
+  }
+
+  &__en {
+    font-family: $font-family-en;
+    font-size: fluid(32, 56);
+    font-weight: $font-weight-semibold;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  &__ja {
+    font-size: fluid(14, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+  }
+}
+
+// -------------------------------------------------------------
+// 採用情報（SP：文章 → 写真の帯、PC：左に写真 4 枚、右に文章）
+// -------------------------------------------------------------
+.p-top-recruit {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  color: $color-white;
+  background-color: $color-dark-gray;
+
+  @include mq('lg') {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  // 全体にかかる細かいノイズ（Figma: Noise & Texture）
+  &::before {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+    background: url('@/images/top/noise.webp') repeat left top / rem(256);
+    mix-blend-mode: soft-light;
+    opacity: 0.1;
+  }
+
+  &__photos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @include mq('lg') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 94 / 150;
+    object-fit: cover;
+    opacity: 0.7;
+
+    @include mq('lg') {
+      aspect-ratio: 1;
+    }
+  }
+
+  // 写真に重ねる英文。SP は 1 行で下端に、PC は 2 行で中央に
+  &__catch {
+    position: absolute;
+    bottom: rem(4);
+    left: 0;
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: fluid(40, 100);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    mix-blend-mode: overlay;
+
+    br {
+      display: none;
+    }
+
+    @include mq('lg') {
+      top: 37.6%;
+      bottom: auto;
+      left: rem(17);
+
+      br {
+        display: inline;
+      }
+    }
+  }
+
+  &__catch-indent {
+    @include mq('lg') {
+      padding-left: 34%;
+    }
+  }
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(20);
+    align-items: center;
+    padding: rem(60) rem(20);
+    text-align: center;
+
+    @include mq('lg') {
+      padding: rem(80) rem(40);
+    }
+
+    // 見出しの下と、ボタンの上は広く空ける
+    .p-top-heading {
+      margin-bottom: rem(20);
+    }
+
+    .c-more-button {
+      margin-top: rem(20);
+    }
+  }
+
+  &__catchcopy {
+    font-size: fluid(20, 30);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+  }
+
+  &__text {
+    font-size: fluid(14, 16);
+    line-height: 1.8;
+  }
+}
+
+// -------------------------------------------------------------
+// お知らせ（新着 3 件）
+// -------------------------------------------------------------
+.p-top-news {
+  padding-block: rem(60);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(140);
+  }
+
+  &__inner {
+    @extend %p-top-container;
+
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: fluid(60, 140, 1024, 1600);
+      align-items: start;
+    }
+  }
+
+  // SP は見出し → 一覧 → ボタンの順にするため、見出しの枠を外して並べ替える
+  &__head {
+    display: contents;
+
+    @include mq('lg') {
+      display: flex;
+      flex-direction: column;
+      gap: rem(40);
+      align-items: flex-start;
+    }
+  }
+
+  &__button {
+    justify-self: center;
+    order: 3;
+
+    @include mq('lg') {
+      order: 0;
+    }
+  }
+
+  &__list {
+    border-top: 1px solid $color-black;
+  }
+
+  &__list > li {
+    border-bottom: 1px solid $color-black;
+  }
+
+  // 日付・分類・タイトル・矢印
+  &__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: rem(12) rem(20);
+    align-items: center;
+    padding-block: rem(20) rem(24);
+    text-decoration: none;
+
+    @include mq('lg') {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      padding-block: rem(24);
+    }
+
+    // 右端の矢印
+    &::after {
+      grid-row: 2;
+      grid-column: 2;
+      width: rem(14);
+      height: rem(8);
+      content: '';
+      background-color: currentcolor;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-mask: url('@/images/icons/arrow-line.svg') no-repeat center / contain;
+      mask: url('@/images/icons/arrow-line.svg') no-repeat center / contain;
+      transition: translate $duration-base;
+
+      @include mq('lg') {
+        grid-row: 1;
+        grid-column: 3;
+      }
+    }
+
+    @include hover {
+      &::after {
+        translate: rem(3) 0;
+      }
+    }
+  }
+
+  &__meta {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: rem(20);
+    align-items: center;
+
+    @include mq('lg') {
+      grid-column: auto;
+    }
+  }
+
+  &__date {
+    font-family: $font-family-en;
+    font-size: rem(16);
+    font-weight: $font-weight-semibold;
+    line-height: 0.9;
+  }
+
+  // 分類（白い角丸のラベル）
+  &__tag {
+    min-width: rem(80);
+    padding: rem(4) rem(8);
+    font-size: rem(13);
+    line-height: 1.4;
+    text-align: center;
+    background-color: $color-white;
+    border-radius: rem(13);
+
+    @include mq('lg') {
+      min-width: rem(100);
+    }
+  }
+
+  &__title {
+    font-size: rem(16);
+    line-height: 1.6;
+  }
+
+  @media (any-hover: hover) {
+    &__link:hover &__title {
+      text-decoration: underline;
+    }
+  }
+}

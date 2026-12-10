@@ -4,17 +4,416 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>テクノクオーツ株式会社</title>
-    <meta name="description" content="" />
+    <meta
+      name="description"
+      content="テクノクオーツ株式会社のコーポレートサイト。石英ガラス・シリコンを用いた半導体製造装置用の精密部品の製造・販売を行っています。"
+    />
     <script type="module" src="@/js/main.js"></script>
   </head>
   <body>
+    <!-- トップページ（Figma: トップページ_pc 756:11305 / _sp 756:11667） -->
     <!-- @include header.html -->
 
-    <!-- 雛形：トップページはデザイン確定後に作り込む -->
     <main id="main">
-      <div class="l-container">
-        <h1>テクノクオーツ株式会社</h1>
-      </div>
+      <!-- メインビジュアル -->
+      <section class="p-top-mv" aria-labelledby="top-title">
+        <img
+          class="p-top-mv__bg"
+          src="@/images/top/mv-bg.webp"
+          alt=""
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <img
+          class="p-top-mv__lens"
+          src="@/images/top/lens.webp"
+          alt=""
+          width="1000"
+          height="563"
+          fetchpriority="high"
+        />
+        <div class="l-container p-top-mv__inner">
+          <h1 class="p-top-mv__title" id="top-title" lang="en">
+            INVISIBLE<br />
+            INNOVATOR
+          </h1>
+          <p class="p-top-mv__lead">
+            透き通る石英ガラス。目に見えない部品。<br />
+            だからこそ、私たちは挑戦する。<br />
+            精度で、品質で、そして対応力で。<br />
+            縁の下から半導体の未来を創る、<br class="u-br-sp" />
+            イノベーターであり続けるために。
+          </p>
+          <!-- 最新のお知らせ 1 件。WordPress では最新の投稿から出力する -->
+          <div class="p-top-mv__topics">
+            <p class="p-top-mv__topics-label" lang="en">TOPICS</p>
+            <a class="p-top-mv__topics-link" href="/news/">
+              <time class="p-top-mv__topics-date" datetime="2026-01-20">2026.01.20</time>
+              <span class="p-top-mv__topics-title"
+                >「SEMICON Japan 2025」（東京）に出展いたします。</span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 技術 -->
+      <section class="p-top-technology" aria-labelledby="technology-title">
+        <img
+          class="p-top-technology__bg"
+          src="@/images/top/technology-bg.webp"
+          alt=""
+          width="1600"
+          height="900"
+          loading="lazy"
+        />
+        <div class="l-container p-top-technology__inner">
+          <h2
+            class="p-top-heading p-top-heading--light p-top-heading--center"
+            id="technology-title"
+          >
+            <span class="p-top-heading__en" lang="en">TECHNOLOGY</span>
+            <span class="p-top-heading__ja">唯一無二の石英ガラス加工</span>
+          </h2>
+          <p class="p-top-technology__text">
+            私たちは、石英ガラスやシリコンを用いた<br />
+            精密部品の製造・販売を行っています。<br />
+            非常に高い精度が求められる現場で<br class="u-br-sp" />培ってきた確かなノウハウ。<br />
+            その唯一無二の品質を、日本の、<br />
+            そして世界のものづくり現場へお届けします。
+          </p>
+          <a class="c-more-button c-more-button--light" href="/business/quartz-silicon/" lang="en"
+            >VIEW MORE</a
+          >
+        </div>
+      </section>
+
+      <!-- 設備 -->
+      <section class="p-top-facilities" aria-labelledby="facilities-title">
+        <div class="p-top-facilities__inner">
+          <img
+            class="p-top-facilities__photo p-top-facilities__photo--main"
+            src="@/images/top/facilities-cleanroom.webp"
+            alt="クリーンルームの作業台"
+            width="800"
+            height="660"
+            loading="lazy"
+          />
+          <img
+            class="p-top-facilities__photo p-top-facilities__photo--sub"
+            src="@/images/top/facilities-machining.webp"
+            alt="金属を削る工作機械"
+            width="800"
+            height="560"
+            loading="lazy"
+          />
+          <div class="p-top-facilities__side">
+            <div class="p-top-facilities__body">
+              <h2 class="p-top-heading" id="facilities-title">
+                <span class="p-top-heading__en" lang="en">FACILITIES</span>
+                <span class="p-top-heading__ja">確かな品質を支える、最新鋭の設備</span>
+              </h2>
+              <p class="p-top-facilities__text">
+                半導体製造プロセスの微細化に伴い、<br />
+                石英ガラス製品に求められる精度と清浄度は<br
+                  class="u-br-sp"
+                />極限まで高まっています。<br />
+                当社では、最新鋭の工作機械と<br class="u-br-sp" />独自の環境設備を融合させ、<br />
+                お客様の厳しい要求に「確信」をもって応えます。
+              </p>
+              <!-- 設備紹介のページは未定のため、仮に事業紹介へつないでいる -->
+              <a class="c-more-button" href="/business/" lang="en">VIEW MORE</a>
+            </div>
+            <img
+              class="p-top-facilities__photo p-top-facilities__photo--side"
+              src="@/images/top/facilities-flame.webp"
+              alt="石英ガラスの火炎加工"
+              width="1020"
+              height="720"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 工場 -->
+      <section class="p-top-factory" aria-labelledby="factory-title">
+        <div class="p-top-factory__inner">
+          <div class="p-top-factory__body">
+            <h2 class="p-top-heading" id="factory-title">
+              <span class="p-top-heading__en" lang="en">FACTORY</span>
+              <span class="p-top-heading__ja">工場</span>
+            </h2>
+            <div class="p-top-factory__group">
+              <h3 class="p-top-factory__title">国内5工場</h3>
+              <p class="p-top-factory__text">
+                山形県内4工場と福島拠点の連携により、<br />
+                安定した生産体制を構築。<br />
+                各拠点の専門性を活かし、<br />
+                需要変動や高度な技術要求にも柔軟に対応します。
+              </p>
+              <p class="p-top-factory__names">
+                ｜山形工場｜蔵王工場｜蔵王西工場｜<br class="u-br-sp" />蔵王南工場｜福島工場｜
+              </p>
+            </div>
+            <div class="p-top-factory__group">
+              <h3 class="p-top-factory__title">海外2工場</h3>
+              <p class="p-top-factory__text">
+                世界的な半導体需要の増加に対応した<br class="u-br-sp" />生産能力の強化と、<br />
+                グローバル市場へのアクセスを強化。
+              </p>
+              <p class="p-top-factory__names">｜中国｜アメリカ｜ベトナム｜</p>
+            </div>
+            <a class="c-more-button p-top-factory__button" href="/company/locations/" lang="en"
+              >VIEW MORE</a
+            >
+          </div>
+          <figure class="p-top-factory__figure">
+            <img
+              class="p-top-factory__photo"
+              src="@/images/company/locations/zao.webp"
+              alt="蔵王工場の空撮"
+              width="800"
+              height="450"
+              loading="lazy"
+            />
+            <figcaption class="p-top-factory__caption">
+              <span class="p-top-factory__caption-title">蔵王工場</span>
+              <span class="p-top-factory__caption-text"
+                >蔵王工場は、テクノクオーツの主力拠点として、最先端の半導体製造に不可欠な高純度石英・シリコン製品の製造を担っています。世界基準の品質を山形の地から発信しています。</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- わたしたちについて -->
+      <section class="p-top-about" aria-labelledby="about-title">
+        <img
+          class="p-top-about__lens"
+          src="@/images/top/lens.webp"
+          alt=""
+          width="1000"
+          height="563"
+          loading="lazy"
+        />
+        <div class="l-container p-top-about__inner">
+          <div class="p-top-about__head">
+            <h2 class="p-top-heading p-top-heading--center-sp" id="about-title">
+              <span class="p-top-heading__en" lang="en">ABOUT US</span>
+              <span class="p-top-heading__ja">わたしたちについて</span>
+            </h2>
+            <a class="c-more-button p-top-about__button" href="/about/" lang="en">VIEW MORE</a>
+          </div>
+          <!-- 4 つの強み。1 つだけ開く。2〜4 番目の本文は未支給のため、開くと空になる -->
+          <ul class="p-top-strengths js-disclosure-group" role="list">
+            <li class="p-top-strengths__item">
+              <button
+                class="p-top-strengths__toggle js-disclosure-toggle"
+                type="button"
+                aria-expanded="true"
+                aria-controls="strength-quality"
+              >
+                <span class="p-top-strengths__en" lang="en">HIGH QUALITY</span>
+                <span class="p-top-strengths__ja">高精度・高品質</span>
+              </button>
+              <div class="p-top-strengths__panel" id="strength-quality">
+                <h3 class="p-top-strengths__title">極限の精度を実現する、独自の品質管理</h3>
+                <p class="p-top-strengths__text">
+                  熟練の火炎加工と最新の機械加工を融合。<br />
+                  素材選定から洗浄まで徹底管理し、極限の精度を誇る最高水準の製品を世界へ提供します。
+                </p>
+              </div>
+            </li>
+            <li class="p-top-strengths__item">
+              <button
+                class="p-top-strengths__toggle js-disclosure-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="strength-solutions"
+              >
+                <span class="p-top-strengths__en" lang="en">TOTAL SOLUTIONS</span>
+                <span class="p-top-strengths__ja">圧倒的な対応力</span>
+              </button>
+              <div class="p-top-strengths__panel" id="strength-solutions" hidden>
+                <!-- 本文は未支給 -->
+              </div>
+            </li>
+            <li class="p-top-strengths__item">
+              <button
+                class="p-top-strengths__toggle js-disclosure-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="strength-synergy"
+              >
+                <span class="p-top-strengths__en" lang="en">GROUP SYNERGY</span>
+                <span class="p-top-strengths__ja">グループの総合力</span>
+              </button>
+              <div class="p-top-strengths__panel" id="strength-synergy" hidden>
+                <!-- 本文は未支給 -->
+              </div>
+            </li>
+            <li class="p-top-strengths__item">
+              <button
+                class="p-top-strengths__toggle js-disclosure-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="strength-network"
+              >
+                <span class="p-top-strengths__en" lang="en">GLOBAL NETWORK</span>
+                <span class="p-top-strengths__ja">グローバルな製造・営業拠点</span>
+              </button>
+              <div class="p-top-strengths__panel" id="strength-network" hidden>
+                <!-- 本文は未支給 -->
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 会社情報・サステナビリティへのカード -->
+        <ul class="p-top-cards" role="list">
+          <li>
+            <a class="p-top-cards__card" href="/company/">
+              <img
+                class="p-top-cards__image"
+                src="@/images/top/card-company.webp"
+                alt=""
+                width="740"
+                height="400"
+                loading="lazy"
+              />
+              <span class="p-top-cards__label">
+                <span class="p-top-cards__en" lang="en">COMPANY</span>
+                <span class="p-top-cards__ja">会社情報</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="p-top-cards__card p-top-cards__card--gradient" href="/sustainability/">
+              <img
+                class="p-top-cards__image"
+                src="@/images/top/card-sustainability.webp"
+                alt=""
+                width="740"
+                height="400"
+                loading="lazy"
+              />
+              <span class="p-top-cards__label">
+                <span class="p-top-cards__en" lang="en">SUSTAINABILITY</span>
+                <span class="p-top-cards__ja">サステナビリティ</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 採用情報 -->
+      <section class="p-top-recruit" aria-labelledby="recruit-title">
+        <div class="p-top-recruit__photos">
+          <img
+            class="p-top-recruit__photo"
+            src="@/images/top/recruit-1.webp"
+            alt=""
+            width="400"
+            height="400"
+            loading="lazy"
+          />
+          <img
+            class="p-top-recruit__photo"
+            src="@/images/top/recruit-2.webp"
+            alt=""
+            width="400"
+            height="400"
+            loading="lazy"
+          />
+          <img
+            class="p-top-recruit__photo"
+            src="@/images/top/recruit-3.webp"
+            alt=""
+            width="400"
+            height="400"
+            loading="lazy"
+          />
+          <img
+            class="p-top-recruit__photo"
+            src="@/images/top/recruit-4.webp"
+            alt=""
+            width="400"
+            height="400"
+            loading="lazy"
+          />
+          <!-- 写真に重ねる飾りの英文（読み上げでは本文と重複するため隠す） -->
+          <p class="p-top-recruit__catch" lang="en" aria-hidden="true">
+            Let’s be an<br />
+            <span class="p-top-recruit__catch-indent">INNOVATOR!</span>
+          </p>
+        </div>
+        <div class="p-top-recruit__body">
+          <h2 class="p-top-heading p-top-heading--light p-top-heading--center" id="recruit-title">
+            <span class="p-top-heading__en" lang="en">RECRUIT</span>
+            <span class="p-top-heading__ja">採用情報</span>
+          </h2>
+          <p class="p-top-recruit__catchcopy">想像を超え、未知の自分へ。</p>
+          <p class="p-top-recruit__text">
+            熟練の技と最先端のテクノロジー。<br class="u-br-sp" />
+            向き合うのは、目に見えないほど繊細な世界。<br />
+            そこで磨かれるのは、確かな技術と、<br class="u-br-sp" />あなた自身の可能性です。
+          </p>
+          <p class="p-top-recruit__text">
+            昨日の自分を静かに超えていく。<br />
+            その積み重ねの先に、<br class="u-br-sp" />まだ見ぬ未来が待っています。
+          </p>
+          <a class="c-more-button c-more-button--light" href="/recruit/" lang="en">VIEW MORE</a>
+        </div>
+      </section>
+
+      <!-- お知らせ（新着 3 件。WordPress では最新の投稿から出力する） -->
+      <section class="p-top-news" aria-labelledby="news-title">
+        <div class="l-container p-top-news__inner">
+          <div class="p-top-news__head">
+            <h2 class="p-top-heading p-top-heading--small p-top-heading--center-sp" id="news-title">
+              <span class="p-top-heading__en" lang="en">NEWS</span>
+              <span class="p-top-heading__ja">お知らせ</span>
+            </h2>
+            <a class="c-more-button p-top-news__button" href="/news/" lang="en">VIEW MORE</a>
+          </div>
+          <!-- 記事ページは WordPress で作成するため、静的版では一覧へつないでいる -->
+          <ul class="p-top-news__list" role="list">
+            <li>
+              <a class="p-top-news__link" href="/news/">
+                <span class="p-top-news__meta">
+                  <time class="p-top-news__date" datetime="2026-01-06">2026.01.06</time>
+                  <span class="p-top-news__tag">その他</span>
+                </span>
+                <span class="p-top-news__title">「山形県産業科学館」当社展示ブースについて</span>
+              </a>
+            </li>
+            <li>
+              <a class="p-top-news__link" href="/news/">
+                <span class="p-top-news__meta">
+                  <time class="p-top-news__date" datetime="2025-12-10">2025.12.10</time>
+                  <span class="p-top-news__tag">採用情報</span>
+                </span>
+                <span class="p-top-news__title"
+                  >「やまがたキャリアフェス2027」への参加について</span
+                >
+              </a>
+            </li>
+            <li>
+              <a class="p-top-news__link" href="/news/">
+                <span class="p-top-news__meta">
+                  <time class="p-top-news__date" datetime="2025-10-21">2025.10.21</time>
+                  <span class="p-top-news__tag">展示会情報</span>
+                </span>
+                <span class="p-top-news__title"
+                  >「SEMICON Japan 2025」（東京）に出展いたします。</span
+                >
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <!-- @include footer.html -->

@@ -1,0 +1,40 @@
+// =============================================================
+// c-checkbox：チェックボックス＋ラベル
+// 使う場所：お問い合わせの「個人情報の取り扱いに同意する」
+// 本物の input の見た目を appearance: none で整えている（キーボード操作・読み上げはそのまま使える）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-checkbox {
+  display: inline-flex;
+  gap: rem(10);
+  align-items: center;
+  cursor: pointer;
+
+  &__input {
+    flex-shrink: 0;
+    width: rem(22);
+    height: rem(22);
+    margin: 0;
+    appearance: none;
+    cursor: pointer;
+    background-color: $color-white;
+    border: rem(1.5) solid $color-black;
+    border-radius: rem(3);
+
+    &:checked {
+      background: $color-black url('@/images/icons/check.svg') no-repeat center / rem(12) auto;
+    }
+
+    // ハイコントラストモードでは背景（チェックの印）が消えるため、ブラウザ標準の見た目に戻す
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+
+  &__label {
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+  }
+}

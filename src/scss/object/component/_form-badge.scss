@@ -1,0 +1,21 @@
+// =============================================================
+// c-form-badge：項目名の横の「任意」「必須」
+// 使う場所：お問い合わせフォームの項目名
+// 修飾子：--required（必須。赤地）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-form-badge {
+  flex-shrink: 0;
+  padding: rem(1) rem(8);
+  font-size: rem(12);
+  font-weight: $font-weight-medium;
+  line-height: 1.6;
+  color: $color-white;
+  background-color: $color-text-gray;
+  border-radius: rem(2);
+
+  &--required {
+    background-color: $color-red;
+  }
+}

@@ -1,0 +1,148 @@
+// =============================================================
+// p-contact：お問い合わせ（入力・確認・完了の 3 画面で共通）
+// Figma：入力 759:11670 / 778:27933、確認 759:11860 / 778:28085、完了 759:12044 / 778:28231
+// =============================================================
+@use '../../foundation' as *;
+
+.p-contact {
+  padding: rem(50) 0 rem(60);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding: rem(100) 0;
+  }
+
+  &__inner {
+    display: grid;
+    gap: rem(30);
+    justify-items: center;
+
+    @include mq('lg') {
+      gap: rem(50);
+    }
+  }
+
+  &__lead {
+    font-size: fluid(15, 16);
+    line-height: 2;
+    text-align: left;
+
+    @include mq('md') {
+      text-align: center;
+    }
+  }
+
+  &__card {
+    display: grid;
+    gap: rem(30);
+    width: 100%;
+    max-width: rem(1000);
+    padding: rem(30) rem(20);
+    background-color: $color-white;
+
+    @include mq('lg') {
+      gap: rem(40);
+      padding: rem(60) rem(80);
+    }
+  }
+
+  &__agree {
+    display: grid;
+    gap: rem(16);
+    justify-items: center;
+    text-align: center;
+  }
+
+  &__agree-text {
+    font-size: rem(15);
+    line-height: 1.8;
+  }
+
+  &__agree-link {
+    text-decoration: underline;
+
+    @include hover {
+      text-decoration: none;
+    }
+  }
+
+  &__agreed {
+    font-size: rem(15);
+    text-align: center;
+  }
+
+  &__agreed-label {
+    margin-right: 1em;
+    font-weight: $font-weight-medium;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  // 確認画面：SP は「送信する」を上、「戻る」を下に縦に並べる
+  &__actions--pair {
+    flex-direction: column-reverse;
+    gap: rem(12);
+    align-items: center;
+
+    @include mq('md') {
+      flex-direction: row;
+      gap: rem(20);
+    }
+  }
+
+  // 確認画面の 2 つのボタン。PC で横に並べるため少し細くする
+  &__pair-button {
+    @include mq('md') {
+      max-width: rem(300);
+    }
+  }
+
+  &__complete {
+    gap: rem(20);
+    justify-items: center;
+    text-align: center;
+
+    @include mq('lg') {
+      gap: rem(24);
+      padding: rem(70) rem(80);
+    }
+  }
+
+  &__complete-en {
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-semibold;
+    color: $color-red;
+    letter-spacing: 0.1em;
+  }
+
+  &__complete-title {
+    font-size: fluid(22, 32);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__complete-text {
+    font-size: fluid(15, 16);
+    line-height: 2;
+    text-align: left;
+
+    @include mq('md') {
+      text-align: center;
+    }
+  }
+
+  &__complete-note {
+    font-size: rem(14);
+    line-height: 1.8;
+    color: $color-text-gray;
+  }
+
+  &__actions--complete {
+    width: 100%;
+    margin-top: rem(10);
+  }
+}

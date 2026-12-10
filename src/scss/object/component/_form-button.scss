@@ -1,0 +1,53 @@
+// =============================================================
+// c-form-button：フォームの送信・移動ボタン（黒い角丸）
+// 使う場所：お問い合わせの「入力内容を確認する」「送信する」「トップページへ戻る」など
+// <button> にも <a> にも使える
+// 修飾子：--back（白地。「入力画面に戻る」）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-form-button {
+  display: inline-flex;
+  gap: rem(10);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: rem(360);
+  padding: rem(18) rem(30);
+  font: inherit;
+  font-size: rem(16);
+  font-weight: $font-weight-medium;
+  line-height: 1.6;
+  color: $color-white;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: $color-black;
+  border: 1px solid $color-black;
+  border-radius: rem(40);
+  transition:
+    color $duration-base,
+    background-color $duration-base;
+
+  @include mq('lg') {
+    padding: rem(22) rem(40);
+  }
+
+  @include hover {
+    color: $color-black;
+    background-color: $color-white;
+  }
+
+  &--back {
+    color: $color-black;
+    background-color: $color-white;
+
+    @include hover {
+      color: $color-white;
+      background-color: $color-black;
+    }
+  }
+
+  &__arrow {
+    font-family: $font-family-en;
+  }
+}

@@ -21,7 +21,7 @@
 | `c-section-title`     | セクション見出し（英字＋日本語）               | `--center` `--center-pc` `--light` | `src/scss/object/component/_section-title.scss` |
 | `c-link-card`         | 写真＋ラベルの大きなリンクカード               | なし                               | `src/scss/object/component/_link-card.scss`     |
 | `c-sub-hero`          | 第 3 階層ページの見出し（淡い写真＋日本語）    | なし                               | `src/scss/object/component/_sub-hero.scss`      |
-| `c-data-list`         | 項目名と内容の一覧（会社概要の表など、`<dl>`） | `--narrow`                         | `src/scss/object/component/_data-list.scss`     |
+| `c-data-list`         | 項目名と内容の一覧（会社概要の表など、`<dl>`） | `--narrow` `--stack-sp`            | `src/scss/object/component/_data-list.scss`     |
 | `c-pill-button`       | 白い角丸ボタン（文字＋黒丸アイコン）           | `--download` `--small`             | `src/scss/object/component/_pill-button.scss`   |
 | `c-heading`           | 日本語だけのセクション見出し（中央揃え）       | なし                               | `src/scss/object/component/_heading.scss`       |
 | `c-anchor-nav`        | ページ内リンク（セクションへ移動）             | なし                               | `src/scss/object/component/_anchor-nav.scss`    |

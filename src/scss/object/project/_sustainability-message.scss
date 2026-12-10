@@ -1,0 +1,95 @@
+// =============================================================
+// p-president-message：トップメッセージ（/sustainability/message/）固有のスタイル
+// Figma：サステナビリティ_トップメッセージ_pc（756:15948）／_sp（756:15966）
+// SP は HTML の順（見出し → 本文 → 写真 → 署名）で縦に並べ、
+// PC だけ grid で写真を左列に移す。SP の並びを HTML の順にしておくと読み上げ順も自然になる
+// =============================================================
+@use '../../foundation' as *;
+
+.p-president-message {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  &__body {
+    display: grid;
+
+    @include mq('lg') {
+      grid-template-areas:
+        'photo title'
+        'photo text'
+        'photo name'
+        'photo .';
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: fluid(40, 80, 1024, 1600);
+    }
+  }
+
+  &__title {
+    margin: 0 0 rem(30);
+    font-size: fluid(24, 40);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+
+    @include mq('lg') {
+      grid-area: title;
+      margin-bottom: rem(40);
+    }
+  }
+
+  &__text {
+    display: grid;
+    gap: rem(20);
+    font-size: fluid(14, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      grid-area: text;
+    }
+  }
+
+  &__paragraph {
+    margin: 0;
+  }
+
+  // 写真は PC・SP とも 560:720 の縦長（Figma の枠の比率）
+  &__photo {
+    margin: rem(20) 0 0;
+
+    @include mq('lg') {
+      grid-area: photo;
+      margin-top: 0;
+    }
+  }
+
+  &__photo-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 720;
+    object-fit: cover;
+  }
+
+  &__name {
+    margin: rem(20) 0 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+    text-align: right;
+
+    @include mq('lg') {
+      grid-area: name;
+    }
+  }
+
+  &__back {
+    margin-top: rem(30);
+
+    @include mq('lg') {
+      margin-top: rem(80);
+    }
+  }
+}

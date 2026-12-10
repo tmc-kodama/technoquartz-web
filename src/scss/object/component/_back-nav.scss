@@ -1,0 +1,16 @@
+// =============================================================
+// c-back-nav：ページ末尾の「〇〇トップへ」の帯（上に区切り線）
+// 使う場所：サステナビリティの下層ページの末尾など。中に c-back-link を置く
+// Figma：Frame 247（PC 線の下 30px）／Frame 250（SP 線の下 20px）
+// 上の要素との間隔はページごとに違うため、margin-top は p- 側で指定する
+// =============================================================
+@use '../../foundation' as *;
+
+.c-back-nav {
+  padding-top: rem(20);
+  border-top: 1px solid $color-line-gray;
+
+  @include mq('lg') {
+    padding-top: rem(30);
+  }
+}

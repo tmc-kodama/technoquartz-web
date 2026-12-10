@@ -1,0 +1,298 @@
+// =============================================================
+// p-environment-*：環境（/sustainability/environment/）固有のスタイル
+// Figma：サステナビリティ_環境_pc（756:15713）／_sp（756:15830）
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- 環境貢献活動 ----
+.p-environment-activities {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__lead {
+    margin: rem(40) 0 0;
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-medium;
+    line-height: 2;
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: rem(40);
+    padding: 0;
+    margin: rem(40) 0 0;
+    list-style: none;
+
+    @include mq('lg') {
+      gap: rem(60);
+      margin-top: rem(60);
+    }
+  }
+}
+
+// 活動 1 件。SP は写真の下に文章、PC は写真を左に並べる
+.p-environment-activity {
+  display: grid;
+  gap: rem(20);
+
+  @include mq('lg') {
+    grid-template-columns: fluid(220, 300, 1024, 1600) minmax(0, 1fr);
+    gap: rem(40);
+    align-items: start;
+  }
+
+  // 写真は SP 335:200、PC は正方形（Figma の枠の比率）。SDGs のアイコンを左上に重ねる
+  &__media {
+    position: relative;
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 335 / 200;
+    object-fit: cover;
+
+    @include mq('lg') {
+      aspect-ratio: 1;
+    }
+  }
+
+  &__sdgs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+  }
+
+  &__sdgs-icon {
+    display: block;
+    width: rem(80);
+    height: rem(80);
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(10);
+
+    @include mq('lg') {
+      gap: rem(20);
+    }
+  }
+
+  // 番号（英字フォント）と見出しはベースラインで揃える。見出しが 2 行になっても番号は 1 行目に付く
+  &__title {
+    display: flex;
+    gap: fluid(5, 10);
+    align-items: baseline;
+    margin: 0;
+    font-size: fluid(20, 30);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__num {
+    flex-shrink: 0;
+    font-family: $font-family-en;
+    font-size: fluid(24, 36);
+    font-weight: $font-weight-regular;
+    line-height: 1;
+  }
+
+  &__text {
+    display: grid;
+    gap: rem(10);
+    font-size: fluid(14, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      gap: rem(20);
+    }
+  }
+
+  &__paragraph {
+    margin: 0;
+  }
+}
+
+// 産業廃棄物の処理の流れ。SP は縦に、PC は横に並べ、枠の間に矢印を置く
+// 矢印は枠どうしの隙間（SP 30px／PC 40px）の真ん中に 20px の矢印を置いて表現する
+.p-environment-flow {
+  display: grid;
+  gap: rem(30);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: rem(40);
+  }
+
+  &__step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: rem(40);
+    padding: rem(5) rem(10);
+    line-height: 1.7;
+    text-align: center;
+    background-color: $color-white;
+    border: 1px solid $color-line-gray;
+
+    // 最後の枠以外の後ろに矢印を付ける
+    &:not(:last-child)::after {
+      position: absolute;
+      top: calc(100% + rem(5));
+      left: calc(50% - rem(10));
+      width: rem(20);
+      height: rem(20);
+      content: '';
+      background: url('@/images/icons/arrow-down.svg') no-repeat center / contain;
+
+      @include mq('lg') {
+        top: calc(50% - rem(10));
+        left: calc(100% + rem(10));
+        background-image: url('@/images/icons/arrow-right.svg');
+      }
+    }
+  }
+}
+
+// クールビズ・ウォームビズの期間と設定温度
+.p-environment-season {
+  display: grid;
+  gap: rem(10);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(20);
+  }
+
+  &__item {
+    display: grid;
+    gap: rem(10);
+    align-content: start;
+    padding: rem(20);
+    background-color: $color-white;
+    border: 1px solid $color-line-gray;
+  }
+
+  &__title {
+    margin: 0;
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    line-height: 1.7;
+  }
+}
+
+// ---- 環境マネジメント ----
+.p-environment-management {
+  padding-block: rem(80);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__cards {
+    display: grid;
+    gap: rem(20);
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: rem(40);
+      margin-top: rem(60);
+    }
+  }
+
+  &__back {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+}
+
+// ISO 14001・環境方針のカード。SP は画像の下に文章（中央揃えの見出し）、PC は画像を左に置く
+.p-environment-card {
+  display: grid;
+  gap: rem(20);
+  justify-items: center;
+  padding: rem(30);
+  background-color: $color-white;
+
+  @include mq('lg') {
+    grid-template-columns: rem(140) minmax(0, 1fr);
+    place-items: start stretch;
+  }
+
+  &__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(140);
+    height: rem(140);
+  }
+
+  &__image {
+    display: block;
+    height: auto;
+
+    &--iso {
+      width: rem(113);
+    }
+
+    &--icon {
+      width: rem(120);
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(10);
+    width: 100%;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(20, 30);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-align: center;
+
+    @include mq('lg') {
+      text-align: left;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 1.7;
+  }
+
+  // 「詳細を見る」は右寄せ。SP は文字を 14px に下げる（Figma: text_link_sp）
+  &__link {
+    justify-self: end;
+    font-size: fluid(14, 16);
+  }
+}

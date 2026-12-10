@@ -32,6 +32,7 @@
 @use 'object/component/anchor-nav';
 @use 'object/component/map-accordion';
 @use 'object/component/dot-heading';
+@use 'object/component/more-button';
 
 // Project
 @use 'object/project/company';
@@ -39,6 +40,7 @@
 @use 'object/project/company-officers';
 @use 'object/project/company-locations';
 @use 'object/project/location-detail';
+@use 'object/project/sustainability';
 
 // Utility
 @use 'object/utility/visually-hidden';

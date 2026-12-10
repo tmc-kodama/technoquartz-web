@@ -1,0 +1,42 @@
+// =============================================================
+// c-more-button：「VIEW MORE」の角丸ボタン（英字・半透明の背景＋影）
+// 使う場所：サステナビリティトップの「トップメッセージ」「SDGs」など、詳細ページへ進むリンク
+// Figma：Button_pc（200×48）／Button_sp
+// 修飾子：--light（濃色背景用。文字を白にする）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: rem(180);
+  min-height: rem(44);
+  padding: rem(4) rem(40);
+  font-family: $font-family-en;
+  font-size: fluid(14, 16);
+  font-weight: $font-weight-medium;
+  line-height: 1.6;
+  text-decoration: none;
+  background-color: $color-overlay-white-faint;
+  border-radius: rem(40);
+  box-shadow: $shadow-more-button;
+  transition: background-color $duration-base;
+
+  @include mq('lg') {
+    min-width: rem(200);
+    min-height: rem(48);
+  }
+
+  @include hover {
+    background-color: $color-white;
+  }
+
+  &--light {
+    color: $color-white;
+
+    @include hover {
+      background-color: $color-overlay-white;
+    }
+  }
+}

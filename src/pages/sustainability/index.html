@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>サステナビリティ｜テクノクオーツ株式会社</title>
+    <meta
+      name="description"
+      content="テクノクオーツのサステナビリティ。トップメッセージ、各種方針と環境・社会・ガバナンスの取り組み、SDGsへの取り組みをご紹介します。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body data-category="sustainability">
+    <!-- サステナビリティトップ（Figma: サステナビリティトップ_pc 756:15982 / _sp 756:16109） -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-page-hero">
+        <img
+          class="c-page-hero__image"
+          src="@/images/sustainability/hero.webp"
+          alt=""
+          width="2400"
+          height="690"
+          fetchpriority="high"
+        />
+        <div class="l-container c-page-hero__container">
+          <h1 class="c-page-hero__title">
+            <span class="c-page-hero__title-en" lang="en">SUSTAINABILITY</span>
+            <span class="c-page-hero__title-ja">サステナビリティ</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- 導入文と写真 3 枚（写真は雰囲気を伝える装飾のため alt=""） -->
+      <div class="p-sustainability-intro">
+        <div class="l-container p-sustainability-intro__inner">
+          <p class="p-sustainability-intro__lead">
+            石英ガラスと結晶シリコンの<br
+              class="u-br-sp"
+            />加工を通じて、<br />半導体産業と社会の発展を支えてきた<br
+              class="u-br-sp"
+            />テクノクオーツ。<br />環境・社会・ガバナンスの各分野で<br
+              class="u-br-sp"
+            />責任ある行動を重ね、<br />持続可能な社会の実現に<br
+              class="u-br-sp"
+            />貢献していきます。
+          </p>
+          <div class="p-sustainability-intro__photos">
+            <img
+              class="p-sustainability-intro__photo p-sustainability-intro__photo--water"
+              src="@/images/sustainability/intro-water.webp"
+              alt=""
+              width="560"
+              height="560"
+              loading="lazy"
+            />
+            <img
+              class="p-sustainability-intro__photo p-sustainability-intro__photo--worker"
+              src="@/images/sustainability/intro-worker.webp"
+              alt=""
+              width="480"
+              height="480"
+              loading="lazy"
+            />
+            <img
+              class="p-sustainability-intro__photo p-sustainability-intro__photo--child"
+              src="@/images/sustainability/intro-child.webp"
+              alt=""
+              width="360"
+              height="360"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- トップメッセージ -->
+      <section class="p-sustainability-message" aria-labelledby="message-title">
+        <div class="l-container p-sustainability-message__inner">
+          <h2
+            class="c-section-title c-section-title--light p-sustainability-message__title"
+            id="message-title"
+          >
+            <span class="c-section-title__en" lang="en">TOP MESSAGE</span>
+            <span class="c-section-title__ja">トップメッセージ</span>
+          </h2>
+          <img
+            class="p-sustainability-message__photo"
+            src="@/images/sustainability/president.webp"
+            alt="取締役社長 園田 育伸"
+            width="736"
+            height="736"
+            loading="lazy"
+          />
+          <p class="p-sustainability-message__text">
+            サステナビリティに対する考え方と、これからの取り組みについて、代表取締役社長からのメッセージをお届けします。
+          </p>
+          <a
+            class="c-more-button c-more-button--light p-sustainability-message__button"
+            href="/sustainability/message/"
+            >VIEW MORE<span class="u-visually-hidden">（トップメッセージ）</span></a
+          >
+        </div>
+      </section>
+
+      <!-- 方針とESGの取り組み -->
+      <!-- ＋ボタンで、そのカードの下層ページへのリンク一覧（パネル）を開く。開閉は js/modules/disclosure-group.js。
+           PC はカードを横 4 列に並べ、パネルはカードの下に全幅で出す。SP はカードの直後に出す -->
+      <section class="p-sustainability-approach" aria-labelledby="approach-title">
+        <div class="l-container">
+          <h2 class="c-section-title c-section-title--center" id="approach-title">
+            <span class="c-section-title__en" lang="en">OUR APPROACH</span>
+            <span class="c-section-title__ja">方針とESGの取り組み</span>
+          </h2>
+          <p class="p-sustainability-approach__lead">
+            方針のもと、環境（E）・社会（S）・ガバナンス（G）の3つの分野で取り組みを進めています。
+          </p>
+
+          <div class="p-sustainability-approach__grid js-disclosure-group">
+            <!-- 各種方針 -->
+            <article class="p-approach-card" aria-labelledby="approach-policy-title">
+              <div class="p-approach-card__media">
+                <img
+                  class="p-approach-card__image"
+                  src="@/images/sustainability/card-policy.webp"
+                  alt=""
+                  width="540"
+                  height="348"
+                  loading="lazy"
+                />
+                <span class="p-approach-card__label" lang="en" aria-hidden="true">POLICY</span>
+              </div>
+              <div class="p-approach-card__body">
+                <h3 class="p-approach-card__title" id="approach-policy-title">各種方針</h3>
+                <p class="p-approach-card__text">
+                  私たちの行動の土台となる、基本方針と各種方針をまとめています。
+                </p>
+                <button
+                  class="p-approach-card__toggle js-disclosure-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="approach-policy-panel"
+                >
+                  <span class="u-visually-hidden">各種方針のページ一覧</span>
+                </button>
+              </div>
+            </article>
+            <!-- 各種方針のパネルは Figma に無いため、サイトメニューの構成から仮で作っている -->
+            <div class="p-approach-panel p-approach-panel--col1" id="approach-policy-panel" hidden>
+              <p class="p-approach-panel__title">各種方針</p>
+              <div class="p-approach-panel__groups">
+                <ul class="p-approach-panel__links" role="list">
+                  <li class="p-approach-panel__link-item">
+                    <a class="c-arrow-link" href="/sustainability/policy/">各種方針</a>
+                  </li>
+                  <li class="p-approach-panel__link-item">
+                    <a class="c-arrow-link" href="/sustainability/policy/basic/">基本方針</a>
+                  </li>
+                  <li class="p-approach-panel__link-item">
+                    <a class="c-arrow-link" href="/sustainability/policy/environment/">環境方針</a>
+                  </li>
+                  <li class="p-approach-panel__link-item">
+                    <a class="c-arrow-link" href="/sustainability/policy/procurement/">調達方針</a>
+                  </li>
+                  <li class="p-approach-panel__link-item">
+                    <a class="c-arrow-link" href="/sustainability/policy/quality/">品質方針</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 環境（下層は 1 ページのため、パネルではなく直接リンク） -->
+            <article class="p-approach-card" aria-labelledby="approach-environment-title">
+              <div class="p-approach-card__media">
+                <img
+                  class="p-approach-card__image"
+                  src="@/images/sustainability/card-environment.webp"
+                  alt=""
+                  width="540"
+                  height="348"
+                  loading="lazy"
+                />
+                <span class="p-approach-card__label" lang="en"
+                  ><span class="p-approach-card__label-initial">E</span>ENVIRONMENT</span
+                >
+              </div>
+              <div class="p-approach-card__body">
+                <h3 class="p-approach-card__title" id="approach-environment-title">環境</h3>
+                <p class="p-approach-card__text">
+                  環境負荷の低減と資源の有効活用に、事業全体で取り組んでいます。
+                </p>
+                <a class="c-arrow-link p-approach-card__link" href="/sustainability/environment/"
+                  >詳細を見る<span class="u-visually-hidden">（環境）</span></a
+                >
+              </div>
+            </article>
+
+            <!-- 社会 -->
+            <article class="p-approach-card" aria-labelledby="approach-social-title">
+              <div class="p-approach-card__media">
+                <img
+                  class="p-approach-card__image"
+                  src="@/images/sustainability/card-social.webp"
+                  alt=""
+                  width="540"
+                  height="348"
+                  loading="lazy"
+                />
+                <span class="p-approach-card__label" lang="en"
+                  ><span class="p-approach-card__label-initial">S</span>SOCIAL</span
+                >
+              </div>
+              <div class="p-approach-card__body">
+                <h3 class="p-approach-card__title" id="approach-social-title">社会</h3>
+                <p class="p-approach-card__text">
+                  社員が力を発揮できる職場づくりと、地域社会への貢献を進めています。
+                </p>
+                <button
+                  class="p-approach-card__toggle js-disclosure-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="approach-social-panel"
+                >
+                  <span class="u-visually-hidden">社会のページ一覧</span>
+                </button>
+              </div>
+            </article>
+            <div class="p-approach-panel p-approach-panel--col3" id="approach-social-panel" hidden>
+              <p class="p-approach-panel__title">社会</p>
+              <div class="p-approach-panel__groups">
+                <div class="p-approach-panel__group">
+                  <!-- 見出しの横の丸矢印（Figma）はリンク先が未定のため、まだ付けていない -->
+                  <h4 class="c-dot-heading">人材・働き方</h4>
+                  <ul class="p-approach-panel__links" role="list">
+                    <li class="p-approach-panel__link-item">
+                      <a class="c-arrow-link" href="/sustainability/childcare/">子育てへの支援</a>
+                    </li>
+                    <li class="p-approach-panel__link-item">
+                      <a class="c-arrow-link" href="/sustainability/women/">女性の活躍推進</a>
+                    </li>
+                    <li class="p-approach-panel__link-item">
+                      <a class="c-arrow-link" href="/sustainability/health/"
+                        >社員の健康・働きやすさへの支援</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+                <div class="p-approach-panel__group">
+                  <h4 class="c-dot-heading">地域貢献</h4>
+                  <ul class="p-approach-panel__links" role="list">
+                    <li class="p-approach-panel__link-item">
+                      <a class="c-arrow-link" href="/sustainability/community/">地域貢献一覧</a>
+                    </li>
+                  </ul>
+                  <p class="p-approach-panel__note">一覧から、各活動の詳細ページへ進めます。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ガバナンス -->
+            <article class="p-approach-card" aria-labelledby="approach-governance-title">
+              <div class="p-approach-card__media">
+                <img
+                  class="p-approach-card__image"
+                  src="@/images/sustainability/card-governance.webp"
+                  alt=""
+                  width="540"
+                  height="348"
+                  loading="lazy"
+                />
+                <span class="p-approach-card__label" lang="en"
+                  ><span class="p-approach-card__label-initial">G</span>GOVERNANCE</span
+                >
+              </div>
+              <div class="p-approach-card__body">
+                <h3 class="p-approach-card__title" id="approach-governance-title">ガバナンス</h3>
+                <p class="p-approach-card__text">
+                  公正で透明性の高い経営を支える体制を整えています。
+                </p>
+                <button
+                  class="p-approach-card__toggle js-disclosure-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="approach-governance-panel"
+                >
+                  <span class="u-visually-hidden">ガバナンスのページ一覧</span>
+                </button>
+              </div>
+            </article>
+            <!-- ガバナンスのパネルは Figma に無いため、サイトメニューの構成から仮で作っている -->
+            <div
+              class="p-approach-panel p-approach-panel--col4"
+              id="approach-governance-panel"
+              hidden
+            >
+              <p class="p-approach-panel__title">ガバナンス</p>
+              <div class="p-approach-panel__groups">
+                <ul class="p-approach-panel__links" role="list">
+                  <li class="p-approach-panel__link-item">
+                    <a class="c-arrow-link" href="/sustainability/governance/"
+                      >コーポレートガバナンス</a
+                    >
+                  </li>
+                  <li class="p-approach-panel__link-item">
+                    <a class="c-arrow-link" href="/sustainability/compliance/">コンプライアンス</a>
+                  </li>
+                  <li class="p-approach-panel__link-item">
+                    <a class="c-arrow-link" href="/sustainability/risk-management/"
+                      >リスクマネジメント</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SDGs -->
+      <section class="p-sustainability-sdgs" aria-labelledby="sdgs-title">
+        <div class="l-container p-sustainability-sdgs__inner">
+          <h2 class="c-section-title p-sustainability-sdgs__title" id="sdgs-title">
+            <span class="c-section-title__en" lang="en">SDGs</span>
+            <span class="c-section-title__ja">SDGsへの取り組み</span>
+          </h2>
+          <img
+            class="p-sustainability-sdgs__photo"
+            src="@/images/sustainability/sdgs.webp"
+            alt=""
+            width="653"
+            height="420"
+            loading="lazy"
+          />
+          <p class="p-sustainability-sdgs__text">
+            事業を通じて貢献できる目標を定め、ものづくりの現場から持続可能な社会づくりに取り組んでいます。
+          </p>
+          <a class="c-more-button p-sustainability-sdgs__button" href="/sustainability/sdgs/"
+            >VIEW MORE<span class="u-visually-hidden">（SDGsへの取り組み）</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">サステナビリティ</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

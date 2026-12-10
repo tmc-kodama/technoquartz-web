@@ -13,8 +13,10 @@ import { initDrawer } from './modules/drawer.js';
 import { initMegaMenu } from './modules/mega-menu.js';
 import { initAccordion } from './modules/accordion.js';
 import { initMapEmbed } from './modules/map-embed.js';
+import { initDisclosureGroup } from './modules/disclosure-group.js';
 
 initDrawer();
 initMegaMenu();
 initAccordion();
 initMapEmbed();
+initDisclosureGroup();

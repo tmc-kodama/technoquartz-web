@@ -1,0 +1,317 @@
+// =============================================================
+// p-sdgs-*：SDGsへの取り組み（/sustainability/sdgs/）固有のスタイル
+// Figma：サステナビリティ_SDGsへの取り組み_pc（756:15093）／_sp（756:15509）
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- 導入文と「SDGsとは」 ----
+.p-sdgs-about {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  // 導入文の下に黒い区切り線（Figma: Rectangle 42）
+  &__lead {
+    padding-bottom: rem(40);
+    margin: 0;
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-medium;
+    line-height: 2;
+    border-bottom: 1px solid $color-black;
+
+    @include mq('lg') {
+      padding-bottom: rem(60);
+    }
+  }
+
+  // SP は見出しの下に説明、PC は見出しの右に説明
+  &__intro {
+    display: grid;
+    gap: rem(20);
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: rem(40);
+      margin-top: rem(60);
+    }
+  }
+
+  &__title {
+    white-space: nowrap;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+
+  // ロゴと 17 の目標。SP は縦、PC は横に並べる
+  &__visual {
+    display: flex;
+    flex-direction: column;
+    gap: rem(30);
+    align-items: center;
+    padding: rem(30) rem(10);
+    margin-top: rem(20);
+    background-color: $color-white;
+
+    @include mq('lg') {
+      flex-direction: row;
+      gap: fluid(40, 80, 1024, 1600);
+      justify-content: center;
+      padding: rem(40);
+      margin-top: rem(40);
+    }
+  }
+
+  &__logo {
+    display: block;
+    width: rem(240);
+    height: auto;
+
+    @include mq('lg') {
+      width: rem(320);
+    }
+  }
+
+  // SP 3 列（90px）、PC 6 列（100px）
+  &__goals {
+    display: grid;
+    grid-template-columns: repeat(3, rem(90));
+    gap: rem(10);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @include mq('lg') {
+      grid-template-columns: repeat(6, rem(100));
+    }
+  }
+
+  &__goal-icon {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// ---- 当社の取り組み ----
+.p-sdgs-initiatives {
+  padding-block: rem(80);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__goals {
+    display: grid;
+    gap: rem(40);
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      gap: rem(60);
+      margin-top: rem(60);
+    }
+  }
+
+  &__back {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+}
+
+// 目標アイコンの並び（押すとその目標の取り組みへ移動する）
+.p-sdgs-nav {
+  margin-top: rem(40);
+
+  @include mq('lg') {
+    margin-top: rem(60);
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(10);
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: block;
+    transition: opacity $duration-base;
+
+    @include hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__icon {
+    display: block;
+    width: rem(100);
+    height: rem(100);
+  }
+
+  &__note {
+    margin: rem(20) 0 0;
+    font-size: fluid(12, 14);
+    line-height: 1.5;
+    text-align: right;
+  }
+}
+
+// 目標 1 つ分の取り組み。目標ごとの色は修飾子（--3 など）で --goal-color に入れ、線・ラベル・丸に使う
+.p-sdgs-goal {
+  @each $goal, $color in $sdgs-goal-colors {
+    &--#{$goal} {
+      --goal-color: #{$color};
+    }
+  }
+
+  // 見出し：上に目標の色の線。SP はアイコンを目標の色の帯に載せる
+  &__header {
+    display: flex;
+    gap: rem(15);
+    align-items: center;
+    background-color: $color-white;
+    border-top: 2px solid var(--goal-color);
+
+    @include mq('lg') {
+      gap: rem(30);
+    }
+  }
+
+  &__icon-box {
+    flex-shrink: 0;
+    padding-block: rem(10);
+    background-color: var(--goal-color);
+
+    @include mq('lg') {
+      padding-block: 0;
+    }
+  }
+
+  &__icon {
+    display: block;
+    width: rem(90);
+    height: rem(90);
+
+    @include mq('lg') {
+      width: rem(120);
+      height: rem(120);
+    }
+  }
+
+  &__heading {
+    display: grid;
+    gap: rem(5);
+    padding-right: rem(15);
+
+    @include mq('lg') {
+      gap: rem(10);
+    }
+  }
+
+  &__label {
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: fluid(14, 20);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: var(--goal-color);
+    letter-spacing: -0.02em;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(20, 30);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // 取り組みの一覧。項目の間に灰色の線（線の上下の余白は SP 10+10／PC 20+10）
+  &__list {
+    display: grid;
+    gap: rem(10);
+    padding: 0;
+    margin: rem(10) 0 0;
+    list-style: none;
+
+    @include mq('lg') {
+      gap: rem(20);
+      margin-top: rem(20);
+    }
+  }
+
+  // SP は文章の下に右寄せでリンク、PC は文章の右にリンク
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: rem(5);
+    align-items: flex-end;
+    padding-block: rem(10);
+
+    @include mq('lg') {
+      flex-direction: row;
+      gap: rem(20);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    & + & {
+      padding-top: rem(20);
+      border-top: 1px solid $color-line-gray;
+
+      @include mq('lg') {
+        padding-top: rem(30);
+      }
+    }
+  }
+
+  // 先頭の丸は目標の色。1 行目の高さの中央に置く
+  &__text {
+    display: flex;
+    gap: rem(5);
+    align-self: stretch;
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 1.7;
+
+    @include mq('lg') {
+      gap: rem(10);
+      align-self: auto;
+      line-height: 2;
+    }
+
+    &::before {
+      flex-shrink: 0;
+      width: rem(4);
+      height: rem(4);
+      margin-top: calc((1lh - #{rem(4)}) / 2);
+      content: '';
+      background-color: var(--goal-color);
+      border-radius: 50%;
+
+      @include mq('lg') {
+        width: rem(6);
+        height: rem(6);
+        margin-top: calc((1lh - #{rem(6)}) / 2);
+      }
+    }
+  }
+
+  &__link {
+    flex-shrink: 0;
+    font-size: fluid(14, 16);
+  }
+}

@@ -36,6 +36,21 @@ $shadow-button: 0 0 0.375rem rgb(0 0 0 / 10%); // 白い丸ボタンの影（Fig
 $shadow-more-button: 0 0 0.5rem rgb(0 0 0 / 20%); // VIEW MORE ボタンの影（Figma: Button_pc）
 $shadow-anchor-nav: 0 0 0.1875rem rgb(0 0 0 / 10%); // ページ内リンクの影（Figma: anchor link。filter: drop-shadow で使う）
 
+// SDGs の目標ごとの色（Figma の各目標の線・ラベル・丸の色。国連の SDGs アイコンの色に合わせたもの）
+$sdgs-goal-colors: (
+  3: #1b973a,
+  4: #c50e28,
+  5: #e83418,
+  6: #00a6d9,
+  7: #fabd00,
+  8: #970a31,
+  9: #ec6a06,
+  11: #f5a20b,
+  12: #d39206,
+  13: #407936,
+  17: #023067,
+);
+
 // 文字
 $font-family-base:
   'Noto Sans JP Variable', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', meiryo,

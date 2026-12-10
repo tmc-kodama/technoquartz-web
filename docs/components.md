@@ -26,6 +26,7 @@
 | `c-heading`           | 日本語だけのセクション見出し（中央揃え）       | なし                               | `src/scss/object/component/_heading.scss`       |
 | `c-anchor-nav`        | ページ内リンク（セクションへ移動）             | なし                               | `src/scss/object/component/_anchor-nav.scss`    |
 | `c-map-accordion`     | 「Googleマップを見る」で地図を開閉する帯       | なし                               | `src/scss/object/component/_map-accordion.scss` |
+| `c-dot-heading`       | 赤い丸の付いた小見出し（拠点名・アクセスなど） | `--en`                             | `src/scss/object/component/_dot-heading.scss`   |
 | `u-br-pc` / `u-br-sp` | PC だけ／SP だけ改行                           | なし                               | `src/scss/object/utility/_br.scss`              |
 | `u-skip-link`         | 「本文へ移動」リンク                           | なし                               | `src/scss/object/utility/_skip-link.scss`       |
 

@@ -1,0 +1,237 @@
+// =============================================================
+// p-location-detail-*：拠点詳細ページ（/company/locations/〇〇/）共通のスタイル
+// p-location-access：拠点詳細の「アクセス」（地図・住所・交通案内）
+// Figma：企業情報_拠点情報_詳細_pc（756:12563）／_sp（756:13266）
+// 拠点ごとにページを作るが、見た目は共通なのでここにまとめる
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- ページ見出し ----
+// 上端に第 3 階層の見出しと同じ淡い写真を敷き、下に向かって消す（Figma のマスクを再現）
+.p-location-detail-hero {
+  position: relative;
+  padding-block: rem(80);
+  overflow: hidden;
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: rem(240);
+    content: '';
+    background: url('@/images/common/sub-hero/default.webp') no-repeat;
+    background-position: center rem(-250);
+    background-size: rem(1763) auto;
+    opacity: 0.8;
+    mask-image: linear-gradient(to bottom, $mask-fade-start, $color-hero-fade-none);
+  }
+
+  // SP：文章 → 写真 の縦並び、PC：左に文章、右に写真
+  &__inner {
+    position: relative;
+    display: grid;
+    gap: rem(30);
+
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 1fr) rem(560);
+      gap: rem(80);
+      align-items: start;
+    }
+  }
+
+  &__title {
+    margin: rem(20) 0 0;
+    font-size: fluid(32, 48);
+    font-weight: $font-weight-medium;
+    line-height: 1.4;
+  }
+
+  &__text {
+    margin: rem(30) 0 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      margin-top: rem(40);
+    }
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    &--placeholder {
+      background-color: $color-placeholder;
+    }
+  }
+}
+
+// ---- 製造品のご紹介 ----
+.p-location-detail-products {
+  padding-block: rem(80);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(20);
+    padding: 0;
+    margin: rem(40) 0 0;
+    list-style: none;
+
+    @include mq('md') {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include mq('lg') {
+      gap: rem(60);
+      margin-top: rem(60);
+    }
+  }
+
+  &__item {
+    display: grid;
+    gap: rem(10);
+    align-content: start;
+
+    @include mq('lg') {
+      gap: rem(20);
+    }
+  }
+
+  // 写真未支給のためグレーの枠。<img> に差し替えても同じ比率で表示される
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: $color-placeholder;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+}
+
+// ---- 会社概要 ----
+.p-location-detail-outline {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__list {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+}
+
+// ---- アクセス ----
+// SP：見出し → 表 → 地図 → 交通案内 の縦並び
+// PC：左に地図（560px 四方）、右に見出し・表・交通案内
+.p-location-access {
+  display: grid;
+  gap: rem(20);
+  margin-top: rem(40);
+
+  @include mq('lg') {
+    grid-template-areas:
+      'map title'
+      'map list'
+      'map transport';
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: rem(560) minmax(0, 1fr);
+    gap: rem(30) rem(80);
+    margin-top: rem(60);
+  }
+
+  &__title {
+    margin-bottom: rem(10);
+
+    @include mq('lg') {
+      grid-area: title;
+      margin-bottom: 0;
+    }
+  }
+
+  &__list {
+    @include mq('lg') {
+      grid-area: list;
+    }
+  }
+
+  // Figma ではグレーの枠のみ（地図か写真か未確定）
+  &__map {
+    display: block;
+    aspect-ratio: 1;
+    background-color: $color-placeholder;
+
+    @include mq('lg') {
+      grid-area: map;
+    }
+  }
+
+  &__transport {
+    display: grid;
+    gap: rem(20);
+    align-self: start;
+    padding: rem(20);
+    font-size: fluid(14, 16);
+    background-color: $color-white;
+
+    @include mq('lg') {
+      grid-area: transport;
+    }
+  }
+
+  &__group-title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__routes {
+    display: grid;
+    gap: rem(10);
+    margin: rem(10) 0 0;
+    line-height: 1.7;
+  }
+
+  // SP：経路名の下に説明、PC：経路名（最小 100px）の右に説明
+  &__route {
+    @include mq('md') {
+      display: grid;
+      grid-template-columns: minmax(rem(100), max-content) minmax(0, 1fr);
+    }
+  }
+
+  &__route-name {
+    @include mq('md') {
+      padding-right: rem(20);
+    }
+  }
+
+  &__route-text {
+    margin: 0;
+  }
+}

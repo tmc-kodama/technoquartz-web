@@ -1,0 +1,201 @@
+// =============================================================
+// p-media：メディア掲載情報（/media/）
+// Figma：メディア掲載情報_pc 759:11491 / _sp 778:27792
+// 広告動画（動画カード 2 列）→ 協賛（写真＋説明の横長カード）
+// =============================================================
+@use '../../foundation' as *;
+
+.p-media-section {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &--sponsor {
+    background-color: $color-light-gray1;
+  }
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      gap: rem(60);
+    }
+  }
+}
+
+// 広告動画のカード
+.p-media-videos {
+  display: grid;
+  gap: rem(20);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(40);
+  }
+}
+
+.p-media-video {
+  height: 100%;
+  background-color: $color-white;
+
+  // サムネイル。押すと動画を開く。中央に再生ボタン
+  &__thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 580 / 326;
+    background-color: $color-placeholder;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      width: rem(64);
+      height: rem(64);
+      margin: auto;
+      content: '';
+      background: url('@/images/icons/play-circle.svg') no-repeat center / contain;
+      transition: scale $duration-base;
+
+      @include mq('lg') {
+        width: rem(80);
+        height: rem(80);
+      }
+    }
+
+    @include hover {
+      &::after {
+        scale: 1.08;
+      }
+    }
+
+    &:focus-visible::after {
+      scale: 1.08;
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(12);
+    padding: rem(24) rem(20) rem(30);
+
+    @include mq('lg') {
+      padding: rem(28) rem(30) rem(34);
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(10);
+    align-items: center;
+    margin: 0;
+  }
+
+  &__date {
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.8;
+  }
+}
+
+// 協賛のカード（SP は写真の下に説明、PC は左に写真）
+.p-media-sponsor {
+  display: grid;
+  background-color: $color-white;
+
+  @include mq('lg') {
+    grid-template-columns: rem(500) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  // 写真が未支給のためのグレーの枠（Figma：DS/PhotoPlaceholder）
+  &__placeholder {
+    height: rem(208);
+    background-color: $color-placeholder;
+
+    @include mq('lg') {
+      height: rem(320);
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(16);
+    justify-items: start;
+    padding: rem(30) rem(20) rem(34);
+
+    @include mq('lg') {
+      padding: rem(50) rem(60);
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(10);
+    align-items: center;
+    margin: 0;
+  }
+
+  &__date {
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(20, 26);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 1.9;
+  }
+
+  // 外部サイトへのリンク（文字＋別ウィンドウのアイコン）
+  &__link {
+    display: inline-flex;
+    gap: rem(10);
+    align-items: center;
+    padding-top: rem(8);
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-decoration: none;
+
+    &::after {
+      flex-shrink: 0;
+      width: rem(14);
+      height: rem(14);
+      content: '';
+      background: url('@/images/icons/external.svg') no-repeat center / contain;
+    }
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+}

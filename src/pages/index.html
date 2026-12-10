@@ -25,14 +25,7 @@
           height="900"
           fetchpriority="high"
         />
-        <img
-          class="p-top-mv__lens"
-          src="@/images/top/lens.webp"
-          alt=""
-          width="1000"
-          height="563"
-          fetchpriority="high"
-        />
+        <img class="p-top-mv__lens" src="@/images/top/lens.webp" alt="" width="1000" height="563" />
         <div class="l-container p-top-mv__inner">
           <h1 class="p-top-mv__title" id="top-title" lang="en">
             INVISIBLE<br />
@@ -343,14 +336,17 @@
             height="400"
             loading="lazy"
           />
-          <!-- 写真に重ねる飾りの英文（読み上げでは本文と重複するため隠す） -->
+          <!-- 写真に重ねる飾りの英文。装飾のため読み上げでは飛ばす -->
           <p class="p-top-recruit__catch" lang="en" aria-hidden="true">
-            Let’s be an<br />
+            Let’s be an<br class="u-br-pc" />
             <span class="p-top-recruit__catch-indent">INNOVATOR!</span>
           </p>
         </div>
         <div class="p-top-recruit__body">
-          <h2 class="p-top-heading p-top-heading--light p-top-heading--center" id="recruit-title">
+          <h2
+            class="p-top-heading p-top-heading--light p-top-heading--center p-top-recruit__heading"
+            id="recruit-title"
+          >
             <span class="p-top-heading__en" lang="en">RECRUIT</span>
             <span class="p-top-heading__ja">採用情報</span>
           </h2>
@@ -364,7 +360,12 @@
             昨日の自分を静かに超えていく。<br />
             その積み重ねの先に、<br class="u-br-sp" />まだ見ぬ未来が待っています。
           </p>
-          <a class="c-more-button c-more-button--light" href="/recruit/" lang="en">VIEW MORE</a>
+          <a
+            class="c-more-button c-more-button--light p-top-recruit__button"
+            href="/recruit/"
+            lang="en"
+            >VIEW MORE</a
+          >
         </div>
       </section>
 

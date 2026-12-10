@@ -709,6 +709,11 @@
     gap: rem(10);
     padding-bottom: rem(20);
 
+    // display: grid が hidden より優先されるため、閉じたときは明示的に隠す
+    &[hidden] {
+      display: none;
+    }
+
     @include mq('lg') {
       padding-bottom: rem(40);
       margin-top: rem(-20);
@@ -883,18 +888,10 @@
     white-space: nowrap;
     mix-blend-mode: overlay;
 
-    br {
-      display: none;
-    }
-
     @include mq('lg') {
       top: 37.6%;
       bottom: auto;
       left: rem(17);
-
-      br {
-        display: inline;
-      }
     }
   }
 
@@ -917,14 +914,15 @@
       padding: rem(80) rem(40);
     }
 
-    // 見出しの下と、ボタンの上は広く空ける
-    .p-top-heading {
-      margin-bottom: rem(20);
-    }
+  }
 
-    .c-more-button {
-      margin-top: rem(20);
-    }
+  // 見出しの下と、ボタンの上は広く空ける
+  &__heading {
+    margin-bottom: rem(20);
+  }
+
+  &__button {
+    margin-top: rem(20);
   }
 
   &__catchcopy {

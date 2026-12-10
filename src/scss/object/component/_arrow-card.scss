@@ -10,6 +10,7 @@
   gap: rem(16);
   align-items: center;
   justify-content: space-between;
+  height: 100%; // 同じ行のカードの高さを揃える（文字が折り返したカードに合わせる）
   padding: rem(24) rem(24) rem(24) rem(30);
   font-size: fluid(18, 20);
   font-weight: $font-weight-medium;
@@ -17,8 +18,10 @@
   text-decoration: none;
   background-color: $color-white;
 
+  // PC は高さ 48px。1024〜1200px 付近では文字が 2 行になるので、固定の高さにせず上下に余白を残す
   @include mq('lg') {
-    padding-block: rem(6);
+    min-height: rem(48);
+    padding-block: rem(8);
   }
 
   // 枠線の丸の中に矢印
@@ -37,5 +40,10 @@
     &::after {
       translate: rem(3) 0;
     }
+  }
+
+  // キーボード操作でも、マウスを乗せたときと同じく矢印を動かす
+  &:focus-visible::after {
+    translate: rem(3) 0;
   }
 }

@@ -27,13 +27,6 @@
     }
   }
 
-  // 「基本方針」のカードは見出しとの間隔が PC でも 40px（Figma）
-  &--dark &__body {
-    @include mq('lg') {
-      margin-top: rem(40);
-    }
-  }
-
   // 見出しの下の 1 段落だけの本文（調達方針・品質方針の基本理念）
   &__text {
     margin: rem(40) 0 0;
@@ -130,9 +123,12 @@
   margin-bottom: 0; // 上の余白は p-policy-section__body で指定する
   list-style: none;
 
+  // 「基本方針」のカードだけは見出し・前書きとの間隔が PC でも 40px（Figma）。
+  // p-policy-section__body より後に書いているので、こちらが優先される
   @include mq('lg') {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: rem(40);
+    margin-top: rem(40);
   }
 }
 

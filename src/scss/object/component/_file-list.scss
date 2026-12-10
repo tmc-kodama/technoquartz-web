@@ -45,6 +45,11 @@
         translate: rem(3) 0;
       }
     }
+
+    // キーボード操作でもマウスと同じく山括弧を動かす
+    &:focus-visible::after {
+      translate: rem(3) 0;
+    }
   }
 
   &__date {

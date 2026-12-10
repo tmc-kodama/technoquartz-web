@@ -50,11 +50,13 @@
 @use 'object/project/sustainability-health';
 @use 'object/project/sustainability-environment';
 @use 'object/project/sustainability-community';
-@use 'object/project/ir-announcement';
 @use 'object/project/sustainability-sdgs';
 @use 'object/project/sustainability-governance';
 @use 'object/project/sustainability-policy';
 @use 'object/project/sustainability-childcare';
+
+// IR
+@use 'object/project/ir-announcement';
 
 // Utility
 @use 'object/utility/visually-hidden';

@@ -28,10 +28,12 @@
 @use 'object/component/sub-hero';
 @use 'object/component/data-list';
 @use 'object/component/pill-button';
+@use 'object/component/heading';
 
 // Project
 @use 'object/project/company';
 @use 'object/project/company-outline';
+@use 'object/project/company-officers';
 
 // Utility
 @use 'object/utility/visually-hidden';

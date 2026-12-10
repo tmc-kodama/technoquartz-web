@@ -1,0 +1,105 @@
+// =============================================================
+// p-company-officers：役員紹介（/company/officers/）の一覧部分
+// p-company-officer：役員 1 人分のカード（一覧の中で繰り返す）
+// Figma：企業情報_役員紹介_pc（756:12410）／_sp（756:12683）
+// =============================================================
+@use '../../foundation' as *;
+
+.p-company-officers {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(40);
+    padding: 0;
+    margin: rem(40) 0 0;
+    list-style: none;
+
+    @include mq('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq('lg') {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: rem(60);
+      margin-top: rem(60);
+    }
+  }
+}
+
+// ---- 役員 1 人分 ----
+// SP：写真（160px）の右に役職・氏名、その下に略歴
+// md 以上（タブレット 2 列・PC 3 列）：写真を幅いっぱいに置き、その下に役職・氏名・略歴
+.p-company-officer {
+  display: grid;
+  grid-template-columns: rem(160) minmax(0, 1fr);
+  gap: rem(20);
+  align-items: center;
+
+  @include mq('md') {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  &__photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+
+    // 写真が未支給の役員はグレーの枠だけ表示する（Figma どおり）
+    &--placeholder {
+      background-color: $color-placeholder;
+    }
+  }
+
+  // 役職＋氏名で 1 つの見出し（h3）にする
+  &__name-block {
+    display: grid;
+    margin: 0;
+    font-weight: $font-weight-regular;
+    line-height: 1.5;
+  }
+
+  &__position {
+    font-size: fluid(12, 14);
+  }
+
+  &__name {
+    font-size: fluid(20, 24);
+    font-weight: $font-weight-medium;
+  }
+
+  // 略歴は SP でも写真の下に幅いっぱいで置く
+  &__career {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+    border-top: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      line-height: 1.7;
+    }
+  }
+
+  &__career-row {
+    display: flex;
+    gap: rem(20);
+    padding-block: rem(10);
+    border-bottom: 1px solid $color-line-gray;
+  }
+
+  &__career-date {
+    flex-shrink: 0;
+  }
+
+  &__career-text {
+    margin: 0;
+  }
+}

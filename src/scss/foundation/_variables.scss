@@ -19,6 +19,13 @@ $color-diagram-gray: #8a9095; // 選任・解任、連携
 $color-diagram-green: #3f7e44; // 監督・監査
 $color-diagram-blue: #2f6db5; // 指示・報告
 $color-diagram-orange: #d9822b; // 相談・助言
+// 研究・開発の層構造の図（積層シート・皮膜の構造）。Figma の図の色をそのまま使う
+$color-layer-silicon: #8a8f99;
+$color-layer-silicide: #c9c2b4;
+$color-layer-alumina: #ece9e2;
+$color-layer-coating: #f2b632;
+$color-layer-buffer: #d9d9d9;
+$color-layer-quartz: #e8eef5;
 $color-white: #fff;
 $color-white-line: rgb(255 255 255 / 10%); // 濃色背景上の区切り線
 $color-red: #fb1730;

@@ -49,6 +49,7 @@
 @use 'object/component/form-control';
 @use 'object/component/checkbox';
 @use 'object/component/form-button';
+@use 'object/component/outline-button';
 
 // Project
 @use 'object/project/company';
@@ -79,6 +80,9 @@
 
 // お問い合わせ
 @use 'object/project/contact';
+
+// 研究・開発
+@use 'object/project/research';
 
 // Utility
 @use 'object/utility/visually-hidden';

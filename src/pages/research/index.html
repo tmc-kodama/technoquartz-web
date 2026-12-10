@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>研究・開発｜テクノクオーツ株式会社</title>
+    <meta
+      name="description"
+      content="テクノクオーツの研究開発。石英ガラスの精密加工・直接接合、表面改質、評価・分析の取り組みと、微細加工技術・耐プラズマ表面処理などのコア技術、社外発表・特許をご紹介します。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body data-category="research">
+    <!-- 研究・開発（Figma: 研究・開発_パターン3_pc 771:2465。SP デザインは無いため PC から設計） -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-page-hero">
+        <img
+          class="c-page-hero__image"
+          src="@/images/research/hero.webp"
+          alt=""
+          width="1600"
+          height="460"
+          fetchpriority="high"
+        />
+        <div class="l-container c-page-hero__container">
+          <h1 class="c-page-hero__title">
+            <span class="c-page-hero__title-en" lang="en">RESEARCH &amp; DEVELOPMENT</span>
+            <span class="c-page-hero__title-ja">研究・開発</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- 研究開発の考え方 -->
+      <section class="p-research-approach" aria-labelledby="approach-title">
+        <div class="l-container p-research-approach__inner">
+          <h2 class="c-section-title c-section-title--center" id="approach-title">
+            <span class="c-section-title__en" lang="en">OUR APPROACH</span>
+            <span class="c-section-title__ja">研究開発の考え方</span>
+          </h2>
+          <div class="p-research-approach__row">
+            <div class="p-research-approach__body">
+              <p class="p-research-approach__catch">
+                素材と加工の可能性を<br />次世代のモノづくり・コトづくりへ
+              </p>
+              <p class="p-research-approach__text">
+                テクノクオーツは、石英ガラスをはじめとする脆性材料の精密加工技術を土台に、加工ダメージを低減あるいは修復するような新たな工法や資源循環等の社会課題を起点とした新価値創造に取り組んでいます。外部研究機関やパートナー企業様との共創活動を通じて得た成果は、知財戦略のもと社外に向けて情報発信し、持続可能なモノづくりの実現に向けて挑戦を続けています。
+              </p>
+            </div>
+            <img
+              class="p-research-approach__image"
+              src="@/images/research/approach.webp"
+              alt="内部に渦巻き状の流路を形成した石英プレート"
+              width="560"
+              height="360"
+              loading="lazy"
+            />
+          </div>
+          <ul class="p-research-areas" role="list">
+            <li class="p-research-areas__item">
+              <span class="p-research-areas__num" lang="en">01</span>
+              <h3 class="p-research-areas__title">精密加工・直接接合</h3>
+              <p class="p-research-areas__text">
+                石英ガラスへの精密内部流路形成、異種材の封入・埋設
+              </p>
+            </li>
+            <li class="p-research-areas__item">
+              <span class="p-research-areas__num" lang="en">02</span>
+              <h3 class="p-research-areas__title">表面改質</h3>
+              <p class="p-research-areas__text">各種保護膜（遮熱遮光、耐プラズマ等）リコート</p>
+            </li>
+            <li class="p-research-areas__item">
+              <span class="p-research-areas__num" lang="en">03</span>
+              <h3 class="p-research-areas__title">評価・分析</h3>
+              <p class="p-research-areas__text">材料特性・微細構造・ライフ等に係る評価</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 新着ニュース（研究・開発に関するもの）。WordPress では投稿から出力する -->
+      <section class="p-research-news js-card-filter" aria-labelledby="research-news-title">
+        <div class="l-container p-research-news__inner">
+          <h2 class="c-section-title c-section-title--center" id="research-news-title">
+            <span class="c-section-title__en" lang="en">NEWS</span>
+            <span class="c-section-title__ja">新着ニュース</span>
+          </h2>
+          <!-- 分類で絞り込むボタン（押すと下の一覧が切り替わる） -->
+          <div class="p-research-news__filter" role="group" aria-label="分類で絞り込む">
+            <button
+              class="c-filter-button js-card-filter-button"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              すべて
+            </button>
+            <button
+              class="c-filter-button js-card-filter-button"
+              type="button"
+              data-filter="exhibition"
+              aria-pressed="false"
+            >
+              展示会
+            </button>
+            <button
+              class="c-filter-button js-card-filter-button"
+              type="button"
+              data-filter="presentation"
+              aria-pressed="false"
+            >
+              社外発表
+            </button>
+            <button
+              class="c-filter-button js-card-filter-button"
+              type="button"
+              data-filter="patent"
+              aria-pressed="false"
+            >
+              知財関連
+            </button>
+          </div>
+          <p class="u-visually-hidden js-card-filter-status" role="status"></p>
+          <!-- 記事ページは WordPress で作成するため、リンク先は仮の URL -->
+          <ul class="c-news-list" role="list">
+            <li class="js-card-filter-item" data-category="presentation">
+              <a class="c-news-list__link c-news-list__link--article" href="/news/jtss-122/">
+                <time class="c-news-list__date" datetime="2025-11-20">2025.11.20</time>
+                <span class="c-tag c-news-list__tag">社外発表</span>
+                <span class="c-news-list__title"
+                  >日本溶射学会
+                  第122回全国講演大会にて「熱時効によるYSZ溶射自立膜の機械的強度向上と微細組織変化」を発表しました</span
+                >
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+            <li class="js-card-filter-item" data-category="patent">
+              <a class="c-news-list__link c-news-list__link--article" href="/news/patent-7766311/">
+                <time class="c-news-list__date" datetime="2025-10-01">2025.10.01</time>
+                <span class="c-tag c-news-list__tag">知財関連</span>
+                <span class="c-news-list__title"
+                  >特許第7766311号を取得しました（共同権利者：株式会社フジメカニック様）</span
+                >
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+            <li class="js-card-filter-item" data-category="exhibition">
+              <a
+                class="c-news-list__link c-news-list__link--article"
+                href="/news/semicon-japan-2025/"
+              >
+                <time class="c-news-list__date" datetime="2025-09-10">2025.09.10</time>
+                <span class="c-tag c-news-list__tag">展示会</span>
+                <span class="c-news-list__title"
+                  >【出展のお知らせ】SEMICON Japan 2025 に出展します（仮）</span
+                >
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+            <li class="js-card-filter-item" data-category="presentation">
+              <a class="c-news-list__link c-news-list__link--article" href="/news/jsac-85/">
+                <time class="c-news-list__date" datetime="2025-06-12">2025.06.12</time>
+                <span class="c-tag c-news-list__tag">社外発表</span>
+                <span class="c-news-list__title"
+                  >日本分析化学会
+                  第85回分析化学討論会にて「石英ガラス製マイクロ流路チップ」を発表しました</span
+                >
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+            <li class="js-card-filter-item" data-category="presentation">
+              <a
+                class="c-news-list__link c-news-list__link--article"
+                href="/news/ceramic-glass-65/"
+              >
+                <time class="c-news-list__date" datetime="2024-11-28">2024.11.28</time>
+                <span class="c-tag c-news-list__tag">社外発表</span>
+                <span class="c-news-list__title"
+                  >日本セラミックス協会ガラス部会
+                  第65回討論会にて「石英ガラス破砕層におけるマイクロクラック閉口現象の検証」を発表しました</span
+                >
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+          </ul>
+          <div class="p-research-news__more">
+            <a class="c-outline-button" href="/news/category/research/">ニュース一覧を見る</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- コア技術 -->
+      <section class="p-research-techs" aria-labelledby="technology-title">
+        <div class="l-container p-research-techs__inner">
+          <h2 class="c-section-title c-section-title--center" id="technology-title">
+            <span class="c-section-title__en" lang="en">TECHNOLOGY</span>
+            <span class="c-section-title__ja">コア技術</span>
+          </h2>
+          <p class="p-research-techs__lead">
+            研究開発から生まれた独自技術を、技術資料の内容をもとにご紹介します。各技術の詳しいデータは技術資料（PDF）でご覧いただけます。<br />
+            仕様や適用可否については、お気軽にお問い合わせください。
+          </p>
+          <!-- 技術の目次。押すと下の各技術へ移動する -->
+          <ul class="p-research-index" role="list">
+            <li>
+              <a class="p-research-index__link" href="#tech-01">
+                <span class="p-research-index__meta">
+                  <span class="p-research-index__no" lang="en">01</span>
+                  <span class="c-tag">精密加工・直接接合</span>
+                </span>
+                <span class="p-research-index__title">微細加工技術</span>
+                <span class="p-research-index__key">
+                  <span class="p-research-index__label">溝幅</span>
+                  <span class="p-research-index__num">10</span>
+                  <span class="p-research-index__unit">μm〜</span>
+                </span>
+                <span class="p-research-index__jump">詳しく見る</span>
+              </a>
+            </li>
+            <li>
+              <a class="p-research-index__link" href="#tech-02">
+                <span class="p-research-index__meta">
+                  <span class="p-research-index__no" lang="en">02</span>
+                  <span class="c-tag">表面改質</span>
+                </span>
+                <span class="p-research-index__title">耐プラズマ表面処理</span>
+                <span class="p-research-index__key">
+                  <span class="p-research-index__label">エッチングレート</span>
+                  <span class="p-research-index__num p-research-index__num--ja">約1/100</span>
+                </span>
+                <span class="p-research-index__jump">詳しく見る</span>
+              </a>
+            </li>
+            <li>
+              <a class="p-research-index__link" href="#tech-03">
+                <span class="p-research-index__meta">
+                  <span class="p-research-index__no" lang="en">03</span>
+                  <span class="c-tag">精密加工・直接接合</span>
+                </span>
+                <span class="p-research-index__title">次世代パーツ管理技術</span>
+                <span class="p-research-index__key">
+                  <span class="p-research-index__label">マーキング深さ</span>
+                  <span class="p-research-index__num">0.1</span>
+                  <span class="p-research-index__unit">mm〜数mm</span>
+                </span>
+                <span class="p-research-index__jump">詳しく見る</span>
+              </a>
+            </li>
+            <li>
+              <a class="p-research-index__link" href="#tech-04">
+                <span class="p-research-index__meta">
+                  <span class="p-research-index__no" lang="en">04</span>
+                  <span class="c-tag">表面改質</span>
+                </span>
+                <span class="p-research-index__title">ポーラス構造体</span>
+                <span class="p-research-index__key">
+                  <span class="p-research-index__label">表面積</span>
+                  <span class="p-research-index__num p-research-index__num--ja">数百</span>
+                  <span class="p-research-index__unit">倍</span>
+                </span>
+                <span class="p-research-index__jump">詳しく見る</span>
+              </a>
+            </li>
+            <li>
+              <a class="p-research-index__link" href="#tech-05">
+                <span class="p-research-index__meta">
+                  <span class="p-research-index__no" lang="en">05</span>
+                  <span class="c-tag">表面改質</span>
+                </span>
+                <span class="p-research-index__title">高密着セラミックコーティング</span>
+                <span class="p-research-index__key">
+                  <span class="p-research-index__label">密着性・膜厚</span>
+                  <span class="p-research-index__num p-research-index__num--ja">約2</span>
+                  <span class="p-research-index__unit">倍</span>
+                </span>
+                <span class="p-research-index__jump">詳しく見る</span>
+              </a>
+            </li>
+            <li>
+              <a class="p-research-index__link" href="#tech-06">
+                <span class="p-research-index__meta">
+                  <span class="p-research-index__no" lang="en">06</span>
+                  <span class="c-tag">精密加工・直接接合</span>
+                </span>
+                <span class="p-research-index__title">異種材封入プレート</span>
+                <span class="p-research-index__key">
+                  <span class="p-research-index__label">対応サイズ</span>
+                  <span class="p-research-index__num">φ20</span>
+                  <span class="p-research-index__unit">インチまで</span>
+                </span>
+                <span class="p-research-index__jump">詳しく見る</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="p-research-techs__list">
+            <!-- 01 微細加工技術 -->
+            <article class="p-research-tech" id="tech-01" aria-labelledby="tech-01-title">
+              <div class="p-research-tech__head">
+                <div class="p-research-tech__heading">
+                  <p class="p-research-tech__meta">
+                    <span class="p-research-tech__num">01</span>
+                    <span class="c-tag">精密加工・直接接合</span>
+                  </p>
+                  <h3 class="p-research-tech__title" id="tech-01-title">微細加工技術</h3>
+                  <p class="p-research-tech__en" lang="en">Quartz Glass Microchannel Chips</p>
+                </div>
+                <!-- PDF は未支給のため仮のパス -->
+                <a class="p-research-tech__pdf" href="/files/research/tech-01.pdf"
+                  >技術資料をダウンロード<span class="u-visually-hidden">（微細加工技術）</span></a
+                >
+              </div>
+              <p class="p-research-tech__lead">
+                高純度で紫外域の光透過性に優れ、耐熱性・耐酸性も高い石英ガラスに、微細な溝や穴、3次元の微細流路を形成します。MEMS技術による流路形成や、石英同士の直接接合による内部流路を持つ多層基板の製作にも対応します。
+              </p>
+              <div class="p-research-tech__main">
+                <div class="p-research-tech__figures">
+                  <img
+                    class="p-research-tech__image"
+                    src="@/images/research/tech01-main.webp"
+                    alt="石英ガラス製の積層型マイクロ流路チップ"
+                    width="520"
+                    height="340"
+                    loading="lazy"
+                  />
+                  <div class="p-research-tech__sub-figures">
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech01-4ch.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">4ch試料導入チップ</figcaption>
+                    </figure>
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech01-sem.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        石英同士の接合断面（SEM）
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="p-research-tech__info">
+                  <div class="p-research-tech__key">
+                    <p class="p-research-tech__key-label">溝幅</p>
+                    <p class="p-research-tech__key-value">
+                      <span class="p-research-tech__key-num">10</span>
+                      <span class="p-research-tech__key-unit">μm〜</span>
+                    </p>
+                    <p class="p-research-tech__key-note">ドライ／ウェットエッチング</p>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">特長</h4>
+                    <ul class="p-research-tech__features" role="list">
+                      <li>
+                        ドライエッチング・ウェットエッチング・機械加工・ダイシングから、用途に合わせて加工方法を選択
+                      </li>
+                      <li>超精密加工により、微細な穴や3次元の微細流路を形成</li>
+                      <li>石英同士の直接接合で、内部流路を持つ多層基板を製作</li>
+                    </ul>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">製品例・用途（仮）</h4>
+                    <ul class="p-research-tech__uses" role="list">
+                      <li>マイクロ流路チップ</li>
+                      <li>分析用チップ</li>
+                      <li>多層流路基板</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="p-research-tech__data">
+                <h4 class="p-research-tech__data-title">
+                  <span class="p-research-tech__data-en" lang="en">DATA</span>加工方法の比較
+                </h4>
+                <div class="p-research-table">
+                  <table class="p-research-table__table">
+                    <thead>
+                      <tr>
+                        <th scope="col">項目</th>
+                        <th scope="col">ドライエッチング</th>
+                        <th scope="col">ウェットエッチング</th>
+                        <th scope="col">機械加工</th>
+                        <th scope="col">ダイシング</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">溝幅</th>
+                        <td>10μm〜</td>
+                        <td>10μm〜</td>
+                        <td>0.1mm〜</td>
+                        <td>15μm〜</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">溝深さ</th>
+                        <td>〜20μm</td>
+                        <td>〜100μm</td>
+                        <td>アスペクト比 約20</td>
+                        <td>〜2mm</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">溝形状</th>
+                        <td>2D</td>
+                        <td>2D</td>
+                        <td>3D</td>
+                        <td>1D</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">最大基板サイズ</th>
+                        <td>φ150mm（6インチ）</td>
+                        <td>500×500mm（20インチ角）</td>
+                        <td>φ50mm（2インチ）</td>
+                        <td>φ125mm（5インチ）</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ul class="p-research-examples" role="list">
+                  <li class="p-research-examples__item">
+                    <img
+                      class="p-research-examples__image"
+                      src="@/images/research/tech01-main.webp"
+                      alt=""
+                      width="140"
+                      height="96"
+                      loading="lazy"
+                    />
+                    <p class="p-research-examples__name">積層型マイクロ流路チップ（6層接合）</p>
+                    <p class="p-research-examples__spec">溝幅 100μm</p>
+                  </li>
+                  <li class="p-research-examples__item">
+                    <img
+                      class="p-research-examples__image"
+                      src="@/images/research/tech01-4ch.webp"
+                      alt=""
+                      width="140"
+                      height="96"
+                      loading="lazy"
+                    />
+                    <p class="p-research-examples__name">4ch試料導入チップ</p>
+                    <p class="p-research-examples__spec">溝幅 80μm</p>
+                  </li>
+                </ul>
+              </div>
+              <div class="p-research-tech__cta">
+                <a class="c-outline-button" href="/contact/">この技術について相談する</a>
+              </div>
+            </article>
+            <!-- 02 耐プラズマ表面処理 -->
+            <article class="p-research-tech" id="tech-02" aria-labelledby="tech-02-title">
+              <div class="p-research-tech__head">
+                <div class="p-research-tech__heading">
+                  <p class="p-research-tech__meta">
+                    <span class="p-research-tech__num">02</span>
+                    <span class="c-tag">表面改質</span>
+                  </p>
+                  <h3 class="p-research-tech__title" id="tech-02-title">耐プラズマ表面処理</h3>
+                  <p class="p-research-tech__en" lang="en">CVD Yttria (Y2O3) Coating</p>
+                </div>
+                <a class="p-research-tech__pdf" href="/files/research/tech-02.pdf"
+                  >技術資料をダウンロード<span class="u-visually-hidden"
+                    >（耐プラズマ表面処理）</span
+                  ></a
+                >
+              </div>
+              <p class="p-research-tech__lead">
+                高純度のイットリア（Y2O3）膜をCVD法で成膜し、フッ素系プラズマに対する高い耐性をもたせる表面処理技術です。石英ガラス部品などの表面に、密着性が高く緻密な膜を形成し、チャンバー部品の長寿命化に貢献します。
+              </p>
+              <div class="p-research-tech__main">
+                <div class="p-research-tech__figures">
+                  <img
+                    class="p-research-tech__image"
+                    src="@/images/research/tech02-main.webp"
+                    alt="内壁にイットリアをコーティングした石英ガラスの曲管"
+                    width="520"
+                    height="340"
+                    loading="lazy"
+                  />
+                  <div class="p-research-tech__sub-figures">
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech02-sem-quartz.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        断面SEM写真（石英ガラス上）
+                      </figcaption>
+                    </figure>
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech02-sem-alumina.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        断面SEM写真（アルミナ上）
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="p-research-tech__info">
+                  <div class="p-research-tech__key">
+                    <p class="p-research-tech__key-label">エッチングレート</p>
+                    <p class="p-research-tech__key-value">
+                      <span class="p-research-tech__key-num p-research-tech__key-num--ja"
+                        >約1/100</span
+                      >
+                    </p>
+                    <p class="p-research-tech__key-note">石英ガラス比（CF系プラズマ）</p>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">特長</h4>
+                    <ul class="p-research-tech__features" role="list">
+                      <li>フッ素系プラズマへの高い耐性で、チャンバー部品を長寿命化</li>
+                      <li>12インチウェーハプロセスのチャンバー部品に適用可能</li>
+                      <li>CVD法による、密着性が高く緻密な膜</li>
+                      <li>不純物の少ない高純度材料</li>
+                      <li>
+                        曲管の内壁にもコーティング可能（外径6.35mm・内径4mmの石英管に膜厚100nm）
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">用途</h4>
+                    <ul class="p-research-tech__uses" role="list">
+                      <li>管内壁の腐食防止</li>
+                      <li>ハロゲンガスへの耐性向上</li>
+                      <li>コンタミネーション防止</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="p-research-tech__data">
+                <h4 class="p-research-tech__data-title">
+                  <span class="p-research-tech__data-en" lang="en">DATA</span
+                  >耐プラズマ性試験（エッチングレートの比較）
+                </h4>
+                <!-- 石英ガラスを 1 とした相対値。棒の長さは修飾子で指定（インライン style を使わないため） -->
+                <dl class="p-research-bars">
+                  <div class="p-research-bars__row">
+                    <dt class="p-research-bars__label">石英ガラス</dt>
+                    <dd class="p-research-bars__track">
+                      <span class="p-research-bars__bar p-research-bars__bar--base"></span>
+                    </dd>
+                    <dd class="p-research-bars__value">1</dd>
+                  </div>
+                  <div class="p-research-bars__row">
+                    <dt class="p-research-bars__label">CVDイットリア</dt>
+                    <dd class="p-research-bars__track">
+                      <span
+                        class="p-research-bars__bar p-research-bars__bar--accent p-research-bars__bar--1-100"
+                      ></span>
+                    </dd>
+                    <dd class="p-research-bars__value p-research-bars__value--ja">約1/100</dd>
+                  </div>
+                </dl>
+                <ul class="p-research-cases" role="list">
+                  <li class="p-research-cases__item">
+                    <img
+                      class="p-research-cases__image"
+                      src="@/images/research/tech02-uncoated.webp"
+                      alt="未コートのビューポート。表面が白く曇っている"
+                      width="520"
+                      height="240"
+                      loading="lazy"
+                    />
+                    <p class="p-research-cases__text">
+                      <span class="p-research-cases__label">未コート品</span
+                      >350時間使用後：F系ガスのダメージで白く曇る
+                    </p>
+                  </li>
+                  <li class="p-research-cases__item">
+                    <img
+                      class="p-research-cases__image"
+                      src="@/images/research/tech02-coated.webp"
+                      alt="コート済みのビューポート。透明なまま"
+                      width="520"
+                      height="240"
+                      loading="lazy"
+                    />
+                    <p class="p-research-cases__text">
+                      <span class="p-research-cases__label p-research-cases__label--dark"
+                        >コート品</span
+                      >700時間使用後も使用可能
+                    </p>
+                  </li>
+                </ul>
+                <p class="p-research-tech__note">
+                  試験条件：ICP型RIE装置／C4F8 20sccm＋O2 10sccm／コイルRF 1500W・プラテンHF
+                  100W。石英ガラスのエッチングレートを1とした相対値。ビューポート比較は酸化膜エッチング（CF4＋O2）、Y2O3初期膜厚400nm。物性値は典型値であり保証値ではありません。
+                </p>
+              </div>
+              <div class="p-research-tech__cta">
+                <a class="c-outline-button" href="/contact/">この技術について相談する</a>
+              </div>
+            </article>
+            <!-- 03 次世代パーツ管理技術 -->
+            <article class="p-research-tech" id="tech-03" aria-labelledby="tech-03-title">
+              <div class="p-research-tech__head">
+                <div class="p-research-tech__heading">
+                  <p class="p-research-tech__meta">
+                    <span class="p-research-tech__num">03</span>
+                    <span class="c-tag">精密加工・直接接合</span>
+                  </p>
+                  <h3 class="p-research-tech__title" id="tech-03-title">次世代パーツ管理技術</h3>
+                  <p class="p-research-tech__en" lang="en">Direct Marking inside Quartz Glass</p>
+                </div>
+                <a class="p-research-tech__pdf" href="/files/research/tech-03.pdf"
+                  >技術資料をダウンロード<span class="u-visually-hidden"
+                    >（次世代パーツ管理技術）</span
+                  ></a
+                >
+              </div>
+              <p class="p-research-tech__lead">
+                石英ガラスの内部に、文字やコード化された図形を直接マーキングする技術です。石英管などの湾曲した部材の内部にも対応し、専用のコードリーダーと組み合わせることで、石英部品のシリアル管理を効率化します。
+              </p>
+              <div class="p-research-tech__main">
+                <div class="p-research-tech__figures">
+                  <img
+                    class="p-research-tech__image"
+                    src="@/images/research/tech03-main.webp"
+                    alt="石英ガラスの内部にマーキングした2次元コードと文字"
+                    width="520"
+                    height="340"
+                    loading="lazy"
+                  />
+                  <div class="p-research-tech__sub-figures">
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech03-sample.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">マーキングサンプル</figcaption>
+                    </figure>
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech03-code.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        2次元コード・バーコードのマーキング
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="p-research-tech__info">
+                  <div class="p-research-tech__key">
+                    <p class="p-research-tech__key-label">マーキング深さ</p>
+                    <p class="p-research-tech__key-value">
+                      <span class="p-research-tech__key-num">0.1</span>
+                      <span class="p-research-tech__key-unit">mm〜数mm</span>
+                    </p>
+                    <p class="p-research-tech__key-note">石英ガラス内部</p>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">特長</h4>
+                    <ul class="p-research-tech__features" role="list">
+                      <li>マーキング位置の深さを0.1mmから数mmの範囲で調整可能</li>
+                      <li>石英管など湾曲した部材の内部にもマーキング可能</li>
+                      <li>表面の摩耗によってマークが消えない</li>
+                      <li>表面の刻印と違い、マイクロクラック起因のパーティクルが発生しない</li>
+                    </ul>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">用途</h4>
+                    <ul class="p-research-tech__uses" role="list">
+                      <li>石英部品のシリアル管理</li>
+                      <li>品番・製造番号・日付などの表示</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="p-research-tech__data">
+                <h4 class="p-research-tech__data-title">
+                  <span class="p-research-tech__data-en" lang="en">DATA</span
+                  >表面刻印との比較と、管理の流れ
+                </h4>
+                <div class="p-research-table p-research-table--wide-head">
+                  <table class="p-research-table__table">
+                    <thead>
+                      <tr>
+                        <th scope="col">項目</th>
+                        <th scope="col">表面への刻印</th>
+                        <th scope="col">内部マーキング（当社）</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">摩耗によるマークの消失</th>
+                        <td>表面の摩耗で消えることがある</td>
+                        <td>消えない</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">パーティクルの発生</th>
+                        <td>マーク周辺のマイクロクラックから発生の恐れ</td>
+                        <td>発生の恐れがない</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">湾曲した部材</th>
+                        <td>—</td>
+                        <td>石英管などの内部にも対応</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="p-research-serial">
+                  <ol class="p-research-flow" role="list">
+                    <li class="p-research-flow__step">
+                      <span class="p-research-flow__num">01</span>石英部品の内部にマーキング
+                    </li>
+                    <li class="p-research-flow__step">
+                      <span class="p-research-flow__num">02</span>専用コードリーダーで読み取り
+                    </li>
+                    <li class="p-research-flow__step">
+                      <span class="p-research-flow__num">03</span>品番・製造番号・日付などを管理
+                    </li>
+                  </ol>
+                  <img
+                    class="p-research-serial__image"
+                    src="@/images/research/tech03-reader.webp"
+                    alt="専用コードリーダーで石英部品のマークを読み取っている様子"
+                    width="200"
+                    height="150"
+                    loading="lazy"
+                  />
+                </div>
+                <!-- Figma にある注記「表面への刻印の項目は、資料の記載をもとに比較用に整理した仮の表現です。」は制作上のメモと判断し、表示していない（PR で確認中） -->
+              </div>
+              <div class="p-research-tech__cta">
+                <a class="c-outline-button" href="/contact/">この技術について相談する</a>
+              </div>
+            </article>
+            <!-- 04 ポーラス構造体 -->
+            <article class="p-research-tech" id="tech-04" aria-labelledby="tech-04-title">
+              <div class="p-research-tech__head">
+                <div class="p-research-tech__heading">
+                  <p class="p-research-tech__meta">
+                    <span class="p-research-tech__num">04</span>
+                    <span class="c-tag">表面改質</span>
+                  </p>
+                  <h3 class="p-research-tech__title" id="tech-04-title">ポーラス構造体</h3>
+                  <p class="p-research-tech__en" lang="en">
+                    Self-supported Film with a Porous Structure
+                  </p>
+                </div>
+                <a class="p-research-tech__pdf" href="/files/research/tech-04.pdf"
+                  >技術資料をダウンロード<span class="u-visually-hidden"
+                    >（ポーラス構造体）</span
+                  ></a
+                >
+              </div>
+              <p class="p-research-tech__lead">
+                独自の製造方法により、多孔質構造をもつセラミックスの自立膜（薄板・チューブ）を製作する技術です。多孔質シートの表面に微小な窪みパターンを形成したり、機能性パターンを転写したりすることができ、異種材料を積層したシートにも対応します。
+              </p>
+              <div class="p-research-tech__main">
+                <div class="p-research-tech__figures">
+                  <img
+                    class="p-research-tech__image"
+                    src="@/images/research/tech04-main.webp"
+                    alt="多孔質セラミックスで製作した円筒とチューブ"
+                    width="520"
+                    height="340"
+                    loading="lazy"
+                  />
+                  <div class="p-research-tech__sub-figures">
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech04-sheet.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        γ型アルミナシート（厚さ200μm）
+                      </figcaption>
+                    </figure>
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech04-pattern.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        シート表面の微小窪みパターン
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="p-research-tech__info">
+                  <div class="p-research-tech__key">
+                    <p class="p-research-tech__key-label">表面積</p>
+                    <p class="p-research-tech__key-value">
+                      <span class="p-research-tech__key-num p-research-tech__key-num--ja"
+                        >数百</span
+                      >
+                      <span class="p-research-tech__key-unit">倍</span>
+                    </p>
+                    <p class="p-research-tech__key-note">緻密材料比</p>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">特長</h4>
+                    <ul class="p-research-tech__features" role="list">
+                      <li>気孔率は数%〜20%程度</li>
+                      <li>緻密な材料の数百倍の表面積</li>
+                      <li>表面への微小パターン形成・機能性パターンの転写が可能</li>
+                      <li>シリコンとアルミナなど、異種材料の積層シートを製作可能</li>
+                    </ul>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">主な材料</h4>
+                    <ul class="p-research-tech__uses" role="list">
+                      <li>アルミナ（α・γ）</li>
+                      <li>イットリア</li>
+                      <li>チタニア（ルチル）</li>
+                      <li>YSZ</li>
+                      <li>クロミア</li>
+                      <li>シリコン</li>
+                      <li>モリブデンシリサイド</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="p-research-tech__data">
+                <h4 class="p-research-tech__data-title">
+                  <span class="p-research-tech__data-en" lang="en">DATA</span>主な仕様
+                </h4>
+                <dl class="p-research-specs">
+                  <div class="p-research-specs__item">
+                    <dt class="p-research-specs__label">気孔率</dt>
+                    <dd class="p-research-specs__value">数%〜20%</dd>
+                  </div>
+                  <div class="p-research-specs__item">
+                    <dt class="p-research-specs__label">表面積</dt>
+                    <dd class="p-research-specs__value">緻密材料の数百倍</dd>
+                  </div>
+                  <div class="p-research-specs__item">
+                    <dt class="p-research-specs__label">標準厚さ</dt>
+                    <dd class="p-research-specs__value">0.2〜1mm（応相談）</dd>
+                  </div>
+                </dl>
+                <div class="p-research-stack">
+                  <div class="p-research-panel p-research-stack__diagram">
+                    <p class="p-research-panel__title">積層シートの例（Si on Alumina）</p>
+                    <!-- 上の層から順に並べる -->
+                    <ol class="p-research-layers" role="list">
+                      <li class="p-research-layers__item p-research-layers__item--silicon">
+                        シリコン層
+                      </li>
+                      <li class="p-research-layers__item p-research-layers__item--silicide">
+                        モリブデンシリサイド層（250μm）
+                      </li>
+                      <li class="p-research-layers__item p-research-layers__item--alumina">
+                        アルミナ層（250μm）
+                      </li>
+                    </ol>
+                  </div>
+                  <figure class="p-research-stack__figure">
+                    <img
+                      class="p-research-stack__image"
+                      src="@/images/research/tech04-silicon.webp"
+                      alt=""
+                      width="180"
+                      height="150"
+                      loading="lazy"
+                    />
+                    <figcaption class="p-research-stack__caption" lang="en">
+                      Silicon（250μm）
+                    </figcaption>
+                  </figure>
+                  <figure class="p-research-stack__figure">
+                    <img
+                      class="p-research-stack__image"
+                      src="@/images/research/tech04-alumina.webp"
+                      alt=""
+                      width="180"
+                      height="150"
+                      loading="lazy"
+                    />
+                    <figcaption class="p-research-stack__caption" lang="en">
+                      Alumina（250μm）
+                    </figcaption>
+                  </figure>
+                </div>
+                <!-- Figma にある注記「標準厚さは技術資料の記載（0.2〜1mm）に合わせています。用途は資料に記載がないため未掲載（フィルター・触媒担体などは現行サイトの記載。掲載可否を要確認）。」は制作上のメモと判断し、表示していない（PR で確認中） -->
+              </div>
+              <div class="p-research-tech__cta">
+                <a class="c-outline-button" href="/contact/">この技術について相談する</a>
+              </div>
+            </article>
+            <!-- 05 高密着セラミックコーティング -->
+            <article class="p-research-tech" id="tech-05" aria-labelledby="tech-05-title">
+              <div class="p-research-tech__head">
+                <div class="p-research-tech__heading">
+                  <p class="p-research-tech__meta">
+                    <span class="p-research-tech__num">05</span>
+                    <span class="c-tag">表面改質</span>
+                    <span class="p-research-tech__badge">特許2件</span>
+                    <span class="p-research-tech__badge">論文賞受賞</span>
+                  </p>
+                  <h3 class="p-research-tech__title" id="tech-05-title">
+                    高密着セラミックコーティング
+                  </h3>
+                  <p class="p-research-tech__en" lang="en">
+                    High-adhesion Ceramic Thermal Spray Coating
+                  </p>
+                </div>
+                <div class="p-research-tech__buttons">
+                  <a class="p-research-tech__pdf" href="/files/research/tech-05.pdf"
+                    >技術資料をダウンロード<span class="u-visually-hidden"
+                      >（高密着セラミックコーティング）</span
+                    ></a
+                  >
+                  <!-- 論文の URL は未確定のため仮のリンク。確定後に href を差し替え、target="_blank" を付ける -->
+                  <a class="p-research-tech__pdf p-research-tech__pdf--paper" href="#"
+                    >J-STAGEで論文を見る</a
+                  >
+                </div>
+              </div>
+              <p class="p-research-tech__lead">
+                石英ガラス基材を傷めることなく、保護皮膜を厚くし、密着性を高め、さらに再コーティングまで可能にした溶射皮膜技術です。基材と皮膜の間に特殊な下地層を設けることで、劣化した皮膜だけを除去して基材を再利用する「循環型モノづくり」を実現します。
+              </p>
+              <div class="p-research-tech__main">
+                <div class="p-research-tech__figures">
+                  <img
+                    class="p-research-tech__image"
+                    src="@/images/research/tech05-main.webp"
+                    alt="セラミック溶射皮膜をコーティングした石英ガラス部材"
+                    width="520"
+                    height="340"
+                    loading="lazy"
+                  />
+                  <div class="p-research-tech__sub-figures">
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech05-structure.webp"
+                        alt="石英ガラス基材の上に特殊下地層、その上にセラミック溶射皮膜を重ねた模式図"
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">皮膜の構造（模式図）</figcaption>
+                    </figure>
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech05-recovered.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        劣化した部材（回収品）
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="p-research-tech__info">
+                  <div class="p-research-tech__key">
+                    <p class="p-research-tech__key-label">密着性・膜厚</p>
+                    <p class="p-research-tech__key-value">
+                      <span class="p-research-tech__key-num p-research-tech__key-num--ja">約2</span>
+                      <span class="p-research-tech__key-unit">倍</span>
+                    </p>
+                    <p class="p-research-tech__key-note">従来製品比</p>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">特長</h4>
+                    <ul class="p-research-tech__features" role="list">
+                      <li>保護皮膜の密着性が従来製品の約2倍</li>
+                      <li>保護皮膜を従来製品の約2倍の厚さに</li>
+                      <li>
+                        石英ガラス基材を傷つけずに皮膜を除去でき、再コーティング時に部材を再利用可能
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="p-research-tech__data">
+                <h4 class="p-research-tech__data-title">
+                  <span class="p-research-tech__data-en" lang="en">DATA</span>皮膜の構造と密着強度
+                </h4>
+                <div class="p-research-coating">
+                  <div class="p-research-panel p-research-coating__structure">
+                    <p class="p-research-panel__title">皮膜の構造</p>
+                    <ol class="p-research-layers" role="list">
+                      <li class="p-research-layers__item p-research-layers__item--coating">
+                        セラミック溶射皮膜
+                      </li>
+                      <li class="p-research-layers__item p-research-layers__item--buffer">
+                        特殊下地層（バッファ層・犠牲層）
+                      </li>
+                      <li class="p-research-layers__item p-research-layers__item--quartz">
+                        石英ガラス基材
+                      </li>
+                    </ol>
+                  </div>
+                  <div class="p-research-coating__chart">
+                    <img
+                      class="p-research-coating__chart-image"
+                      src="@/images/research/tech05-chart.webp"
+                      alt="各種セラミック溶射皮膜の引張り密着強度のグラフ。従来製法を1とすると、新製法はアルミナ（気孔率3%・23%）、シリコン、イットリアのいずれも約1.9〜2.2"
+                      width="520"
+                      height="432"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <ol class="p-research-flow p-research-flow--cycle" role="list">
+                  <li class="p-research-flow__step">
+                    <span class="p-research-flow__num">01</span>劣化した部材を回収
+                  </li>
+                  <li class="p-research-flow__step">
+                    <span class="p-research-flow__num">02</span>劣化した皮膜を除去
+                  </li>
+                  <li class="p-research-flow__step">
+                    <span class="p-research-flow__num">03</span>基材を再使用
+                  </li>
+                  <li class="p-research-flow__step">
+                    <span class="p-research-flow__num">04</span>皮膜を再生
+                  </li>
+                  <li class="p-research-flow__step">
+                    <span class="p-research-flow__num">05</span>再生部品を供給・実使用へ
+                  </li>
+                </ol>
+                <p class="p-research-tech__note">
+                  グラフは技術資料より掲載（従来製法を1とした相対値。試験条件：膜厚350±50μmに統一）。
+                </p>
+              </div>
+              <div class="p-research-tech__cta">
+                <a class="c-outline-button" href="/contact/">この技術について相談する</a>
+              </div>
+            </article>
+            <!-- 06 異種材封入プレート -->
+            <article class="p-research-tech" id="tech-06" aria-labelledby="tech-06-title">
+              <div class="p-research-tech__head">
+                <div class="p-research-tech__heading">
+                  <p class="p-research-tech__meta">
+                    <span class="p-research-tech__num">06</span>
+                    <span class="c-tag">精密加工・直接接合</span>
+                    <span class="p-research-tech__badge">特許取得済</span>
+                  </p>
+                  <h3 class="p-research-tech__title" id="tech-06-title">異種材封入プレート</h3>
+                  <p class="p-research-tech__en" lang="en">Quartz to Quartz Direct Bonding</p>
+                </div>
+                <a class="p-research-tech__pdf" href="/files/research/tech-06.pdf"
+                  >技術資料をダウンロード<span class="u-visually-hidden"
+                    >（異種材封入プレート）</span
+                  ></a
+                >
+              </div>
+              <p class="p-research-tech__lead">
+                石英同士を直接接合する技術です。石英ガラスの内部に流路などのパターンを作り込み、異種材（バルク材）を封入する工法と、異種材（薄膜）を埋め込む（埋設）工法に対応しています。接合強度はバルク材（母材）と同等で、接合による変形もありません。
+              </p>
+              <div class="p-research-tech__main">
+                <div class="p-research-tech__figures">
+                  <img
+                    class="p-research-tech__image"
+                    src="@/images/research/approach.webp"
+                    alt="内部に渦巻き状の流路を形成した石英プレート"
+                    width="520"
+                    height="340"
+                    loading="lazy"
+                  />
+                  <div class="p-research-tech__sub-figures">
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech06-plate.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        流路を内蔵した石英プレート
+                      </figcaption>
+                    </figure>
+                    <figure class="p-research-tech__figure">
+                      <img
+                        class="p-research-tech__sub-image"
+                        src="@/images/research/tech06-bonding.webp"
+                        alt=""
+                        width="252"
+                        height="160"
+                        loading="lazy"
+                      />
+                      <figcaption class="p-research-tech__caption">
+                        接合のイメージ（積層構造）
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="p-research-tech__info">
+                  <div class="p-research-tech__key">
+                    <p class="p-research-tech__key-label">対応サイズ</p>
+                    <p class="p-research-tech__key-value">
+                      <span class="p-research-tech__key-num">φ20</span>
+                      <span class="p-research-tech__key-unit">インチまで</span>
+                    </p>
+                    <p class="p-research-tech__key-note">接合強度は母材と同等</p>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">特長</h4>
+                    <ul class="p-research-tech__features" role="list">
+                      <li>石英基板に精密な内部流路を形成</li>
+                      <li>接合強度はバルク材（母材）と同等</li>
+                      <li>接合による変形がない</li>
+                      <li>現在、直径最大20インチの製品サイズに対応</li>
+                      <li>
+                        異種材（バルク材）の封入と、異種材（薄膜）の埋設の2つの工法に対応（埋設工法は特許取得）
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="p-research-tech__group">
+                    <h4 class="p-research-tech__subhead">用途</h4>
+                    <ul class="p-research-tech__uses" role="list">
+                      <li>気体・液体の流路を内蔵した石英プレート（多層構造）</li>
+                      <li>セラミックスなど他材料の封入・薄膜の埋設</li>
+                      <li>その他の機能性部品</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="p-research-tech__data">
+                <h4 class="p-research-tech__data-title">
+                  <span class="p-research-tech__data-en" lang="en">DATA</span
+                  >接合のプロセスと光の透過率
+                </h4>
+                <ol class="p-research-flow" role="list">
+                  <li class="p-research-flow__step">
+                    <span class="p-research-flow__num">01</span>精密洗浄
+                  </li>
+                  <li class="p-research-flow__step">
+                    <span class="p-research-flow__num">02</span>加圧
+                  </li>
+                  <li class="p-research-flow__step">
+                    <span class="p-research-flow__num">03</span>加熱（直接接合）
+                  </li>
+                </ol>
+                <div class="p-research-graph">
+                  <div class="p-research-graph__chart">
+                    <img
+                      class="p-research-graph__image"
+                      src="@/images/research/tech06-chart.webp"
+                      alt="紫外可視分光透過率のグラフ。波長200〜800nmで、バルク石英板と接合後の石英板の透過率はほぼ重なっている"
+                      width="440"
+                      height="320"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="p-research-graph__body">
+                    <p class="p-research-graph__title">紫外〜可視域の透過率</p>
+                    <p class="p-research-graph__text">
+                      バルク石英板（厚さ5mm）と接合後の石英板（厚さ5mm）の透過率を、波長約200〜800nmで比較。接合後も透過率はバルク材とほぼ同等です。
+                    </p>
+                    <p class="p-research-tech__note">グラフは技術資料より掲載</p>
+                  </div>
+                </div>
+              </div>
+              <div class="p-research-tech__cta">
+                <a class="c-outline-button" href="/contact/">この技術について相談する</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 社外発表・特許 -->
+      <section class="p-research-publications" aria-labelledby="publications-title">
+        <div class="l-container p-research-publications__inner">
+          <h2 class="c-section-title c-section-title--center" id="publications-title">
+            <span class="c-section-title__en" lang="en">PUBLICATIONS &amp; PATENTS</span>
+            <span class="c-section-title__ja">社外発表／知財関連</span>
+          </h2>
+          <div class="p-research-record">
+            <h3 class="p-research-record__title" id="publications-list-title">社外発表</h3>
+            <div class="p-research-record__scroll">
+              <table class="p-research-record__table" aria-labelledby="publications-list-title">
+                <thead>
+                  <tr>
+                    <th scope="col">発表年月</th>
+                    <th scope="col">発表先</th>
+                    <th scope="col">テーマ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-research-record__date">2025.11</td>
+                    <td>日本溶射学会 第122回全国講演大会</td>
+                    <td>熱時効によるYSZ溶射自立膜の機械的強度向上と微細組織変化</td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2025.06</td>
+                    <td>日本分析化学会 第85回分析化学討論会</td>
+                    <td>石英ガラス製マイクロ流路チップ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2024.11</td>
+                    <td>日本セラミックス協会ガラス部会 第65回討論会</td>
+                    <td>石英ガラス破砕層におけるマイクロクラック閉口現象の検証</td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2024.06</td>
+                    <td>日本溶射学会 第119回全国講演大会</td>
+                    <td>
+                      セラミック溶射自立膜における共振法を用いた動弾性係数測定とポアソン比の推定
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2024.01</td>
+                    <td>日本溶射学会誌 第61巻第1号（論文）</td>
+                    <td>
+                      石英ガラス基材とセラミック溶射皮膜の密着性を高める2層溶射構造および破砕層抑制処理の有効性評価
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2023.06</td>
+                    <td>日本溶射学会 第117回全国講演大会</td>
+                    <td>静的および動的試験によるセラミック溶射自立膜の機械的特性評価</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="p-research-record">
+            <h3 class="p-research-record__title" id="patents-list-title">知財関連（特許）</h3>
+            <div class="p-research-record__scroll">
+              <table class="p-research-record__table" aria-labelledby="patents-list-title">
+                <thead>
+                  <tr>
+                    <th scope="col">年</th>
+                    <th scope="col">登録番号・出願番号</th>
+                    <th scope="col">備考</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-research-record__date">2025</td>
+                    <td>特許第7766311号</td>
+                    <td>共同権利者：株式会社フジメカニック様</td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2025</td>
+                    <td>特願2025-011783</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2023</td>
+                    <td>特許第7340177号</td>
+                    <td>共同権利者：芝浦工業大学様</td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2022</td>
+                    <td>特許第7196343号／特許第7162153号</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td class="p-research-record__date">2022</td>
+                    <td>特願2022-062181／特願2022-021603</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">研究・開発</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

@@ -1,0 +1,43 @@
+// =============================================================
+// c-outline-button：白地に黒い枠線の角丸ボタン（日本語＋右向き矢印）
+// 使う場所：研究・開発の「ニュース一覧を見る」「この技術について相談する」
+// Figma：研究・開発の Button（白・枠線 1px・角丸 30px・矢印 14×8）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-outline-button {
+  display: inline-flex;
+  gap: rem(16);
+  align-items: center;
+  justify-content: center;
+  padding: rem(15) rem(27) rem(15) rem(31); // 枠線の分を引いて Figma の上下 16px・左 32px・右 28px に合わせる
+  font-size: fluid(15, 16);
+  font-weight: $font-weight-medium;
+  line-height: 1.5;
+  color: $color-black;
+  text-decoration: none;
+  background-color: $color-white;
+  border: 1px solid $color-black;
+  border-radius: rem(30);
+  transition:
+    color $duration-base,
+    background-color $duration-base;
+
+  &::after {
+    flex-shrink: 0;
+    width: rem(14);
+    height: rem(8);
+    content: '';
+    background-color: currentcolor;
+
+    // 矢印を文字色で塗るためにマスクを使う。Chrome 119 以前・一部の Android ブラウザは接頭辞付きが必要
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-mask: url('@/images/icons/arrow-line.svg') no-repeat center / contain;
+    mask: url('@/images/icons/arrow-line.svg') no-repeat center / contain;
+  }
+
+  @include hover {
+    color: $color-white;
+    background-color: $color-black;
+  }
+}

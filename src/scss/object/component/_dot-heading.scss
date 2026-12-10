@@ -1,0 +1,45 @@
+// =============================================================
+// c-dot-heading：赤い丸の付いた小見出し
+// 使う場所：国内・海外拠点の拠点名、拠点詳細の「アクセス」など
+// Figma：H4（PC 24px・丸 10px / SP 18px・丸 8px）
+// 修飾子：--en（拠点詳細の英字社名。Roboto Condensed・大文字。見出しではなくラベルとして <p> に付ける）
+// 丸は 1 行目の高さの中央に置く（文字が 2 行になっても丸は 1 行目に揃う）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-dot-heading {
+  display: flex;
+  gap: rem(8);
+  margin: 0;
+  font-size: fluid(18, 24);
+  font-weight: $font-weight-medium;
+  line-height: 1.5;
+
+  @include mq('lg') {
+    gap: rem(10);
+  }
+
+  &::before {
+    flex-shrink: 0;
+    width: rem(8);
+    height: rem(8);
+    margin-top: calc((1lh - #{rem(8)}) / 2);
+    content: '';
+    background-color: $color-red;
+    border-radius: 50%;
+
+    @include mq('lg') {
+      width: rem(10);
+      height: rem(10);
+      margin-top: calc((1lh - #{rem(10)}) / 2);
+    }
+  }
+
+  &--en {
+    font-family: $font-family-en;
+    font-size: fluid(14, 20);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+}

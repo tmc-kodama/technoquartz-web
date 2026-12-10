@@ -128,36 +128,6 @@
     }
   }
 
-  // 赤い丸＋拠点名。丸は 1 行目の高さの中央に置く（拠点名が 2 行になっても上に揃う）
-  &__title {
-    display: flex;
-    gap: rem(8);
-    margin: 0;
-    font-size: fluid(18, 24);
-    font-weight: $font-weight-medium;
-    line-height: 1.5;
-
-    @include mq('lg') {
-      gap: rem(10);
-    }
-
-    &::before {
-      flex-shrink: 0;
-      width: rem(8);
-      height: rem(8);
-      margin-top: calc((1lh - #{rem(8)}) / 2);
-      content: '';
-      background-color: $color-red;
-      border-radius: 50%;
-
-      @include mq('lg') {
-        width: rem(10);
-        height: rem(10);
-        margin-top: calc((1lh - #{rem(10)}) / 2);
-      }
-    }
-  }
-
   &__photo {
     display: block;
     width: 100%;

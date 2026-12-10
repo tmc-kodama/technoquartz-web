@@ -31,12 +31,14 @@
 @use 'object/component/heading';
 @use 'object/component/anchor-nav';
 @use 'object/component/map-accordion';
+@use 'object/component/dot-heading';
 
 // Project
 @use 'object/project/company';
 @use 'object/project/company-outline';
 @use 'object/project/company-officers';
 @use 'object/project/company-locations';
+@use 'object/project/location-detail';
 
 // Utility
 @use 'object/utility/visually-hidden';

@@ -52,6 +52,11 @@
     @include hover {
       background-color: $color-light-gray1;
     }
+
+    // キーボード操作でもマウスと同じく背景を変える
+    &:focus-visible {
+      background-color: $color-light-gray1;
+    }
   }
 
   &__link-icon {

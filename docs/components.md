@@ -34,6 +34,8 @@
 | `c-tag`               | 分類の小さな枠付きラベル（「寄付」など）                              | なし                                   | `src/scss/object/component/_tag.scss`           |
 | `c-file-list`         | 日付＋タイトルの PDF リンク一覧（決算公告など）                       | なし                                   | `src/scss/object/component/_file-list.scss`     |
 | `c-file-card`         | 白い四角の PDF リンク（事業報告書・決算短信）                         | `--compact`                            | `src/scss/object/component/_file-card.scss`     |
+| `c-pager`             | 記事末尾の前後の記事リンク＋「一覧へ戻る」                            | `--list-full-sp`                       | `src/scss/object/component/_pager.scss`         |
+| `c-post-body`         | 記事の本文（管理画面で入力した HTML の p・h2・ul・img）               | なし                                   | `src/scss/object/component/_post-body.scss`     |
 | `c-filter-button`     | 分類で絞り込む角丸ボタン（選択中は黒）                                | なし                                   | `src/scss/object/component/_filter-button.scss` |
 | `c-news-list`         | ニュースの一覧（日付・分類・タイトル・リンクの種類）                  | `__link--article` `--pdf` `--external` | `src/scss/object/component/_news-list.scss`     |
 | `u-br-pc` / `u-br-sp` | PC だけ／SP だけ改行                                                  | なし                                   | `src/scss/object/utility/_br.scss`              |

@@ -41,6 +41,8 @@
 @use 'object/component/file-card';
 @use 'object/component/filter-button';
 @use 'object/component/news-list';
+@use 'object/component/pager';
+@use 'object/component/post-body';
 
 // Project
 @use 'object/project/company';
@@ -65,6 +67,7 @@
 
 // ニュースなど
 @use 'object/project/news';
+@use 'object/project/news-detail';
 
 // Utility
 @use 'object/utility/visually-hidden';

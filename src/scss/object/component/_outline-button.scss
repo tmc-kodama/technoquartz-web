@@ -29,6 +29,10 @@
     height: rem(8);
     content: '';
     background-color: currentcolor;
+
+    // 矢印を文字色で塗るためにマスクを使う。Chrome 119 以前・一部の Android ブラウザは接頭辞付きが必要
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-mask: url('@/images/icons/arrow-line.svg') no-repeat center / contain;
     mask: url('@/images/icons/arrow-line.svg') no-repeat center / contain;
   }
 

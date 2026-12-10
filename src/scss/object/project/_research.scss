@@ -302,9 +302,6 @@
   display: grid;
   gap: rem(32);
   padding: rem(32) rem(20);
-
-  // 目次から移動したとき、固定ヘッダーに見出しが隠れないようにする
-  scroll-margin-top: rem(100);
   background-color: $color-white;
 
   @include mq('md') {
@@ -319,6 +316,7 @@
   &__head {
     display: grid;
     gap: rem(20);
+    justify-items: start; // SP でボタンを横いっぱいに伸ばさない
 
     @include mq('lg') {
       display: flex;
@@ -394,7 +392,6 @@
     flex-shrink: 0;
     gap: rem(12);
     align-items: center;
-    justify-self: start;
     padding: rem(14) rem(28) rem(14) rem(16);
     font-size: rem(15);
     font-weight: $font-weight-medium;
@@ -957,9 +954,13 @@
   }
 
   // 最後から最初へ戻る（循環型モノづくり）。最後の手順の後ろに循環の矢印を付ける
+  // 矢印の分の余白を取り、下の注記と重ならないようにする
   &--cycle {
+    padding-bottom: rem(28);
+
     @include mq('lg') {
       padding-right: rem(34);
+      padding-bottom: 0;
     }
   }
 

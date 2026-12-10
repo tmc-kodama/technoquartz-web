@@ -1,0 +1,33 @@
+// =============================================================
+// c-back-link：左向きの山括弧が付いた「〇〇へ戻る」テキストリンク
+// 使う場所：下層ページ末尾の「サステナビリティトップへ」など
+// Figma：text_link_back_pc（PC 756:15964）／text_link_back_sp（SP 756:15980）
+// アイコンは右向きの素材を左右反転して使う（向き違いの SVG を増やさないため）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-back-link {
+  display: inline-flex;
+  gap: rem(8);
+  align-items: center;
+  font-size: fluid(14, 16);
+  font-weight: $font-weight-medium;
+  line-height: 1.6;
+  text-decoration: none;
+
+  &::before {
+    flex-shrink: 0;
+    width: rem(12);
+    height: rem(12);
+    content: '';
+    background: url('@/images/icons/chevron-small.svg') no-repeat center / contain;
+    scale: -1 1;
+    transition: translate $duration-base;
+  }
+
+  @include hover {
+    &::before {
+      translate: rem(-3) 0;
+    }
+  }
+}

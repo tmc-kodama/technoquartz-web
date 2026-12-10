@@ -41,8 +41,10 @@ function htmlInclude() {
     transformIndexHtml: {
       order: 'pre',
       handler: (html, { filename, server }) => {
+        // 開発時は /@fs/ + 絶対パス。Windows（C:/...）でも Mac（/Users/...）でも
+        // 「/@fs/」の直後にパスが続く形にするため、先頭のスラッシュを取り除いてからつなぐ
         const toSrc = server
-          ? `/@fs${normalizePath(srcDir)}`
+          ? `/@fs/${normalizePath(srcDir).replace(/^\//, '')}`
           : normalizePath(relative(dirname(filename), srcDir));
         return expand(html).replace(/(["'(])@\//g, `$1${toSrc}/`);
       },

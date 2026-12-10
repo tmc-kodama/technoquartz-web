@@ -1,0 +1,111 @@
+// =============================================================
+// p-company-outline-*：会社概要（/company/outline/）固有のスタイル
+// Figma：企業情報_会社概要_pc（756:12210）／_sp（756:12311）
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- 会社概要の表 ----
+.p-company-outline-table {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+}
+
+// 主要製品：番号付きの分類＋1 字下げの製品名
+.p-company-outline-products {
+  display: grid;
+  gap: rem(10);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__name {
+    padding-left: rem(16);
+    margin: 0;
+  }
+}
+
+// ---- 会社案内パンフレット ----
+// SP：見出し → 説明 → 表紙画像 → ボタン の縦並び（中央揃え）
+// PC：左に表紙画像、右に見出し・説明・ボタン
+.p-company-outline-pamphlet {
+  padding-block: rem(60);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  // grid-area は PC のときだけ指定する（SP で指定すると全要素が同じマスに重なるため）
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: rem(20);
+    justify-items: center;
+
+    @include mq('lg') {
+      grid-template-areas:
+        'cover title'
+        'cover text'
+        'cover button';
+      grid-template-rows: auto auto 1fr;
+      grid-template-columns: rem(320) minmax(0, 1fr);
+      gap: rem(30) rem(80);
+      justify-items: start;
+    }
+  }
+
+  &__title {
+    @include mq('lg') {
+      grid-area: title;
+    }
+
+    justify-self: stretch;
+    margin: 0;
+    font-size: fluid(20, 30);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    @include mq('lg') {
+      grid-area: text;
+    }
+
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+
+  &__cover {
+    @include mq('lg') {
+      grid-area: cover;
+    }
+
+    width: rem(240);
+    margin: 0;
+
+    @include mq('lg') {
+      width: 100%;
+    }
+  }
+
+  &__cover-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 320 / 453;
+    object-fit: cover;
+  }
+
+  // PC ではボタンのマスが縦に伸びるため、上に寄せてボタン自体は伸ばさない
+  &__button {
+    @include mq('lg') {
+      grid-area: button;
+      align-self: start;
+    }
+  }
+}

@@ -1,0 +1,50 @@
+// =============================================================
+// c-data-list：項目名と内容を左右に並べる一覧（<dl>）
+// 使う場所：会社概要、拠点の所在地・連絡先など
+// Figma：会社概要の表（PC 756:12214 / SP 756:12315）
+// 項目名の下線は黒、内容の下線はグレー。どちらも行の下端に揃える
+// =============================================================
+@use '../../foundation' as *;
+
+.c-data-list {
+  display: grid;
+  gap: rem(15);
+  margin: 0;
+  font-size: fluid(14, 16);
+  line-height: 1.7;
+
+  @include mq('lg') {
+    gap: rem(20);
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: rem(100) minmax(0, 1fr);
+    column-gap: rem(10);
+
+    @include mq('lg') {
+      grid-template-columns: rem(200) minmax(0, 1fr);
+      column-gap: rem(20);
+    }
+  }
+
+  // 行の高さいっぱいに伸ばし、下線を行の下端に揃える
+  &__term,
+  &__desc {
+    padding-bottom: rem(15);
+    margin: 0;
+
+    @include mq('lg') {
+      padding-bottom: rem(20);
+    }
+  }
+
+  &__term {
+    font-weight: $font-weight-regular;
+    border-bottom: 1px solid $color-black;
+  }
+
+  &__desc {
+    border-bottom: 1px solid $color-line-gray;
+  }
+}

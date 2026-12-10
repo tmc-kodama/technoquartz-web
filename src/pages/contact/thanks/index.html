@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>送信完了｜お問い合わせ｜テクノクオーツ株式会社</title>
+    <meta name="description" content="お問い合わせの送信完了画面です。" />
+    <meta name="robots" content="noindex" />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body>
+    <!-- お問い合わせ・完了（Figma: 759:12044 / 778:28231）。確認・完了画面は検索結果に出さないよう noindex にしている -->
+    <!-- ヘッダーのメニューにお問い合わせの項目が無いため（右上のボタンのみ）、body に data-category は付けていない -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-page-hero">
+        <img
+          class="c-page-hero__image"
+          src="@/images/contact/hero.webp"
+          alt=""
+          width="1600"
+          height="460"
+          fetchpriority="high"
+        />
+        <div class="l-container c-page-hero__container">
+          <h1 class="c-page-hero__title">
+            <span class="c-page-hero__title-en" lang="en">CONTACT</span>
+            <span class="c-page-hero__title-ja">お問い合わせ</span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="p-contact">
+        <div class="l-container p-contact__inner">
+          <!-- 入力 → 確認 → 完了 のうち、いまの段階に aria-current="step" を付ける -->
+          <ol class="c-form-steps" role="list" aria-label="お問い合わせの手順">
+            <li class="c-form-steps__item">
+              <span class="c-form-steps__num" lang="en">01</span>入力
+            </li>
+            <li class="c-form-steps__item">
+              <span class="c-form-steps__num" lang="en">02</span>確認
+            </li>
+            <li class="c-form-steps__item" aria-current="step">
+              <span class="c-form-steps__num" lang="en">03</span>完了
+            </li>
+          </ol>
+
+          <div class="p-contact__card p-contact__complete">
+            <p class="p-contact__complete-en" lang="en">THANK YOU</p>
+            <h2 class="p-contact__complete-title">お問い合わせありがとうございました</h2>
+            <p class="p-contact__complete-text">
+              お問い合わせを受け付けました。<br />
+              ご入力いただいたメールアドレス宛に、受付完了のメールをお送りしています。<br />
+              内容を確認のうえ、担当者より順次ご連絡いたします。（仮の文章）
+            </p>
+            <p class="p-contact__complete-note">
+              ※受付完了メールが届かない場合は、迷惑メールフォルダをご確認いただくか、お手数ですが再度お問い合わせください。
+            </p>
+            <div class="p-contact__actions">
+              <a class="c-form-button" href="/"
+                >トップページへ戻る<span class="c-form-button__arrow" aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item">
+          <a class="c-breadcrumb__link" href="/contact/">お問い合わせ</a>
+        </li>
+        <li class="c-breadcrumb__item" aria-current="page">送信完了</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

@@ -43,6 +43,12 @@
 @use 'object/component/news-list';
 @use 'object/component/pager';
 @use 'object/component/post-body';
+@use 'object/component/form-steps';
+@use 'object/component/form-table';
+@use 'object/component/form-badge';
+@use 'object/component/form-control';
+@use 'object/component/checkbox';
+@use 'object/component/form-button';
 
 // Project
 @use 'object/project/company';
@@ -70,6 +76,9 @@
 @use 'object/project/news-detail';
 @use 'object/project/privacy';
 @use 'object/project/media';
+
+// お問い合わせ
+@use 'object/project/contact';
 
 // Utility
 @use 'object/utility/visually-hidden';

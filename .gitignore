@@ -8,3 +8,4 @@ wp-config.php
 *.log
 .DS_Store
 .wp-env.override.json
+.wrangler/

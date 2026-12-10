@@ -28,6 +28,7 @@ $color-hero-fade-subtle: rgb(255 255 255 / 40%); // 第 3 階層の見出しの�
 // 第 3 階層の見出し写真を下に向かって薄くするマスク（不透明度のみ使う。Figma のマスクは下端で 20%）
 $mask-fade-start: rgb(0 0 0 / 100%);
 $mask-fade-end: rgb(0 0 0 / 45%);
+$mask-fade-none: rgb(0 0 0 / 0%); // 拠点詳細の見出し写真（下端で完全に消す）
 $shadow-panel: 0 0.625rem 1.25rem rgb(0 0 0 / 5%); // メガメニューの影
 $shadow-button: 0 0 0.375rem rgb(0 0 0 / 10%); // 白い丸ボタンの影（Figma: Button_s）
 $shadow-anchor-nav: 0 0 0.1875rem rgb(0 0 0 / 10%); // ページ内リンクの影（Figma: anchor link。filter: drop-shadow で使う）

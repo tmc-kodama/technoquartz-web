@@ -27,7 +27,11 @@
     background-position: center rem(-250);
     background-size: rem(1763) auto;
     opacity: 0.8;
-    mask-image: linear-gradient(to bottom, $mask-fade-start, $color-hero-fade-none);
+
+    // Chrome 119 以前・一部の Android ブラウザは接頭辞付きが必要（無いと写真の下端が消えずに切れる）
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-mask-image: linear-gradient(to bottom, $mask-fade-start, $mask-fade-none);
+    mask-image: linear-gradient(to bottom, $mask-fade-start, $mask-fade-none);
   }
 
   // SP：文章 → 写真 の縦並び、PC：左に文章、右に写真
@@ -180,8 +184,10 @@
   }
 
   // Figma ではグレーの枠のみ（地図か写真か未確定）
+  // 右の列が長くなっても正方形を保つよう、上に寄せて伸ばさない
   &__map {
     display: block;
+    align-self: start;
     aspect-ratio: 1;
     background-color: $color-placeholder;
 
@@ -210,24 +216,25 @@
     line-height: 1.5;
   }
 
+  // SP：経路名の下に説明、md 以上：経路名の右に説明（説明は Figma どおり 100px 以上右から始める）
+  // 説明の開始位置をグループ内でそろえるため、列は __routes で決めて各行は subgrid で共有する
   &__routes {
     display: grid;
     gap: rem(10);
     margin: rem(10) 0 0;
     line-height: 1.7;
-  }
 
-  // SP：経路名の下に説明、PC：経路名（最小 100px）の右に説明
-  &__route {
     @include mq('md') {
-      display: grid;
-      grid-template-columns: minmax(rem(100), max-content) minmax(0, 1fr);
+      grid-template-columns: minmax(rem(80), max-content) minmax(0, 1fr);
+      column-gap: rem(20);
     }
   }
 
-  &__route-name {
+  &__route {
     @include mq('md') {
-      padding-right: rem(20);
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
     }
   }
 

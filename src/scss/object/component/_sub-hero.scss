@@ -41,6 +41,10 @@
     width: 150%;
     max-width: none;
     height: auto;
+
+    // Chrome 119 以前・一部の Android ブラウザは接頭辞付きが必要
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-mask-image: linear-gradient(to bottom, $mask-fade-start, $mask-fade-end);
     mask-image: linear-gradient(to bottom, $mask-fade-start, $mask-fade-end);
 
     @include mq('lg') {

@@ -112,7 +112,7 @@
     content: '';
     background: url('@/images/sustainability/message-bg.webp') no-repeat center / cover;
     opacity: 0.2;
-    filter: blur(5px);
+    filter: blur(rem(5));
   }
 
   &__inner {
@@ -253,8 +253,9 @@
     letter-spacing: -0.02em;
   }
 
-  // E・S・G の頭文字の下に英単語を小さく置く（頭文字は 36px、英単語は 20px）
-  &__label:has(&__label-initial) {
+  // 修飾子：--esg（E・S・G の頭文字の下に英単語を小さく置く。頭文字は 36px、英単語は 20px）
+  // ラベルは写真の飾り文字のため aria-hidden（カード名は見出しで読み上げる）
+  &__label--esg {
     font-size: rem(20);
   }
 
@@ -325,7 +326,7 @@
     margin-top: 0;
   }
 
-  // パネルは JS が hidden を付けて閉じる。display を指定しているため hidden を明示的に効かせる
+  // パネルは HTML の hidden で閉じておき、JS が開閉する。display を指定しているため hidden を明示的に効かせる
   &[hidden] {
     display: none;
   }

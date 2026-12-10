@@ -130,7 +130,7 @@
                   height="348"
                   loading="lazy"
                 />
-                <span class="p-approach-card__label" lang="en">POLICY</span>
+                <span class="p-approach-card__label" lang="en" aria-hidden="true">POLICY</span>
               </div>
               <div class="p-approach-card__body">
                 <h3 class="p-approach-card__title" id="approach-policy-title">各種方針</h3>
@@ -148,7 +148,7 @@
               </div>
             </article>
             <!-- 各種方針のパネルは Figma に無いため、サイトメニューの構成から仮で作っている -->
-            <div class="p-approach-panel p-approach-panel--col1" id="approach-policy-panel">
+            <div class="p-approach-panel p-approach-panel--col1" id="approach-policy-panel" hidden>
               <p class="p-approach-panel__title">各種方針</p>
               <div class="p-approach-panel__groups">
                 <ul class="p-approach-panel__links" role="list">
@@ -227,7 +227,7 @@
                 </button>
               </div>
             </article>
-            <div class="p-approach-panel p-approach-panel--col3" id="approach-social-panel">
+            <div class="p-approach-panel p-approach-panel--col3" id="approach-social-panel" hidden>
               <p class="p-approach-panel__title">社会</p>
               <div class="p-approach-panel__groups">
                 <div class="p-approach-panel__group">
@@ -290,7 +290,11 @@
               </div>
             </article>
             <!-- ガバナンスのパネルは Figma に無いため、サイトメニューの構成から仮で作っている -->
-            <div class="p-approach-panel p-approach-panel--col4" id="approach-governance-panel">
+            <div
+              class="p-approach-panel p-approach-panel--col4"
+              id="approach-governance-panel"
+              hidden
+            >
               <p class="p-approach-panel__title">ガバナンス</p>
               <div class="p-approach-panel__groups">
                 <ul class="p-approach-panel__links" role="list">

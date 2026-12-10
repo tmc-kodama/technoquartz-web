@@ -8,7 +8,8 @@
  *     <div id="パネルの id">
  * accordion.js と違い、ボタンとパネルが親子関係にない（PC ではパネルをカードの外に全幅で出すため）。
  * そのため aria-controls の id でパネルを探す。
- * パネルは HTML では表示しておき、ここで閉じる（JS が動かない環境でもリンクにたどり着けるように）。
+ * パネルは HTML で hidden を付けて閉じておく（JS で閉じると、読み込み直後に一瞬開いて表示がずれるため）。
+ * 同じリンクはヘッダー・フッターのメニューにもあるので、JS が動かない環境でもページにはたどり着ける。
  */
 export function initDisclosureGroup() {
   document.querySelectorAll('.js-disclosure-group').forEach((group) => {
@@ -25,7 +26,6 @@ export function initDisclosureGroup() {
     };
 
     items.forEach((item) => {
-      setOpen(item, false);
       item.toggle.addEventListener('click', () => {
         const open = item.toggle.getAttribute('aria-expanded') !== 'true';
         // PC では全てのパネルが同じ位置に出るため、他は閉じてから開く

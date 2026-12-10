@@ -2,7 +2,8 @@
 // c-heading：日本語だけのセクション見出し（中央揃え）
 // 使う場所：役員紹介の「取締役・監査役」など、英字の無い h2
 // Figma：H2（PC 40px / SP 28px）
-// 英字付きの見出しは c-section-title を使う
+// 赤い小さな英字を上に添える場合は __en を使う（IR の決算公告など）
+// 大きな英字の見出しは c-section-title を使う
 // =============================================================
 @use '../../foundation' as *;
 
@@ -12,4 +13,15 @@
   font-weight: $font-weight-medium;
   line-height: 1.5;
   text-align: center;
+
+  // 見出しの上に添える小さな赤い英字（Figma：PC・SP とも 14px、字間 0.1em、見出しとの間 12px）
+  &__en {
+    display: block;
+    margin-bottom: rem(12);
+    font-family: $font-family-en;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-red;
+    letter-spacing: 0.1em;
+  }
 }

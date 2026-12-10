@@ -1,0 +1,63 @@
+// =============================================================
+// p-ir-announcement：決算公告（電子公告）ページ（/ir/announcement/）
+// Figma：IR_決算公告_pc 771:3527 / _sp 778:27155
+// 「電子公告」と「決算公告」の 2 セクション。どちらも見出し・説明・c-file-list の縦並び
+// =============================================================
+@use '../../foundation' as *;
+
+.p-ir-announcement {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100) rem(80);
+  }
+
+  // 「決算公告」のセクションは背景を一段濃くする
+  &--statements {
+    background-color: $color-light-gray1;
+
+    @include mq('lg') {
+      padding-block: rem(100);
+    }
+  }
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+  }
+
+  // 公告の方法（定款の定め）を囲む白い枠
+  &__box {
+    padding: rem(32) rem(20);
+    font-size: rem(16);
+    line-height: 2;
+    background-color: $color-white;
+    border: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      padding-inline: rem(40);
+    }
+  }
+
+  &__box-text {
+    margin: 0;
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+
+    @include mq('lg') {
+      text-align: center;
+    }
+  }
+
+  &__note {
+    margin: 0;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+}

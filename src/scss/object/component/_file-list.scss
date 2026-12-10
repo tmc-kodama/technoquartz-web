@@ -1,0 +1,79 @@
+// =============================================================
+// c-file-list：日付＋タイトルの PDF などへのリンク一覧（右端に山括弧）
+// 使う場所：IR の決算公告・電子公告の一覧など
+// Figma：Electronic Notice List / Notice List（PC 771:3553 / SP 778:27176）
+// SP は日付を上に置き、PC（lg 以上）は日付・タイトル・山括弧を 1 行に並べる
+// =============================================================
+@use '../../foundation' as *;
+
+.c-file-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid $color-black;
+
+  &__link {
+    display: grid;
+    grid-template-areas:
+      'date date'
+      'title arrow';
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: rem(8) rem(10);
+    align-items: center;
+    padding-block: rem(20);
+    text-decoration: none;
+    border-bottom: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      grid-template-areas: 'date title arrow';
+      grid-template-columns: rem(110) minmax(0, 1fr) auto;
+      column-gap: rem(40);
+      padding: rem(30) rem(10);
+    }
+
+    &::after {
+      grid-area: arrow;
+      width: rem(12);
+      height: rem(12);
+      content: '';
+      background: url('@/images/icons/chevron-small.svg') no-repeat center / contain;
+      transition: translate $duration-base;
+    }
+
+    @include hover {
+      &::after {
+        translate: rem(3) 0;
+      }
+    }
+
+    // キーボード操作でもマウスと同じく山括弧を動かす
+    &:focus-visible::after {
+      translate: rem(3) 0;
+    }
+  }
+
+  &__date {
+    grid-area: date;
+    font-family: $font-family-en;
+    font-size: fluid(14, 16);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__title {
+    grid-area: title;
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // タイトルの後ろに置くファイル形式のアイコン（PDF など）。文字に続けて並べ、折り返しても行末に付く
+  &__icon {
+    display: inline-block;
+    width: rem(18);
+    height: auto;
+    margin-left: rem(6);
+    vertical-align: middle;
+  }
+}

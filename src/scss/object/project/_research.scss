@@ -1,0 +1,1311 @@
+// =============================================================
+// p-research-*：研究・開発（/research/）
+// Figma：研究・開発_パターン3_pc 771:2465（SP デザインは無いため、PC をもとに 1 列に組み替えている）
+// 考え方 → 新着ニュース → コア技術（目次＋6つの技術）→ 社外発表・特許
+// 技術ごとの「DATA」欄は中身が技術ごとに違うため、表・棒グラフ・流れ図などを別の Block にしている
+// =============================================================
+@use '../../foundation' as *;
+
+// -------------------------------------------------------------
+// 研究開発の考え方
+// -------------------------------------------------------------
+.p-research-approach {
+  padding-block: fluid(80, 150);
+  background-color: $color-light-gray;
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      gap: rem(60);
+    }
+  }
+
+  &__row {
+    display: grid;
+    gap: rem(30);
+    align-items: center;
+
+    @include mq('lg') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: rem(80);
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(20);
+
+    @include mq('lg') {
+      gap: rem(30);
+    }
+  }
+
+  &__catch {
+    margin: 0;
+    font-size: fluid(22, 34);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(15, 16);
+    line-height: 2;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 360;
+    object-fit: cover;
+  }
+}
+
+// 3つの研究領域
+.p-research-areas {
+  display: grid;
+  gap: rem(16);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('md') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(24);
+  }
+
+  @include mq('lg') {
+    gap: rem(40);
+  }
+
+  &__item {
+    display: grid;
+    gap: rem(10);
+    align-content: start;
+    padding: rem(28) rem(24);
+    background-color: $color-white;
+    border-top: 2px solid $color-black;
+
+    @include mq('lg') {
+      gap: rem(14);
+      min-height: rem(240);
+      padding: rem(40);
+    }
+  }
+
+  &__num {
+    font-family: $font-family-en;
+    font-size: fluid(32, 40);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: $color-red;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(20, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.8;
+    color: $color-dark-gray;
+  }
+}
+
+// -------------------------------------------------------------
+// 新着ニュース
+// -------------------------------------------------------------
+.p-research-news {
+  padding-block: fluid(80, 150);
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      gap: rem(50);
+    }
+  }
+
+  &__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+
+    @include mq('lg') {
+      gap: rem(12);
+      justify-content: center;
+    }
+  }
+
+  &__more {
+    text-align: center;
+  }
+}
+
+// -------------------------------------------------------------
+// コア技術（目次と技術の一覧を包む）
+// -------------------------------------------------------------
+.p-research-techs {
+  padding-block: fluid(80, 150);
+  background-color: $color-light-gray1;
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      gap: rem(60);
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: fluid(15, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      text-align: center;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      gap: rem(60);
+    }
+  }
+}
+
+// 技術の目次（カード全体が各技術へのページ内リンク）
+.p-research-index {
+  display: grid;
+  gap: rem(16);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(24);
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+    height: 100%;
+    padding: rem(24);
+    color: $color-black;
+    text-decoration: none;
+    background-color: $color-white;
+    transition: box-shadow $duration-base;
+
+    @include mq('lg') {
+      padding: rem(32);
+    }
+
+    @include hover {
+      box-shadow: $shadow-panel;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    gap: rem(12);
+    align-items: center;
+  }
+
+  &__no {
+    font-family: $font-family-en;
+    font-size: rem(28);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: $color-red;
+  }
+
+  &__title {
+    font-size: fluid(20, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(10);
+    align-items: baseline;
+    padding-top: rem(14);
+    border-top: 1px solid $color-line-gray;
+  }
+
+  &__label {
+    font-size: rem(13);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__num {
+    font-family: $font-family-en;
+    font-size: rem(36);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+
+    // 「約1/100」「数百」など日本語を含む値は和文の太字にする（Figma に合わせて少し小さく）
+    &--ja {
+      font-family: $font-family-base;
+      font-size: rem(28);
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &__unit {
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1;
+  }
+
+  &__jump {
+    display: inline-flex;
+    gap: rem(8);
+    align-items: center;
+    margin-top: auto;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+
+    &::after {
+      width: rem(10);
+      height: rem(12);
+      content: '';
+      background: url('@/images/icons/arrow-line-down.svg') no-repeat center / contain;
+    }
+  }
+}
+
+// -------------------------------------------------------------
+// 技術 1 つ分のブロック
+// -------------------------------------------------------------
+.p-research-tech {
+  display: grid;
+  gap: rem(32);
+  padding: rem(32) rem(20);
+
+  // 目次から移動したとき、固定ヘッダーに見出しが隠れないようにする
+  scroll-margin-top: rem(100);
+  background-color: $color-white;
+
+  @include mq('md') {
+    padding: rem(48) rem(40);
+  }
+
+  @include mq('lg') {
+    gap: rem(44);
+    padding: rem(64);
+  }
+
+  &__head {
+    display: grid;
+    gap: rem(20);
+
+    @include mq('lg') {
+      display: flex;
+      gap: rem(40);
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  &__heading {
+    display: grid;
+    gap: rem(10);
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8) rem(14);
+    align-items: center;
+    margin: 0;
+  }
+
+  &__num {
+    font-family: $font-family-en;
+    font-size: fluid(44, 56);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: $color-red;
+  }
+
+  // 「特許2件」「論文賞受賞」などの赤いラベル
+  &__badge {
+    padding: rem(3) rem(12);
+    font-size: rem(12);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+    color: $color-white;
+    white-space: nowrap;
+    background-color: $color-red;
+    border-radius: rem(14);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(26, 36);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__en {
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-regular;
+    line-height: 1.3;
+    color: $color-text-gray;
+  }
+
+  &__buttons {
+    display: grid;
+    gap: rem(10);
+    justify-items: start;
+
+    @include mq('lg') {
+      flex-shrink: 0;
+      justify-items: end;
+    }
+  }
+
+  // 黒い角丸ボタン（左に赤い「PDF」「論文」のラベル）
+  &__pdf {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: rem(12);
+    align-items: center;
+    justify-self: start;
+    padding: rem(14) rem(28) rem(14) rem(16);
+    font-size: rem(15);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-white;
+    text-decoration: none;
+    background-color: $color-black;
+    border-radius: rem(30);
+    transition: opacity $duration-base;
+
+    &::before {
+      padding: rem(2) rem(8);
+      font-family: $font-family-en;
+      font-size: rem(12);
+      font-weight: $font-weight-bold;
+      line-height: 1.3;
+      content: 'PDF';
+      background-color: $color-red;
+      border-radius: rem(4);
+    }
+
+    @include hover {
+      opacity: 0.8;
+    }
+
+    &--paper::before {
+      font-family: $font-family-base;
+      content: '論文';
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: fluid(15, 16);
+    line-height: 2;
+  }
+
+  &__main {
+    display: grid;
+    gap: rem(32);
+
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 520fr) minmax(0, 496fr);
+      gap: rem(56);
+      align-items: start;
+    }
+  }
+
+  &__figures {
+    display: grid;
+    gap: rem(16);
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 520 / 340;
+    object-fit: cover;
+  }
+
+  &__sub-figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(12);
+
+    @include mq('lg') {
+      gap: rem(16);
+    }
+  }
+
+  &__figure {
+    display: grid;
+    gap: rem(8);
+    align-content: start;
+    margin: 0;
+  }
+
+  &__sub-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 252 / 160;
+    object-fit: cover;
+  }
+
+  &__caption {
+    font-size: rem(13);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__info {
+    display: grid;
+    gap: rem(32);
+  }
+
+  // 代表的な数値（「溝幅 10μm〜」など）
+  &__key {
+    display: grid;
+    gap: rem(8);
+    padding: rem(24);
+    background-color: $color-light-gray;
+
+    @include mq('lg') {
+      padding: rem(28);
+    }
+  }
+
+  &__key-label {
+    margin: 0;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__key-value {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+    align-items: baseline;
+    margin: 0;
+    line-height: 1;
+  }
+
+  &__key-num {
+    font-family: $font-family-en;
+    font-size: fluid(48, 64);
+    font-weight: $font-weight-semibold;
+
+    // 日本語を含む値は和文の太字（Figma では 44px）
+    &--ja {
+      font-family: $font-family-base;
+      font-size: fluid(36, 44);
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &__key-unit {
+    font-size: fluid(18, 20);
+    font-weight: $font-weight-medium;
+  }
+
+  &__key-note {
+    margin: 0;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-dark-gray;
+  }
+
+  &__group {
+    display: grid;
+    gap: rem(12);
+  }
+
+  &__subhead {
+    margin: 0;
+    font-size: rem(18);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // 特長（赤いチェックの付いた箇条書き）
+  &__features {
+    display: grid;
+    gap: rem(12);
+    padding: 0;
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.7;
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: rem(12);
+    }
+
+    li::before {
+      flex-shrink: 0;
+      width: rem(18);
+      height: rem(18);
+      margin-top: rem(4);
+      content: '';
+      background: url('@/images/icons/check-circle.svg') no-repeat center / contain;
+    }
+  }
+
+  // 用途・材料（灰色の角丸ラベル）
+  &__uses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    li {
+      padding: rem(6) rem(14);
+      font-size: rem(14);
+      line-height: 1.5;
+      background-color: $color-light-gray1;
+      border-radius: rem(20);
+    }
+  }
+
+  // DATA 欄（灰色の枠）
+  &__data {
+    display: grid;
+    gap: rem(24);
+    padding: rem(24) rem(16);
+    background-color: $color-light-gray;
+
+    @include mq('md') {
+      padding: rem(32);
+    }
+
+    @include mq('lg') {
+      gap: rem(28);
+      padding: rem(44);
+    }
+  }
+
+  &__data-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(4) rem(14);
+    align-items: baseline;
+    margin: 0;
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__data-en {
+    font-family: $font-family-en;
+    font-size: rem(16);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: $color-red;
+  }
+
+  &__note {
+    margin: 0;
+    font-size: rem(13);
+    line-height: 1.7;
+    color: $color-text-gray;
+  }
+
+  &__cta {
+    text-align: center;
+
+    @include mq('lg') {
+      text-align: right;
+    }
+  }
+}
+
+// -------------------------------------------------------------
+// DATA 欄の部品
+// -------------------------------------------------------------
+
+// 比較表。SP では横にスクロールする
+.p-research-table {
+  overflow-x: auto;
+
+  &__table {
+    width: 100%;
+    min-width: rem(640);
+    font-size: rem(15);
+    line-height: 1.6;
+    table-layout: fixed; // 「項目」以外の列を同じ幅にそろえる（Figma に合わせる）
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: rem(14) rem(20);
+      border: 1px solid $color-line-gray;
+    }
+
+    td {
+      text-align: center;
+      background-color: $color-white;
+    }
+
+    thead th {
+      font-weight: $font-weight-medium;
+      color: $color-white;
+      text-align: center;
+      background-color: $color-black;
+    }
+
+    // 左端の「項目」の列は左揃え。SP では横スクロールの量を減らすため狭くする
+    thead th:first-child,
+    tbody th {
+      width: rem(120);
+      text-align: left;
+
+      @include mq('lg') {
+        width: rem(180);
+      }
+    }
+
+    tbody th {
+      font-weight: $font-weight-medium;
+      background-color: $color-light-gray1;
+    }
+  }
+
+  // 左端の列が長い表（表面刻印との比較）
+  &--wide-head &__table {
+    min-width: rem(480);
+
+    thead th:first-child,
+    tbody th {
+      width: rem(140);
+
+      @include mq('lg') {
+        width: rem(240);
+      }
+    }
+  }
+}
+
+// 横棒グラフ（耐プラズマ性試験）
+.p-research-bars {
+  display: grid;
+  gap: rem(16);
+  padding: rem(20);
+  margin: 0;
+  background-color: $color-white;
+
+  @include mq('lg') {
+    padding: rem(24) rem(28);
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: rem(8) rem(16);
+    align-items: center;
+
+    @include mq('md') {
+      grid-template-columns: rem(140) minmax(0, 1fr) rem(80);
+    }
+  }
+
+  &__label {
+    grid-column: 1 / -1;
+    font-size: rem(15);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+
+    @include mq('md') {
+      grid-column: auto;
+    }
+  }
+
+  &__track {
+    height: rem(20);
+    margin: 0;
+    background-color: $color-light-gray1;
+  }
+
+  &__bar {
+    display: block;
+    height: 100%;
+    background-color: $color-text-gray;
+
+    // 長さは値ごとの修飾子で指定する（HTML にインライン style を書かないため）
+    &--base {
+      width: 97%; // 基準値 1（Figma では 660px 中 640px）
+    }
+
+    &--1-100 {
+      width: 1%;
+      min-width: rem(8); // 1/100 だと見えなくなるため、Figma と同じ 8px は確保する
+    }
+
+    &--accent {
+      background-color: $color-red;
+    }
+  }
+
+  &__value {
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: rem(18);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    white-space: nowrap;
+
+    &--ja {
+      font-family: $font-family-base;
+      font-weight: $font-weight-bold;
+    }
+  }
+}
+
+// 使用前後の比較写真（未コート品／コート品）
+.p-research-cases {
+  display: grid;
+  gap: rem(16);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(24);
+  }
+
+  &__item {
+    background-color: $color-white;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 520 / 240;
+    object-fit: cover;
+  }
+
+  &__text {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(6) rem(12);
+    align-items: center;
+    padding: rem(16) rem(20);
+    margin: 0;
+    font-size: rem(15);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+  }
+
+  &__label {
+    padding: rem(3) rem(12);
+    font-size: rem(12);
+    color: $color-white;
+    white-space: nowrap;
+    background-color: $color-text-gray;
+    border-radius: rem(14);
+
+    &--dark {
+      background-color: $color-black;
+    }
+  }
+}
+
+// 製品例（写真＋名前＋仕様）
+.p-research-examples {
+  display: grid;
+  gap: rem(16);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(24);
+  }
+
+  &__item {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    grid-template-columns: rem(120) minmax(0, 1fr);
+    column-gap: rem(20);
+    align-items: center;
+    padding: rem(20);
+    background-color: $color-white;
+
+    @include mq('lg') {
+      grid-template-columns: rem(140) minmax(0, 1fr);
+    }
+  }
+
+  &__image {
+    grid-row: 1 / -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 140 / 96;
+    object-fit: cover;
+  }
+
+  &__name {
+    grid-row: 2;
+    margin: 0;
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__spec {
+    grid-row: 3;
+    align-self: start;
+    margin: rem(4) 0 0;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+}
+
+// 番号付きの流れ（矢印でつなぐ）。SP では縦に並べ、矢印を下向きにする
+.p-research-flow {
+  display: grid;
+  gap: rem(28);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include mq('lg') {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: rem(44);
+  }
+
+  &__step {
+    position: relative;
+    display: grid;
+    gap: rem(6);
+    align-content: start;
+    padding: rem(20);
+    font-size: rem(15);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+    background-color: $color-white;
+
+    // 次の手順への矢印（最後の手順には付けない）
+    &:not(:last-child)::after {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: rem(20);
+      height: rem(28);
+      content: '';
+      background: url('@/images/icons/flow-arrow-down.svg') no-repeat center / rem(12) auto;
+      translate: -50% 0;
+
+      @include mq('lg') {
+        top: 50%;
+        left: 100%;
+        width: rem(44);
+        height: rem(12);
+        background-image: url('@/images/icons/flow-arrow-right.svg');
+        background-size: rem(20) auto;
+        translate: 0 -50%;
+      }
+    }
+
+    @include mq('lg') {
+      min-height: rem(92);
+    }
+  }
+
+  &__num {
+    font-family: $font-family-en;
+    font-size: rem(22);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: $color-red;
+  }
+
+  // 最後から最初へ戻る（循環型モノづくり）。最後の手順の後ろに循環の矢印を付ける
+  &--cycle {
+    @include mq('lg') {
+      padding-right: rem(34);
+    }
+  }
+
+  &--cycle &__step:last-child::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: rem(22);
+    height: rem(28);
+    content: '';
+    background: url('@/images/icons/cycle.svg') no-repeat center / rem(22) auto;
+    translate: -50% 0;
+
+    @include mq('lg') {
+      top: 50%;
+      left: calc(100% + #{rem(12)});
+      height: rem(22);
+      translate: 0 -50%;
+    }
+  }
+}
+
+// 管理の流れ＋読み取りの写真（次世代パーツ管理技術）
+.p-research-serial {
+  display: grid;
+  gap: rem(24);
+  align-items: center;
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 1fr) rem(200);
+  }
+
+  &__image {
+    width: 100%;
+    max-width: rem(200);
+    height: auto;
+    aspect-ratio: 200 / 150;
+    object-fit: cover;
+  }
+}
+
+// 主な仕様（白い枠に項目名＋値）
+.p-research-specs {
+  display: grid;
+  gap: rem(12);
+  margin: 0;
+
+  @include mq('md') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(24);
+  }
+
+  &__item {
+    display: grid;
+    gap: rem(8);
+    align-content: start;
+    padding: rem(20) rem(24);
+    background-color: $color-white;
+
+    @include mq('lg') {
+      padding: rem(28);
+    }
+  }
+
+  &__label {
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__value {
+    margin: 0;
+    font-size: fluid(20, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+}
+
+// 白い枠に小見出し（層構造の図などを入れる）
+.p-research-panel {
+  display: grid;
+  gap: rem(16);
+  align-content: start;
+  padding: rem(20);
+  background-color: $color-white;
+
+  @include mq('lg') {
+    padding: rem(28);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+}
+
+// 層構造の図（上の層から順に並べる。帯の高さは Figma の図の比率）
+.p-research-layers {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: rem(36);
+    padding: rem(4) rem(8);
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-align: center;
+
+    &--silicon {
+      min-height: rem(30);
+      color: $color-white;
+      background-color: $color-layer-silicon;
+    }
+
+    &--silicide {
+      background-color: $color-layer-silicide;
+    }
+
+    &--alumina {
+      background-color: $color-layer-alumina;
+    }
+
+    &--coating {
+      min-height: rem(48);
+      background-color: $color-layer-coating;
+    }
+
+    &--buffer {
+      min-height: rem(34);
+      background-color: $color-layer-buffer;
+    }
+
+    &--quartz {
+      min-height: rem(64);
+      background-color: $color-layer-quartz;
+    }
+  }
+}
+
+// 積層シートの例（図＋写真 2 枚）
+.p-research-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: rem(16);
+  align-items: center;
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 1fr) rem(180) rem(180);
+    gap: rem(32);
+  }
+
+  &__diagram {
+    grid-column: 1 / -1;
+
+    @include mq('lg') {
+      grid-column: auto;
+    }
+  }
+
+  &__figure {
+    display: grid;
+    gap: rem(8);
+    justify-items: center;
+    margin: 0;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 180 / 150;
+    object-fit: cover;
+  }
+
+  &__caption {
+    font-family: $font-family-en;
+    font-size: rem(13);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+}
+
+// 皮膜の構造（図）＋密着強度のグラフ
+.p-research-coating {
+  display: grid;
+  gap: rem(16);
+
+  @include mq('lg') {
+    grid-template-columns: rem(380) minmax(0, 1fr);
+    gap: rem(32);
+  }
+
+  &__structure {
+    @include mq('lg') {
+      min-height: rem(480);
+    }
+  }
+
+  &__chart {
+    display: grid;
+    place-items: center;
+    padding: rem(16);
+    background-color: $color-white;
+
+    @include mq('lg') {
+      padding: rem(24);
+    }
+  }
+
+  &__chart-image {
+    width: 100%;
+    max-width: rem(520);
+    height: auto;
+  }
+}
+
+// グラフ＋説明（光の透過率）
+.p-research-graph {
+  display: grid;
+  gap: rem(24);
+  align-items: center;
+
+  @include mq('lg') {
+    grid-template-columns: rem(480) minmax(0, 1fr);
+    gap: rem(40);
+  }
+
+  &__chart {
+    padding: rem(16);
+    background-color: $color-white;
+
+    @include mq('lg') {
+      padding: rem(20);
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__body {
+    display: grid;
+    gap: rem(12);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(15, 16);
+    line-height: 1.9;
+  }
+}
+
+// -------------------------------------------------------------
+// 社外発表・特許
+// -------------------------------------------------------------
+.p-research-publications {
+  padding-block: fluid(80, 150);
+  background-color: $color-light-gray;
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      gap: rem(60);
+    }
+  }
+}
+
+// 一覧表（発表年月・発表先・テーマ など）。SP では横にスクロールする
+.p-research-record {
+  display: grid;
+  gap: rem(20);
+
+  &__title {
+    margin: 0;
+    font-size: fluid(24, 30);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__scroll {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: rem(720);
+    font-size: rem(15);
+    line-height: 1.7;
+    text-align: left;
+    border-collapse: collapse;
+    border-top: 2px solid $color-black;
+
+    th,
+    td {
+      padding: rem(20) rem(12);
+      vertical-align: top;
+      border-bottom: 1px solid $color-line-gray;
+
+      &:first-child {
+        width: rem(144);
+        padding-left: rem(24);
+      }
+
+      &:nth-child(2) {
+        width: rem(404);
+      }
+
+      &:last-child {
+        padding-right: rem(24);
+      }
+    }
+
+    th {
+      padding-block: rem(14);
+      font-size: rem(14);
+      font-weight: $font-weight-medium;
+      background-color: $color-light-gray1;
+    }
+
+    td {
+      background-color: $color-white;
+    }
+  }
+
+  &__date {
+    font-family: $font-family-en;
+    font-weight: $font-weight-medium;
+    color: $color-text-gray;
+  }
+}

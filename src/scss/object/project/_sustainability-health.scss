@@ -1,0 +1,327 @@
+// =============================================================
+// p-health-*：社員の健康・働きやすさへの支援（/sustainability/health/）固有のスタイル
+// Figma：サステナビリティ_社員の健康・働きやすさへの支援_pc（759:13733）／_sp（775:27123）
+// 健康経営宣言（白いパネル＋写真）、主な活動（番号付きの一覧）、健康優良企業認定（認定情報のカード）
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- 健康経営宣言 ----
+.p-health-declaration {
+  background-color: $color-light-gray;
+
+  // SP は左右に余白を空けた白い箱（中に文章 → 写真）。PC は画面幅いっぱいで、右端に写真
+  &__panel {
+    display: grid;
+    margin-inline: rem(20);
+    background-color: $color-white;
+
+    @include mq('md') {
+      margin-inline: rem(40);
+    }
+
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 1fr) 38.75%; // 写真の幅は Figma の 620 / 1600px
+      align-items: center;
+      margin-inline: 0;
+    }
+  }
+
+  &__message {
+    display: grid;
+    gap: rem(28);
+    padding: rem(30) rem(20);
+
+    // 文章の左端を、ほかのセクションのコンテンツ（l-container）の左端に揃える
+    @include mq('lg') {
+      padding-block: rem(90);
+      padding-right: fluid(40, 100, 1024, 1600);
+      padding-left: max(#{rem(40)}, calc((100% / (1 - 0.3875) - #{$content-width}) / 2));
+    }
+  }
+
+  &__en {
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-red;
+    letter-spacing: 0.1em;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(28, 40);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  // 見出しの下の赤い短い線
+  &__rule {
+    width: rem(40);
+    height: rem(2);
+    background-color: $color-red;
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: fluid(20, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2.1;
+    color: $color-dark-gray;
+  }
+
+  // 役職と氏名は右寄せ
+  &__sign {
+    display: flex;
+    gap: rem(16);
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: rem(10);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  &__role {
+    font-size: rem(14);
+    color: $color-text-gray;
+  }
+
+  &__name {
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+  }
+
+  // 写真は PC・SP とも Figma の枠（620 × 760）の比率で切り抜く
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 620 / 760;
+    object-fit: cover;
+  }
+}
+
+// ---- 健康経営に向けた主な活動 ----
+.p-health-activities {
+  padding: rem(30) rem(20);
+
+  @include mq('lg') {
+    display: flex;
+    gap: rem(80);
+    align-items: flex-start;
+    padding: rem(100) 0;
+  }
+
+  &__lead {
+    display: grid;
+    gap: rem(20);
+
+    @include mq('lg') {
+      flex: 0 0 rem(340);
+    }
+  }
+
+  &__en {
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    color: $color-red;
+    letter-spacing: 0.1em;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(24, 32);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.9;
+    color: $color-dark-gray;
+  }
+
+  &__list {
+    padding: 0;
+    margin: rem(20) 0 0;
+    list-style: none;
+    border-top: 1px solid $color-line-light;
+
+    @include mq('lg') {
+      flex: 1;
+      margin-top: 0;
+    }
+  }
+
+  // SP：番号＋活動名の下に説明。PC：番号・活動名・説明を横に並べる
+  &__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: rem(12);
+    align-items: center;
+    padding-block: rem(28);
+    border-bottom: 1px solid $color-line-light;
+
+    @include mq('lg') {
+      grid-template-columns: auto rem(240) minmax(0, 1fr);
+      gap: rem(32);
+    }
+  }
+
+  &__num {
+    font-family: $font-family-en;
+    font-size: fluid(28, 40);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: $color-red;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: fluid(16, 18);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+  }
+
+  &__desc {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.8;
+    color: $color-dark-gray;
+
+    @include mq('lg') {
+      grid-column: auto;
+    }
+  }
+}
+
+// ---- 健康優良企業認定 ----
+.p-health-cert {
+  padding-block: rem(80);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__text {
+    margin: rem(40) 0 0;
+    font-size: rem(16);
+    line-height: 2;
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+
+  // 白いカード：SP は縦に積んで中央揃え、PC は 認定情報・ロゴ・認定証 を横に並べる
+  &__card {
+    display: grid;
+    gap: rem(20);
+    justify-items: center;
+    padding: rem(24) rem(20);
+    margin-top: rem(40);
+    background-color: $color-white;
+
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: rem(60);
+      align-items: center;
+      padding: rem(50);
+      margin-top: rem(60);
+    }
+  }
+
+  &__info {
+    display: grid;
+    gap: rem(16);
+    justify-self: stretch;
+  }
+
+  &__en {
+    margin: 0;
+    font-family: $font-family-en;
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1;
+    color: $color-red;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: fluid(22, 28);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__facts {
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.6;
+  }
+
+  // SP は項目名の下に内容、PC は横並び
+  &__row {
+    display: grid;
+    gap: rem(20);
+    padding-block: rem(14);
+    border-bottom: 1px solid $color-line-gray;
+
+    @include mq('lg') {
+      grid-template-columns: rem(160) minmax(0, 1fr);
+    }
+  }
+
+  &__term {
+    font-weight: $font-weight-medium;
+  }
+
+  &__desc {
+    margin: 0;
+  }
+
+  // ロゴ・認定証：画像の下に番号またはリンク
+  &__figure {
+    display: grid;
+    gap: rem(12);
+    justify-items: center;
+    margin: 0;
+  }
+
+  &__logo {
+    width: rem(200);
+    height: rem(140);
+    object-fit: contain;
+  }
+
+  &__certificate {
+    width: rem(170);
+    height: auto;
+  }
+
+  &__caption {
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__back {
+    margin-top: rem(40);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+}

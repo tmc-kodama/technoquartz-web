@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<ruleset name="technoquartz">
+	<description>WordPress Coding Standards（テーマ用）</description>
+
+	<file>./wp/themes/technoquartz</file>
+	<exclude-pattern>*/assets/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+
+	<!-- Composer プラグインが無効な環境でも規約を見つけられるよう明示する -->
+	<config name="installed_paths" value="vendor/wp-coding-standards/wpcs,vendor/phpcsstandards/phpcsutils,vendor/phpcsstandards/phpcsextra"/>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<config name="minimum_supported_wp_version" value="6.7"/>
+	<config name="testVersion" value="8.1-"/>
+
+	<rule ref="WordPress">
+		<!-- テンプレートファイル名はWordPressの規則（single-news.php など）に従うため除外 -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+	</rule>
+
+	<!-- 関数・グローバル変数の接頭辞 -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="technoquartz"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="technoquartz"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

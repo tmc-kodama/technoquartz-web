@@ -1,0 +1,35 @@
+// =============================================================
+// デザイントークン（色・文字・余白・ブレイクポイント）
+// 値は Figma の Variables から取得。色や余白はここ以外で直書きしない。
+// =============================================================
+
+// 色（Figma: color/*）
+$color-black: #222;
+$color-dark-gray: #464646;
+$color-line-gray: #ccc;
+$color-white: #fff;
+$color-red: #fb1730;
+$color-navy: #20222a; // Figma: 20222A（フッター等の濃色背景）
+
+// 文字
+$font-family-base: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', meiryo, sans-serif;
+$font-size-root: 16px; // 1rem = 16px
+$line-height-base: 1.5;
+
+// ブレイクポイント（min-width で上書きしていくモバイルファースト）
+$breakpoints: (
+  'md': 768px,
+  'lg': 1024px,
+);
+
+// レイアウト
+$design-width-pc: 1600px; // Figma PC フレーム幅
+$design-width-sp: 375px; // Figma SP フレーム幅
+$content-width: 1200px; // コンテンツ最大幅（デザイン確認後に調整）
+
+// z-index（重なり順は一覧で管理する）
+$z-index: (
+  'header': 100,
+  'drawer': 200,
+  'modal': 300,
+);

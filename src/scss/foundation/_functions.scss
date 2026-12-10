@@ -1,0 +1,19 @@
+// =============================================================
+// 関数
+// =============================================================
+@use 'sass:math';
+@use 'variables' as v;
+
+/// px を rem に変換する。例：rem(24) → 1.5rem
+@function rem($px) {
+  @return math.div($px, math.div(v.$font-size-root, 1px)) * 1rem;
+}
+
+/// 画面幅に応じて min〜max の間で可変する値（clamp）を返す。
+/// 例：fluid(14, 16) → SP 375px で 14px、PC 1600px で 16px
+@function fluid($min-px, $max-px, $min-vw: 375, $max-vw: 1600) {
+  $slope: math.div($max-px - $min-px, $max-vw - $min-vw);
+  $intercept: $min-px - $slope * $min-vw;
+
+  @return clamp(#{rem($min-px)}, #{rem($intercept)} + #{$slope * 100}vw, #{rem($max-px)});
+}

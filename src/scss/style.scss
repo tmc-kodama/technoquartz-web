@@ -1,0 +1,20 @@
+// =============================================================
+// エントリーポイント
+// 新しいファイルを作ったら、該当するグループに @use を追加する。
+// 読み込み順：foundation → layout → component → project → utility
+// =============================================================
+
+// Foundation
+@use 'foundation/reset';
+@use 'foundation/base';
+
+// Layout
+@use 'layout/container';
+
+// Component
+@use 'object/component/button';
+
+// Project
+
+// Utility
+@use 'object/utility/visually-hidden';

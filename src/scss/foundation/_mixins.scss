@@ -58,3 +58,15 @@
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/// 白地に黒い枠線の丸アイコン（Figma: DS/ArrowCircle・Download Circle・External Circle）。::after などで使う
+/// 例：@include icon-circle('@/images/icons/arrow-line.svg', 14);
+@mixin icon-circle($icon, $icon-width, $size: 36) {
+  flex-shrink: 0;
+  width: f.rem($size);
+  height: f.rem($size);
+  content: '';
+  background: v.$color-white url($icon) no-repeat center / f.rem($icon-width) auto;
+  border: 1px solid v.$color-black;
+  border-radius: 50%;
+}

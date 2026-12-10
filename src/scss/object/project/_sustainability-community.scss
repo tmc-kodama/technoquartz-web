@@ -41,29 +41,6 @@
   @include mq('lg') {
     margin-top: rem(50);
   }
-
-  &__button {
-    padding: rem(7) rem(23); // 枠線の分を引いて Figma の上下 8px・左右 24px に合わせる
-    font-size: rem(14);
-    font-weight: $font-weight-medium;
-    line-height: 1.5;
-    color: $color-black;
-    cursor: pointer;
-    background-color: $color-white;
-    border: 1px solid $color-line-gray;
-    border-radius: rem(20);
-    transition: border-color $duration-base;
-
-    @include hover {
-      border-color: $color-black;
-    }
-
-    &[aria-pressed='true'] {
-      color: $color-white;
-      background-color: $color-black;
-      border-color: $color-black;
-    }
-  }
 }
 
 // ---- カード（写真＋分類・年＋タイトル＋説明＋詳しく見る） ----

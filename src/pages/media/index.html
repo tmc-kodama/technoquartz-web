@@ -35,7 +35,7 @@
       </div>
 
       <!-- 広告動画 -->
-      <!-- 動画・サムネイルは未支給。タイトルや説明もデザインの仮の文言。動画の公開先（YouTube など）が決まったら href を差し替える -->
+      <!-- 動画・サムネイルは未支給。タイトルや説明もデザインの仮の文言。動画の公開先（YouTube など）が決まったら href を差し替え、別ウィンドウで開くなら target="_blank" rel="noopener" を付ける -->
       <section class="p-media-section" aria-labelledby="commercial-title">
         <div class="l-container p-media-section__inner">
           <h2 class="c-heading" id="commercial-title">
@@ -44,8 +44,8 @@
           <ul class="p-media-videos" role="list">
             <li>
               <article class="p-media-video">
-                <a class="p-media-video__thumb" href="#" target="_blank" rel="noopener">
-                  <span class="u-visually-hidden">動画を再生する（別ウィンドウで開きます）</span>
+                <a class="p-media-video__thumb" href="#">
+                  <span class="u-visually-hidden">「動画タイトルが入ります」を再生する</span>
                 </a>
                 <div class="p-media-video__body">
                   <p class="p-media-video__meta">
@@ -61,8 +61,8 @@
             </li>
             <li>
               <article class="p-media-video">
-                <a class="p-media-video__thumb" href="#" target="_blank" rel="noopener">
-                  <span class="u-visually-hidden">動画を再生する（別ウィンドウで開きます）</span>
+                <a class="p-media-video__thumb" href="#">
+                  <span class="u-visually-hidden">「動画タイトルが入ります」を再生する</span>
                 </a>
                 <div class="p-media-video__body">
                   <p class="p-media-video__meta">
@@ -98,12 +98,8 @@
               <p class="p-media-sponsor__text">
                 説明テキストが入ります。協賛の内容や期間、番組・イベントの概要などを記載します。
               </p>
-              <!-- 山形テレビのサイトの URL は未確認のため仮 -->
-              <a class="p-media-sponsor__link" href="#" target="_blank" rel="noopener"
-                >山形テレビ（YTS）のサイトへ<span class="u-visually-hidden"
-                  >（別ウィンドウで開きます）</span
-                ></a
-              >
+              <!-- 山形テレビのサイトの URL は未確認のため仮。URL が決まったら target="_blank" rel="noopener" と、読み上げ用の「（別ウィンドウで開きます）」を付ける -->
+              <a class="p-media-sponsor__link" href="#">山形テレビ（YTS）のサイトへ</a>
             </div>
           </article>
         </div>

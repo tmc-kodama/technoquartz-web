@@ -124,7 +124,6 @@
 
   @include mq('lg') {
     grid-template-columns: rem(500) minmax(0, 1fr);
-    align-items: center;
   }
 
   // 写真が未支給のためのグレーの枠（Figma：DS/PhotoPlaceholder）
@@ -132,8 +131,10 @@
     height: rem(208);
     background-color: $color-placeholder;
 
+    // PC は説明の高さに合わせて伸ばす（説明が長くなっても上下に白い隙間ができないように）
     @include mq('lg') {
-      height: rem(320);
+      height: auto;
+      min-height: rem(320);
     }
   }
 
@@ -144,6 +145,7 @@
     padding: rem(30) rem(20) rem(34);
 
     @include mq('lg') {
+      align-content: center;
       padding: rem(50) rem(60);
     }
   }

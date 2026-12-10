@@ -1,0 +1,119 @@
+// =============================================================
+// p-news：ニュース一覧（/news/）
+// Figma：ニュース_pc 759:12373 / _sp 778:28481
+// 導入文 → 分類 → 一覧 → リンクの種類の凡例 → ページ送り
+// =============================================================
+@use '../../foundation' as *;
+
+.p-news {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &__inner {
+    display: grid;
+    gap: rem(40);
+
+    @include mq('lg') {
+      gap: rem(50);
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+
+    @include mq('lg') {
+      text-align: center;
+    }
+  }
+
+  &__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @include mq('lg') {
+      gap: rem(12);
+      justify-content: center;
+    }
+  }
+
+  // リンクの種類の凡例（丸アイコン＋説明）
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8) rem(28);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @include mq('lg') {
+      justify-content: center;
+    }
+  }
+
+  &__legend-item {
+    display: flex;
+    gap: rem(8);
+    align-items: center;
+    font-size: rem(13);
+    line-height: 1.5;
+    color: $color-text-gray;
+
+    &::before {
+      @include icon-circle('@/images/icons/arrow-line.svg', 9, 24);
+    }
+  }
+
+  &__legend-item--pdf::before {
+    @include icon-circle('@/images/icons/download-line.svg', 8, 24);
+  }
+
+  &__legend-item--external::before {
+    @include icon-circle('@/images/icons/external.svg', 9, 24);
+  }
+}
+
+// ページ送り（WordPress では the_posts_pagination() の出力に合わせて置き換える）
+.p-news-pager {
+  display: flex;
+  gap: rem(12);
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__link {
+    display: grid;
+    place-items: center;
+    width: rem(40);
+    height: rem(40);
+    font-family: $font-family-en;
+    font-size: 1rem;
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-decoration: none;
+    background-color: $color-white;
+    border: 1px solid $color-line-gray;
+    border-radius: 50%;
+    transition: border-color $duration-base;
+
+    @include hover {
+      border-color: $color-black;
+    }
+
+    &[aria-current='page'] {
+      color: $color-white;
+      background-color: $color-black;
+      border-color: $color-black;
+    }
+  }
+}

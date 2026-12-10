@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ニュース｜テクノクオーツ株式会社</title>
+    <meta
+      name="description"
+      content="テクノクオーツからのニュース。展示会・学会への出展や研究開発の成果、サステナビリティの取り組みなどをお知らせします。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body>
+    <!-- ニュース一覧（Figma: ニュース_pc 759:12373 / _sp 778:28481） -->
+    <!-- ヘッダーのメニューにニュースの項目が無いため、body に data-category は付けていない -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-page-hero">
+        <img
+          class="c-page-hero__image"
+          src="@/images/news/hero.webp"
+          alt=""
+          width="1600"
+          height="460"
+          fetchpriority="high"
+        />
+        <div class="l-container c-page-hero__container">
+          <h1 class="c-page-hero__title">
+            <span class="c-page-hero__title-en" lang="en">NEWS</span>
+            <span class="c-page-hero__title-ja">ニュース</span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="p-news">
+        <div class="l-container p-news__inner">
+          <p class="p-news__lead">
+            テクノクオーツからのニュースをお届けします。<br
+              class="u-br-pc"
+            />展示会・学会への出展や研究開発の成果、サステナビリティの取り組みなどをご覧いただけます。
+          </p>
+
+          <!-- 分類。WordPress ではカテゴリーの一覧ページへのリンクになる（URL は仮） -->
+          <nav aria-label="分類">
+            <ul class="p-news__filter" role="list">
+              <li><a class="c-filter-button" href="/news/" aria-current="page">すべて</a></li>
+              <li><a class="c-filter-button" href="/news/category/notice/">お知らせ</a></li>
+              <li><a class="c-filter-button" href="/news/category/exhibition/">展示会・学会</a></li>
+              <li><a class="c-filter-button" href="/news/category/research/">研究・開発</a></li>
+              <li>
+                <a class="c-filter-button" href="/news/category/sustainability/"
+                  >サステナビリティ</a
+                >
+              </li>
+              <li><a class="c-filter-button" href="/news/category/media/">メディア掲載</a></li>
+              <li><a class="c-filter-button" href="/news/category/recruit/">採用</a></li>
+            </ul>
+          </nav>
+
+          <!-- 一覧。WordPress では投稿から出力する。記事ページは「SEMICON Japan 2026」だけ作成済み -->
+          <ul class="c-news-list" role="list">
+            <li>
+              <a
+                class="c-news-list__link c-news-list__link--article"
+                href="/news/semicon-japan-2026/"
+              >
+                <time class="c-news-list__date" datetime="2026-11-10">2026.11.10</time>
+                <span class="c-tag c-news-list__tag">展示会・学会</span>
+                <span class="c-news-list__title"
+                  >「SEMICON Japan 2026」（東京）に出展いたします。</span
+                >
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+            <li>
+              <a class="c-news-list__link c-news-list__link--pdf" href="#">
+                <time class="c-news-list__date" datetime="2026-10-19">2026.10.19</time>
+                <span class="c-tag c-news-list__tag">展示会・学会</span>
+                <span class="c-news-list__title"
+                  >「東北大学 電気・情報技術連携フォーラム」に出展いたします。</span
+                >
+                <span class="c-news-list__type"
+                  ><span class="c-news-list__badge" lang="en">PDF</span
+                  ><span class="c-news-list__note">（XXX KB）</span></span
+                >
+              </a>
+            </li>
+            <li>
+              <a class="c-news-list__link c-news-list__link--article" href="/news/cdp-2026/">
+                <time class="c-news-list__date" datetime="2026-03-16">2026.03.16</time>
+                <span class="c-tag c-news-list__tag">サステナビリティ</span>
+                <span class="c-news-list__title"
+                  >CDP「気候変動調査（SME版）」にて最高評価を獲得しました</span
+                >
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+            <li>
+              <a class="c-news-list__link c-news-list__link--article" href="/news/eruboshi/">
+                <time class="c-news-list__date" datetime="2026-03-16">2026.03.16</time>
+                <span class="c-tag c-news-list__tag">サステナビリティ</span>
+                <span class="c-news-list__title"
+                  >女性活躍推進法に基づく「えるぼし」認定を取得いたしました</span
+                >
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="c-news-list__link c-news-list__link--external"
+                href="#"
+                target="_blank"
+                rel="noopener"
+              >
+                <time class="c-news-list__date" datetime="2026-01-06">2026.01.06</time>
+                <span class="c-tag c-news-list__tag">採用</span>
+                <span class="c-news-list__title"
+                  >「やまがたキャリアフェス2027」への参加について</span
+                >
+                <span class="c-news-list__type"
+                  ><span class="c-news-list__note"
+                    >外部サイト<span class="u-visually-hidden"
+                      >（別ウィンドウで開きます）</span
+                    ></span
+                  ></span
+                >
+              </a>
+            </li>
+            <li>
+              <a class="c-news-list__link c-news-list__link--article" href="/news/jtss-award-2025/">
+                <time class="c-news-list__date" datetime="2025-07-01">2025.07.01</time>
+                <span class="c-tag c-news-list__tag">研究・開発</span>
+                <span class="c-news-list__title">「日本溶射学会2025年度論文賞」を受賞しました</span>
+                <span class="c-news-list__type"></span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="c-news-list__link c-news-list__link--external"
+                href="#"
+                target="_blank"
+                rel="noopener"
+              >
+                <time class="c-news-list__date" datetime="2025-06-09">2025.06.09</time>
+                <span class="c-tag c-news-list__tag">メディア掲載</span>
+                <span class="c-news-list__title">日刊工業新聞に記事が掲載されました</span>
+                <span class="c-news-list__type"
+                  ><span class="c-news-list__note"
+                    >外部サイト<span class="u-visually-hidden"
+                      >（別ウィンドウで開きます）</span
+                    ></span
+                  ></span
+                >
+              </a>
+            </li>
+            <li>
+              <a class="c-news-list__link c-news-list__link--pdf" href="#">
+                <time class="c-news-list__date" datetime="2025-04-28">2025.04.28</time>
+                <span class="c-tag c-news-list__tag">お知らせ</span>
+                <span class="c-news-list__title">夏季休業期間のお知らせ</span>
+                <span class="c-news-list__type"
+                  ><span class="c-news-list__badge" lang="en">PDF</span
+                  ><span class="c-news-list__note">（XXX KB）</span></span
+                >
+              </a>
+            </li>
+          </ul>
+
+          <!-- リンクの種類の凡例 -->
+          <ul class="p-news__legend" role="list">
+            <li class="p-news__legend-item">記事ページ</li>
+            <li class="p-news__legend-item p-news__legend-item--pdf">PDFファイル</li>
+            <li class="p-news__legend-item p-news__legend-item--external">
+              外部サイト（別ウィンドウ）
+            </li>
+          </ul>
+
+          <!-- ページ送り（2 ページ目以降は WordPress で出力） -->
+          <nav aria-label="ページ送り">
+            <ul class="p-news-pager" role="list">
+              <li><a class="p-news-pager__link" href="/news/" aria-current="page">1</a></li>
+              <li><a class="p-news-pager__link" href="/news/page/2/">2</a></li>
+              <li><a class="p-news-pager__link" href="/news/page/3/">3</a></li>
+              <li>
+                <a class="p-news-pager__link" href="/news/page/2/" aria-label="次のページ">›</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">ニュース</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

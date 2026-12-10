@@ -1,0 +1,67 @@
+// =============================================================
+// c-map-accordion：「Googleマップを見る ＋」を押すと地図が開く帯
+// 使う場所：国内・海外拠点の各拠点カード
+// Figma：Frame 215（PC 756:13731 / SP 756:13090）。開いた状態のデザインは無いため、地図の高さは仮
+// 開閉は js/modules/accordion.js、地図の読み込みは js/modules/map-embed.js
+// =============================================================
+@use '../../foundation' as *;
+
+.c-map-accordion {
+  &__toggle {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: rem(15) rem(20);
+    font-size: fluid(12, 14);
+    line-height: 1.5;
+    cursor: pointer;
+    background-color: $color-overlay-white-half;
+    border: 0;
+    transition: background-color $duration-base;
+
+    @include hover {
+      background-color: $color-white;
+    }
+
+    // ＋（開いているときは縦線を消して －）。線 2 本を背景のグラデーションで描く
+    &::after {
+      flex-shrink: 0;
+      width: rem(11);
+      height: rem(11);
+      content: '';
+      background:
+        linear-gradient($color-black, $color-black) center / 100% 1px no-repeat,
+        linear-gradient($color-black, $color-black) center / 1px 100% no-repeat;
+
+      @include mq('lg') {
+        width: rem(13);
+        height: rem(13);
+      }
+    }
+
+    &[aria-expanded='true']::after {
+      background: linear-gradient($color-black, $color-black) center / 100% 1px no-repeat;
+    }
+  }
+
+  &__panel {
+    display: none;
+  }
+
+  &.is-open &__panel {
+    display: block;
+  }
+
+  &__frame {
+    display: block;
+    width: 100%;
+    height: rem(300);
+    border: 0;
+
+    @include mq('lg') {
+      height: rem(400);
+    }
+  }
+}

@@ -1,0 +1,74 @@
+// =============================================================
+// c-anchor-nav：ページ内リンク（同じページのセクションへ移動）
+// 使う場所：国内・海外拠点の「本社・国内営業所／生産拠点／海外拠点」
+// Figma：anchor link（PC 756:13557 / SP 756:12918）
+// SP は画面幅いっぱい・角丸なし、PC はコンテンツ幅で両端を丸くする
+// 項目の間の 2px の隙間から背景が見えるため、影は box-shadow ではなく filter: drop-shadow で全体に付ける
+// =============================================================
+@use '../../foundation' as *;
+
+.c-anchor-nav {
+  filter: drop-shadow($shadow-anchor-nav);
+
+  @include mq('lg') {
+    // l-container と同じ幅（左右 40px の余白、最大 1200px）
+    width: min(100% - #{rem(80)}, #{$content-width});
+    margin-inline: auto;
+  }
+
+  &__list {
+    display: flex;
+    gap: rem(2);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background-color: $color-white;
+
+    @include mq('lg') {
+      &:first-child {
+        border-radius: rem(40) 0 0 rem(40);
+      }
+
+      &:last-child {
+        border-radius: 0 rem(40) rem(40) 0;
+      }
+    }
+  }
+
+  &__link {
+    display: flex;
+    flex: 1;
+    gap: rem(6);
+    align-items: center;
+    justify-content: center;
+    padding: rem(10) rem(4);
+    font-size: fluid(14, 16);
+    font-weight: $font-weight-medium;
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+    transition: opacity $duration-base;
+
+    @include mq('lg') {
+      padding-block: rem(20);
+    }
+
+    @include hover {
+      opacity: 0.7;
+    }
+
+    // 下向きの矢印（右向きの矢印アイコンを 90 度回して使う）
+    &::after {
+      @include arrow-circle;
+
+      rotate: 90deg;
+    }
+  }
+}

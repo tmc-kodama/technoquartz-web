@@ -1,0 +1,210 @@
+// =============================================================
+// p-company-locations-*：国内・海外拠点（/company/locations/）固有のスタイル
+// p-company-location：拠点 1 か所分のカード（各セクションの中で繰り返す）
+// Figma：企業情報_拠点情報_pc（756:13380）／_sp（756:12741）
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- 導入（ページ内リンク・リード文・拠点マップ） ----
+// 背景の世界地図は装飾なので CSS の背景にする。地図の大きさは画面幅で変えず、Figma と同じ位置に置く
+.p-company-locations-intro {
+  padding-top: rem(30);
+  background: $color-light-gray url('@/images/company/locations/world-map.webp') no-repeat;
+  background-position: rem(-47) rem(5);
+  background-size: rem(800) auto;
+
+  @include mq('lg') {
+    padding-top: rem(100);
+    background-position: center top;
+    background-size: rem(1600) auto;
+  }
+
+  &__lead {
+    margin: rem(30) 0 0;
+    font-size: fluid(24, 40);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+
+  &__text {
+    margin: rem(30) 0 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      margin-top: rem(40);
+    }
+  }
+
+  &__map {
+    display: block;
+    margin-top: rem(30);
+
+    @include mq('lg') {
+      margin-top: rem(60);
+    }
+  }
+
+  &__map-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// ---- 各セクション（本社・国内営業所／生産拠点／海外拠点） ----
+// 修飾子：--gray（生産拠点の濃いグレーの背景）
+.p-company-locations-section {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  &--gray {
+    background-color: $color-light-gray1;
+  }
+
+  // 拠点カードを縦に並べる枠
+  &__body {
+    display: grid;
+    gap: rem(40);
+    padding: 0;
+    margin: rem(40) 0 0;
+    list-style: none;
+
+    @include mq('lg') {
+      gap: rem(60);
+      margin-top: rem(60);
+    }
+  }
+
+  // 国内営業所の 2 列の並び
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(40);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @include mq('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq('lg') {
+      gap: rem(80);
+    }
+  }
+}
+
+// ---- 拠点 1 か所分 ----
+// SP：拠点名 → 写真 → 住所・TEL・FAX → 詳細を見る → Googleマップ の縦並び
+// 修飾子：--photo（写真あり。PC で左に拠点名・表、右に写真、下に Googleマップの帯）
+.p-company-location {
+  display: grid;
+  gap: rem(20);
+  align-content: start;
+
+  @include mq('lg') {
+    gap: rem(30);
+  }
+
+  &--photo {
+    @include mq('lg') {
+      grid-template-areas:
+        'title photo'
+        'list  photo'
+        'more  photo'
+        'map   map';
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-columns: minmax(0, 1fr) rem(560);
+      column-gap: rem(80);
+    }
+  }
+
+  // 赤い丸＋拠点名。丸は 1 行目の高さの中央に置く（拠点名が 2 行になっても上に揃う）
+  &__title {
+    display: flex;
+    gap: rem(8);
+    margin: 0;
+    font-size: fluid(18, 24);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+
+    @include mq('lg') {
+      gap: rem(10);
+    }
+
+    &::before {
+      flex-shrink: 0;
+      width: rem(8);
+      height: rem(8);
+      margin-top: calc((1lh - #{rem(8)}) / 2);
+      content: '';
+      background-color: $color-red;
+      border-radius: 50%;
+
+      @include mq('lg') {
+        width: rem(10);
+        height: rem(10);
+        margin-top: calc((1lh - #{rem(10)}) / 2);
+      }
+    }
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    &--placeholder {
+      background-color: $color-placeholder;
+    }
+  }
+
+  &__more {
+    place-self: start end;
+  }
+
+  // ---- 写真ありの PC 配置 ----
+  // grid-area は template-areas がある --photo の中だけで指定する（無いカードで指定すると配置が崩れる）
+  &--photo &__title {
+    @include mq('lg') {
+      grid-area: title;
+    }
+  }
+
+  &--photo &__photo {
+    @include mq('lg') {
+      grid-area: photo;
+    }
+  }
+
+  &--photo &__list {
+    @include mq('lg') {
+      grid-area: list;
+    }
+  }
+
+  &--photo &__more {
+    @include mq('lg') {
+      grid-area: more;
+    }
+  }
+
+  // 写真と帯の間は Figma どおり 40px（行の間隔 30px ＋ 10px）
+  &--photo &__map {
+    @include mq('lg') {
+      grid-area: map;
+      margin-top: rem(10);
+    }
+  }
+}

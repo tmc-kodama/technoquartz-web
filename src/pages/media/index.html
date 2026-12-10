@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>メディア掲載情報｜テクノクオーツ株式会社</title>
+    <meta
+      name="description"
+      content="テクノクオーツのメディア掲載情報。テレビ CM などの広告動画や、番組・イベントへの協賛をご紹介します。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body>
+    <!-- メディア掲載情報（Figma: メディア掲載情報_pc 759:11491 / _sp 778:27792） -->
+    <!-- ヘッダーのメニューにこのページの項目が無いため、body に data-category は付けていない -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-page-hero">
+        <img
+          class="c-page-hero__image"
+          src="@/images/media/hero.webp"
+          alt=""
+          width="1600"
+          height="460"
+          fetchpriority="high"
+        />
+        <div class="l-container c-page-hero__container">
+          <h1 class="c-page-hero__title">
+            <span class="c-page-hero__title-en" lang="en">MEDIA</span>
+            <span class="c-page-hero__title-ja">メディア掲載情報</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- 広告動画 -->
+      <!-- 動画・サムネイルは未支給。タイトルや説明もデザインの仮の文言。動画の公開先（YouTube など）が決まったら href を差し替え、別ウィンドウで開くなら target="_blank" rel="noopener" を付ける -->
+      <section class="p-media-section" aria-labelledby="commercial-title">
+        <div class="l-container p-media-section__inner">
+          <h2 class="c-heading" id="commercial-title">
+            <span class="c-heading__en" lang="en">COMMERCIAL</span>広告動画
+          </h2>
+          <ul class="p-media-videos" role="list">
+            <li>
+              <article class="p-media-video">
+                <a class="p-media-video__thumb" href="#">
+                  <span class="u-visually-hidden">「動画タイトルが入ります」を再生する</span>
+                </a>
+                <div class="p-media-video__body">
+                  <p class="p-media-video__meta">
+                    <span class="c-tag" lang="en">TVCM</span>
+                    <span class="p-media-video__date">XXXX年X月 放映</span>
+                  </p>
+                  <h3 class="p-media-video__title">動画タイトルが入ります</h3>
+                  <p class="p-media-video__text">
+                    説明テキストが入ります。放映した番組や媒体、動画の内容などを記載します。
+                  </p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="p-media-video">
+                <a class="p-media-video__thumb" href="#">
+                  <span class="u-visually-hidden">「動画タイトルが入ります」を再生する</span>
+                </a>
+                <div class="p-media-video__body">
+                  <p class="p-media-video__meta">
+                    <span class="c-tag" lang="en">TVCM</span>
+                    <span class="p-media-video__date">XXXX年X月 放映</span>
+                  </p>
+                  <h3 class="p-media-video__title">動画タイトルが入ります</h3>
+                  <p class="p-media-video__text">
+                    説明テキストが入ります。放映した番組や媒体、動画の内容などを記載します。
+                  </p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 協賛 -->
+      <section class="p-media-section p-media-section--sponsor" aria-labelledby="sponsor-title">
+        <div class="l-container p-media-section__inner">
+          <h2 class="c-heading" id="sponsor-title">
+            <span class="c-heading__en" lang="en">SPONSORSHIP</span>協賛
+          </h2>
+          <article class="p-media-sponsor">
+            <!-- 写真が未支給のためグレーの枠を置いている。支給後に <img> に差し替える -->
+            <div class="p-media-sponsor__placeholder"></div>
+            <div class="p-media-sponsor__body">
+              <p class="p-media-sponsor__meta">
+                <span class="c-tag">協賛</span>
+                <span class="p-media-sponsor__date">XXXX年〜</span>
+              </p>
+              <h3 class="p-media-sponsor__title">協賛番組・イベント名が入ります</h3>
+              <p class="p-media-sponsor__text">
+                説明テキストが入ります。協賛の内容や期間、番組・イベントの概要などを記載します。
+              </p>
+              <!-- 山形テレビのサイトの URL は未確認のため仮。URL が決まったら target="_blank" rel="noopener" と、読み上げ用の「（別ウィンドウで開きます）」を付ける -->
+              <a class="p-media-sponsor__link" href="#">山形テレビ（YTS）のサイトへ</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">メディア掲載情報</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

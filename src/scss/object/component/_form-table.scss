@@ -3,7 +3,8 @@
 // 使う場所：お問い合わせの入力（div＋label）・確認（dl＋dt＋dd、--confirm）
 // Figma：お問い合わせ_pc 759:11670 / _sp 778:27933
 // SP は項目名を入力欄の上に置き、PC（lg 以上）で左右に並べる
-// 修飾子：__row--top（テキストエリアなど高さのある行で、項目名を上揃えにする）
+// 修飾子：__row--top と __head--top（テキストエリアなど高さのある行で、項目名を上揃えにする）、
+//         --confirm（確認画面。値が複数行になるので項目名を上揃えにする）
 // =============================================================
 @use '../../foundation' as *;
 
@@ -29,8 +30,12 @@
     align-items: start;
   }
 
-  // 入力欄の上下の余白に合わせ、上揃えの行でも項目名が欄の 1 行目と並ぶようにする
-  &__row--top &__head {
+  &--confirm > &__row {
+    align-items: start;
+  }
+
+  // 上揃えの行の項目名。入力欄の内側の余白に合わせ、欄の 1 行目と並ぶようにする
+  &__head--top {
     @include mq('lg') {
       padding-top: rem(16);
     }
@@ -54,11 +59,5 @@
     font-size: fluid(15, 16);
     line-height: 1.9;
     overflow-wrap: anywhere;
-  }
-
-  &--confirm &__row {
-    @include mq('lg') {
-      align-items: start;
-    }
   }
 }

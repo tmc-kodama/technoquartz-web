@@ -90,10 +90,13 @@
     @include mq('md') {
       flex-direction: row;
       gap: rem(20);
+    }
+  }
 
-      .c-form-button {
-        max-width: rem(300);
-      }
+  // 確認画面の 2 つのボタン。PC で横に並べるため少し細くする
+  &__pair-button {
+    @include mq('md') {
+      max-width: rem(300);
     }
   }
 
@@ -138,7 +141,7 @@
     color: $color-text-gray;
   }
 
-  &__complete &__actions {
+  &__actions--complete {
     width: 100%;
     margin-top: rem(10);
   }

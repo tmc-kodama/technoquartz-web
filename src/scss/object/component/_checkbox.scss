@@ -19,16 +19,16 @@
     appearance: none;
     cursor: pointer;
     background-color: $color-white;
-    border: 1.5px solid $color-black;
+    border: rem(1.5) solid $color-black;
     border-radius: rem(3);
 
     &:checked {
       background: $color-black url('@/images/icons/check.svg') no-repeat center / rem(12) auto;
     }
 
-    &:focus-visible {
-      outline: 2px solid $color-black;
-      outline-offset: 2px;
+    // ハイコントラストモードでは背景（チェックの印）が消えるため、ブラウザ標準の見た目に戻す
+    @media (forced-colors: active) {
+      appearance: auto;
     }
   }
 

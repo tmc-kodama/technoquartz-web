@@ -31,7 +31,7 @@
 /// 英字見出しのグラデーション文字（Figma: gradation_dark）
 @mixin text-gradient-dark {
   color: transparent;
-  background-image: linear-gradient(to bottom, v.$color-black, #5c5c5c);
+  background-image: linear-gradient(to bottom, v.$color-black, v.$color-gradient-end);
   background-clip: text;
 }
 

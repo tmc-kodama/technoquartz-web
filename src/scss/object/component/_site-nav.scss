@@ -127,8 +127,7 @@
         gap: rem(28);
       }
 
-      &__item,
-      &__column:first-child &__item:first-child {
+      &__item {
         padding: 0;
         border: 0;
       }

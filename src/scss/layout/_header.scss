@@ -25,6 +25,7 @@
 
   &__inner {
     display: flex;
+    gap: rem(20);
     align-items: center;
     justify-content: space-between;
     height: $header-height-sp;
@@ -40,8 +41,9 @@
     flex-shrink: 0;
     width: rem(140);
 
+    // 1280px 付近ではメニューが入りきらないため、画面幅に合わせて縮める
     @include mq('xl') {
-      width: rem(240);
+      width: fluid(160, 240, 1280, 1600);
     }
 
     img {
@@ -57,15 +59,24 @@
       display: flex;
       gap: fluid(20, 40, 1280, 1600);
       align-items: center;
+      align-self: stretch;
     }
   }
 
   &__menu {
     display: flex;
     gap: fluid(20, 40, 1280, 1600);
+    align-self: stretch;
     padding: 0;
     margin: 0;
     list-style: none;
+  }
+
+  // 項目をヘッダーの高さいっぱいに広げ、マウスを項目からメガメニューへ動かす途中で
+  // 項目の外に出ない（メニューが閉じない）ようにする
+  &__menu-item {
+    display: flex;
+    align-items: center;
   }
 
   // メニュー項目。現在のカテゴリー・メガメニューを開いている項目は赤い下線
@@ -77,6 +88,7 @@
     padding: rem(9) 0;
     font-size: rem(16);
     line-height: 1.2;
+    white-space: nowrap;
     text-decoration: none;
     background: none;
     border: 0;

@@ -10,7 +10,7 @@
   inset: 100% 0 auto;
   background-color: $color-light-gray;
   border-top: 1px solid $color-line-gray;
-  box-shadow: 0 rem(10) rem(20) rgb(0 0 0 / 5%);
+  box-shadow: $shadow-panel;
 
   // ヘッダー（position: sticky）を基準に全幅で出す。親の li には position を付けないこと
   &__inner {

@@ -27,6 +27,7 @@
 | `c-anchor-nav`        | ページ内リンク（セクションへ移動）             | なし                               | `src/scss/object/component/_anchor-nav.scss`    |
 | `c-map-accordion`     | 「Googleマップを見る」で地図を開閉する帯       | なし                               | `src/scss/object/component/_map-accordion.scss` |
 | `c-dot-heading`       | 赤い丸の付いた小見出し（拠点名・アクセスなど） | `--en`                             | `src/scss/object/component/_dot-heading.scss`   |
+| `c-more-button`       | 「VIEW MORE」の角丸ボタン（英字）              | `--light`                          | `src/scss/object/component/_more-button.scss`   |
 | `u-br-pc` / `u-br-sp` | PC だけ／SP だけ改行                           | なし                               | `src/scss/object/utility/_br.scss`              |
 | `u-skip-link`         | 「本文へ移動」リンク                           | なし                               | `src/scss/object/utility/_skip-link.scss`       |
 

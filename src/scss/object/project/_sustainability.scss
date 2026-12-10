@@ -1,0 +1,461 @@
+// =============================================================
+// p-sustainability-*：サステナビリティトップ（/sustainability/）固有のスタイル
+// p-approach-card：「方針とESGの取り組み」のカード 1 枚分
+// p-approach-panel：カードの＋で開く、下層ページへのリンク一覧
+// Figma：サステナビリティトップ_pc（756:15982）／_sp（756:16109）
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- 導入文と写真 3 枚 ----
+// 右側の光の曲線（装飾）は CSS の背景。SP：文章 → 写真、PC：左に文章、右に写真
+.p-sustainability-intro {
+  position: relative;
+  padding-block: rem(80);
+  overflow: hidden;
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  &::before {
+    position: absolute;
+    top: rem(220);
+    left: 30%;
+    width: rem(500);
+    aspect-ratio: 755 / 1100;
+    content: '';
+    background: url('@/images/sustainability/intro-swirl.webp') no-repeat center / contain;
+    opacity: 0.6;
+
+    @include mq('lg') {
+      top: rem(-297);
+      left: calc(50% - #{rem(38)});
+      width: rem(755);
+    }
+  }
+
+  &__inner {
+    position: relative;
+    display: grid;
+    gap: rem(50);
+
+    @include mq('lg') {
+      grid-template-columns: minmax(0, 1fr) rem(470);
+      gap: rem(100);
+      align-items: center;
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: fluid(18, 24);
+    font-weight: $font-weight-medium;
+    line-height: 2.5;
+  }
+
+  // 3 枚の写真を重ねて置く枠。位置は Figma（470×510 の枠）での配置を割合にしたもの
+  &__photos {
+    position: relative;
+    width: min(100%, #{rem(300)});
+    aspect-ratio: 470 / 510;
+    margin-inline: auto;
+
+    @include mq('lg') {
+      width: 100%;
+    }
+  }
+
+  &__photo {
+    position: absolute;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+
+    &--water {
+      top: 0;
+      left: 0;
+      width: 59.57%;
+    }
+
+    &--worker {
+      top: 23.53%;
+      left: 48.94%;
+      width: 51.06%;
+    }
+
+    &--child {
+      top: 64.71%;
+      left: 29.79%;
+      width: 38.3%;
+    }
+  }
+}
+
+// ---- トップメッセージ ----
+// 背景は写真をぼかして薄く重ねる（装飾）
+// SP：見出し → 写真 → 文章 → ボタン（中央）、PC：左に写真、右に見出し・文章・ボタン（上下中央）
+.p-sustainability-message {
+  position: relative;
+  padding-block: rem(80);
+  overflow: hidden;
+  color: $color-white;
+  background-color: $color-dark-gray;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  &::before {
+    position: absolute;
+    inset: rem(-20);
+    content: '';
+    background: url('@/images/sustainability/message-bg.webp') no-repeat center / cover;
+    opacity: 0.2;
+    filter: blur(5px);
+  }
+
+  &__inner {
+    position: relative;
+    display: grid;
+    gap: rem(30);
+
+    @include mq('lg') {
+      grid-template-areas:
+        'photo .'
+        'photo title'
+        'photo text'
+        'photo button'
+        'photo .';
+      grid-template-rows: 1fr auto auto auto 1fr;
+      grid-template-columns: rem(560) minmax(0, 1fr);
+      gap: rem(40) rem(80);
+    }
+  }
+
+  &__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+
+    @include mq('lg') {
+      grid-area: photo;
+    }
+  }
+
+  &__title {
+    @include mq('lg') {
+      grid-area: title;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      grid-area: text;
+    }
+  }
+
+  &__button {
+    justify-self: center;
+
+    @include mq('lg') {
+      grid-area: button;
+      justify-self: start;
+    }
+  }
+}
+
+// ---- 方針とESGの取り組み ----
+// SP：カードとパネルを縦に並べる（パネルは対応するカードの直後）
+// PC：カードを横 4 列（1 行目）に並べ、パネルはその下に全幅で出す
+.p-sustainability-approach {
+  padding-block: rem(80);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  &__lead {
+    margin: rem(30) 0 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      margin-top: rem(40);
+      text-align: center;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: rem(20);
+    margin-top: rem(30);
+
+    @include mq('lg') {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: rem(40);
+      margin-top: rem(60);
+    }
+  }
+}
+
+.p-approach-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $color-white;
+
+  @include mq('lg') {
+    grid-row: 1;
+  }
+
+  // 写真の上に薄い黒を重ね、英字のラベルを中央に置く
+  &__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 270 / 174;
+    overflow: hidden;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background-color: $color-overlay-black-faint;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: rem(5);
+    align-items: center;
+    font-family: $font-family-en;
+    font-size: rem(36);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: $color-white;
+    letter-spacing: -0.02em;
+  }
+
+  // E・S・G の頭文字の下に英単語を小さく置く（頭文字は 36px、英単語は 20px）
+  &__label:has(&__label-initial) {
+    font-size: rem(20);
+  }
+
+  &__label-initial {
+    font-size: rem(36);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: rem(10);
+    padding: rem(20);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(16, 20);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 1.7;
+  }
+
+  &__link,
+  &__toggle {
+    align-self: flex-end;
+    margin-top: auto;
+  }
+
+  // ＋（開いているときは －）。線 2 本を背景のグラデーションで描く
+  &__toggle {
+    flex-shrink: 0;
+    width: rem(33);
+    height: rem(33);
+    padding: 0;
+    cursor: pointer;
+    background:
+      linear-gradient($color-black, $color-black) center / rem(13) 1px no-repeat,
+      linear-gradient($color-black, $color-black) center / 1px rem(13) no-repeat,
+      $color-light-gray;
+    border: 0;
+
+    &[aria-expanded='true'] {
+      background:
+        linear-gradient($color-black, $color-black) center / rem(13) 1px no-repeat,
+        $color-light-gray;
+    }
+  }
+}
+
+// パネル上の三角（50×30）は、開いたカードの真下に来るよう位置を変える
+// 修飾子：--col1 / --col3 / --col4（PC で何列目のカードのパネルか）
+.p-approach-panel {
+  position: relative;
+  padding: rem(30) rem(20);
+  margin-top: rem(20);
+  background-color: $color-white;
+  border: rem(10) solid $color-light-gray;
+
+  @include mq('lg') {
+    grid-column: 1 / -1;
+    padding: rem(60);
+    margin-top: 0;
+  }
+
+  // パネルは JS が hidden を付けて閉じる。display を指定しているため hidden を明示的に効かせる
+  &[hidden] {
+    display: none;
+  }
+
+  &::before {
+    position: absolute;
+    top: rem(-40);
+    left: calc(50% - #{rem(25)});
+    width: rem(50);
+    height: rem(30);
+    content: '';
+    background-color: $color-light-gray;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  // PC：三角の中心を、開いたカードの中心に合わせる。
+  // カード 1 枚の幅 =（パネルの外側の幅 − 列の間 40px × 3）÷ 4。パネルの外側の幅 = 100%（枠線の内側）＋ 枠線 10px × 2
+  // 三角の左端 = カードの中心 − 枠線 10px − 三角の半分 25px
+  @include mq('lg') {
+    @each $col in (1, 3, 4) {
+      $card-center: calc((100% - #{rem(100)}) / 4 * ($col - 0.5) + #{rem(40)} * ($col - 1));
+
+      &--col#{$col}::before {
+        left: calc($card-center - #{rem(35)});
+      }
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fluid(20, 30);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__groups {
+    display: grid;
+    gap: rem(30);
+    margin-top: rem(20);
+
+    @include mq('lg') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: rem(60);
+      margin-top: rem(40);
+    }
+  }
+
+  &__group {
+    display: grid;
+    gap: rem(20);
+    align-content: start;
+  }
+
+  &__links {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: 1px solid $color-line-gray;
+  }
+
+  &__link-item {
+    padding-block: rem(20);
+    border-bottom: 1px solid $color-line-gray;
+  }
+
+  &__note {
+    margin: 0;
+    font-size: rem(14);
+    line-height: 1.5;
+  }
+}
+
+// ---- SDGs ----
+// SP：見出し → 写真 → 文章 → ボタン（中央）、PC：左に見出し・文章・ボタン、右に写真
+.p-sustainability-sdgs {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  &__inner {
+    display: grid;
+    gap: rem(30);
+
+    @include mq('lg') {
+      grid-template-areas:
+        'title photo'
+        'text photo'
+        'button photo';
+      grid-template-rows: auto auto 1fr;
+      grid-template-columns: minmax(0, 1fr) rem(560);
+      gap: rem(40) rem(80);
+    }
+  }
+
+  &__title {
+    @include mq('lg') {
+      grid-area: title;
+    }
+  }
+
+  &__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 360;
+    object-fit: cover;
+
+    @include mq('lg') {
+      grid-area: photo;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      grid-area: text;
+    }
+  }
+
+  &__button {
+    justify-self: center;
+
+    @include mq('lg') {
+      grid-area: button;
+      place-self: start start;
+    }
+  }
+}

@@ -68,6 +68,7 @@
 // ニュースなど
 @use 'object/project/news';
 @use 'object/project/news-detail';
+@use 'object/project/privacy';
 
 // Utility
 @use 'object/utility/visually-hidden';

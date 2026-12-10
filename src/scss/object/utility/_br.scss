@@ -1,0 +1,21 @@
+// =============================================================
+// u-br-pc / u-br-sp：画面幅によって改行位置を変える
+// 使う場所：<br class="u-br-pc" /> のように改行タグに付ける
+//   u-br-pc：1024px 以上でだけ改行
+//   u-br-sp：1024px 未満でだけ改行
+// =============================================================
+@use '../../foundation' as *;
+
+.u-br-pc {
+  display: none !important;
+
+  @include mq('lg') {
+    display: inline !important;
+  }
+}
+
+.u-br-sp {
+  @include mq('lg') {
+    display: none !important;
+  }
+}

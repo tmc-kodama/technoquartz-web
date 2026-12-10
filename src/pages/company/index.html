@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>企業情報｜株式会社テクノクオーツ</title>
+    <meta
+      name="description"
+      content="テクノクオーツの企業情報。社長メッセージ、経営理念、会社概要・役員紹介・沿革・国内外の拠点をご紹介します。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body data-category="company">
+    <!-- 企業情報トップ（Figma: 企業情報トップ_pc 756:12040 / _sp 756:12124） -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-page-hero">
+        <img
+          class="c-page-hero__image"
+          src="@/images/company/hero.webp"
+          alt=""
+          width="2400"
+          height="690"
+          fetchpriority="high"
+        />
+        <div class="l-container c-page-hero__container">
+          <h1 class="c-page-hero__title">
+            <span class="c-page-hero__title-en" lang="en">COMPANY</span>
+            <span class="c-page-hero__title-ja">企業情報</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- メッセージ -->
+      <section class="p-company-message" aria-labelledby="message-title">
+        <div class="l-container p-company-message__inner">
+          <h2 class="c-section-title p-company-message__title" id="message-title">
+            <span class="c-section-title__en" lang="en">MESSAGE</span>
+            <span class="c-section-title__ja">メッセージ</span>
+          </h2>
+          <p class="p-company-message__lead">
+            高純度の石英ガラスと<br />結晶シリコンで、<br />半導体の進化を支えていく。
+          </p>
+          <div class="p-company-message__body">
+            <p class="p-company-message__paragraph">
+              1976年の創立以来、テクノクオーツは半導体製造装置向けの高純度石英ガラスと結晶シリコンパーツを主力に、技術力・現場力の向上やアフターサービスの拡充に取り組んできました。日本と中国の生産拠点から高品質な製品を安定して供給する体制は、国内外のお客様から評価をいただいています。
+            </p>
+            <p class="p-company-message__paragraph">
+              AIやIoTの広がりを背景に、半導体の微細化・高集積化はさらに進んでいきます。私たちは変化に対応するものづくりにとどまらず、業界に技術革新をもたらす独自性の高い技術開発に挑み続けます。
+            </p>
+          </div>
+          <figure class="p-company-message__photo">
+            <img
+              class="p-company-message__photo-image"
+              src="@/images/company/president.webp"
+              alt="取締役社長 園田 育伸"
+              width="952"
+              height="1224"
+              loading="lazy"
+            />
+          </figure>
+          <p class="p-company-message__sign">
+            <img
+              class="p-company-message__signature"
+              src="@/images/company/signature.webp"
+              alt=""
+              width="200"
+              height="56"
+              loading="lazy"
+            />
+            取締役社長　園田 育伸
+          </p>
+        </div>
+      </section>
+
+      <!-- 経営理念 -->
+      <section class="p-company-philosophy" aria-labelledby="philosophy-title">
+        <div class="l-container p-company-philosophy__inner">
+          <h2
+            class="c-section-title c-section-title--center c-section-title--light"
+            id="philosophy-title"
+          >
+            <span class="c-section-title__en" lang="en">PHILOSOPHY</span>
+            <span class="c-section-title__ja">経営理念</span>
+          </h2>
+          <p class="p-company-philosophy__slogan">
+            <span class="p-company-philosophy__slogan-label"
+              >ジーエルテクノグループ 永久スローガン</span
+            >
+            <span class="p-company-philosophy__slogan-text">「道は一つ、共に進もう」</span>
+          </p>
+          <!-- 改行位置：PC は 3 行、SP は文節ごと（u-br-pc は PC だけ改行） -->
+          <p class="p-company-philosophy__text">
+            <span class="p-company-philosophy__phrase">ジーエルテクノグループの社員は、</span
+            ><span class="p-company-philosophy__phrase">創立の根本精神と経営理念をもとに、</span
+            ><span class="p-company-philosophy__phrase">社会性のある企業への成長を目指します。</span
+            ><br class="u-br-pc" /><span class="p-company-philosophy__phrase"
+              >社会における存在価値を高め、</span
+            ><span class="p-company-philosophy__phrase"
+              >社員の幸福を実現しながら企業を維持・発展させ、</span
+            ><br class="u-br-pc" /><span class="p-company-philosophy__phrase"
+              >そこで得た技術や利益を</span
+            ><span class="p-company-philosophy__phrase">株主・社員・社会に公正に</span
+            ><span class="p-company-philosophy__phrase">還元することを基本理念としています。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 企業情報（下層ページへのリンク） -->
+      <section class="p-company-links" aria-labelledby="company-links-title">
+        <div class="l-container p-company-links__inner">
+          <h2 class="c-section-title c-section-title--center-pc" id="company-links-title">
+            <span class="c-section-title__en" lang="en"
+              >COMPANY <br class="u-br-sp" />INFORMATION</span
+            >
+            <span class="c-section-title__ja">企業情報</span>
+          </h2>
+          <ul class="p-company-links__list" role="list">
+            <li>
+              <a class="c-link-card" href="/company/outline/">
+                <span class="c-link-card__media"
+                  ><img
+                    class="c-link-card__image"
+                    src="@/images/company/card-outline.webp"
+                    alt=""
+                    width="1160"
+                    height="652"
+                    loading="lazy"
+                /></span>
+                <span class="c-link-card__label">会社概要</span>
+              </a>
+            </li>
+            <li>
+              <a class="c-link-card" href="/company/officers/">
+                <span class="c-link-card__media"
+                  ><img
+                    class="c-link-card__image"
+                    src="@/images/company/card-officers.webp"
+                    alt=""
+                    width="1160"
+                    height="652"
+                    loading="lazy"
+                /></span>
+                <span class="c-link-card__label">役員紹介</span>
+              </a>
+            </li>
+            <li>
+              <a class="c-link-card" href="/company/history/">
+                <span class="c-link-card__media"
+                  ><img
+                    class="c-link-card__image"
+                    src="@/images/company/card-history.webp"
+                    alt=""
+                    width="1160"
+                    height="652"
+                    loading="lazy"
+                /></span>
+                <span class="c-link-card__label">テクノクオーツの歩み</span>
+              </a>
+            </li>
+            <li>
+              <a class="c-link-card" href="/company/locations/">
+                <span class="c-link-card__media"
+                  ><img
+                    class="c-link-card__image"
+                    src="@/images/company/card-locations.webp"
+                    alt=""
+                    width="1160"
+                    height="652"
+                    loading="lazy"
+                /></span>
+                <span class="c-link-card__label">国内・海外拠点</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">企業情報</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

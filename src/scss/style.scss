@@ -22,9 +22,14 @@
 @use 'object/component/menu-card';
 @use 'object/component/site-nav';
 @use 'object/component/breadcrumb';
+@use 'object/component/page-hero';
+@use 'object/component/section-title';
+@use 'object/component/link-card';
 
 // Project
+@use 'object/project/company';
 
 // Utility
 @use 'object/utility/visually-hidden';
 @use 'object/utility/skip-link';
+@use 'object/utility/br';

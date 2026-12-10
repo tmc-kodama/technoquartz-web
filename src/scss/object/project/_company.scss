@@ -1,0 +1,222 @@
+// =============================================================
+// p-company-*：企業情報トップ（/company/）固有のスタイル
+// Figma：企業情報トップ_pc（756:12040）／企業情報トップ_sp（756:12124）
+// =============================================================
+@use '../../foundation' as *;
+
+// ---- メッセージ ----
+// SP：見出し → リード → 本文 → 写真 → 署名 の縦並び
+// PC：左に文章（見出し〜署名）、右に写真
+.p-company-message {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  // grid-area は PC のときだけ指定する（SP で指定すると全要素が同じマスに重なるため）
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: rem(30);
+
+    @include mq('lg') {
+      grid-template-areas:
+        'title photo'
+        'lead photo'
+        'body photo'
+        'sign photo';
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-columns: minmax(0, 560fr) minmax(0, 560fr);
+      gap: rem(40) fluid(40, 80, 1024, 1600);
+    }
+  }
+
+  &__title {
+    @include mq('lg') {
+      grid-area: title;
+    }
+  }
+
+  &__lead {
+    @include mq('lg') {
+      grid-area: lead;
+    }
+
+    margin: 0;
+    font-size: fluid(24, 40);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+  }
+
+  &__body {
+    display: grid;
+
+    @include mq('lg') {
+      grid-area: body;
+    }
+
+    gap: rem(20);
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+
+  &__paragraph {
+    margin: 0;
+  }
+
+  &__photo {
+    @include mq('lg') {
+      grid-area: photo;
+    }
+
+    align-self: start;
+    margin: 0;
+    background-color: $color-placeholder;
+  }
+
+  &__photo-image {
+    width: 100%;
+    aspect-ratio: 335 / 431;
+    object-fit: cover;
+
+    @include mq('lg') {
+      aspect-ratio: 560 / 720;
+    }
+  }
+
+  &__sign {
+    display: flex;
+    flex-direction: column;
+
+    @include mq('lg') {
+      grid-area: sign;
+    }
+
+    gap: rem(10);
+    align-items: center;
+    margin: rem(-10) 0 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+
+    @include mq('lg') {
+      align-items: flex-end;
+      margin-top: rem(-20);
+    }
+  }
+
+  &__signature {
+    width: rem(180);
+    mix-blend-mode: multiply; // 署名画像の白地を背景になじませる
+
+    @include mq('lg') {
+      width: rem(200);
+    }
+  }
+}
+
+// ---- 経営理念 ----
+.p-company-philosophy {
+  position: relative;
+  padding-block: rem(80);
+  overflow: hidden;
+  color: $color-white;
+  background-color: $color-dark-gray;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  // 背景写真（ぼかして薄く敷く）。装飾なので CSS で指定する
+  &::before {
+    position: absolute;
+    inset: rem(-20);
+    content: '';
+    background: url('@/images/company/philosophy-bg.webp') no-repeat center / cover;
+    opacity: 0.2;
+    filter: blur(rem(5));
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(30);
+    align-items: center;
+    text-align: center;
+
+    @include mq('lg') {
+      gap: rem(60);
+    }
+  }
+
+  &__slogan {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    width: 100%;
+    padding-block: rem(30);
+    margin: 0;
+    background-color: $color-overlay-dark;
+  }
+
+  &__slogan-label {
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+
+  &__slogan-text {
+    font-size: fluid(24, 40);
+    font-weight: $font-weight-medium;
+    line-height: 1.8;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: fluid(14, 16);
+    line-height: 2;
+  }
+
+  // SP は文節ごとに改行、PC は 1 行に続けて u-br-pc の位置で改行
+  &__phrase {
+    display: block;
+
+    @include mq('lg') {
+      display: inline;
+    }
+  }
+}
+
+// ---- 企業情報（下層ページへのリンク） ----
+.p-company-links {
+  padding-block: rem(80);
+  background-color: $color-light-gray1;
+
+  @include mq('lg') {
+    padding-block: rem(150);
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: rem(30);
+
+    @include mq('lg') {
+      gap: rem(60);
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: rem(30);
+
+    @include mq('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq('lg') {
+      gap: rem(40);
+    }
+  }
+}

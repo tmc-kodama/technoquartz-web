@@ -39,6 +39,8 @@
 @use 'object/component/tag';
 @use 'object/component/file-list';
 @use 'object/component/file-card';
+@use 'object/component/pager';
+@use 'object/component/post-body';
 
 // Project
 @use 'object/project/company';
@@ -60,6 +62,9 @@
 @use 'object/project/ir';
 @use 'object/project/ir-announcement';
 @use 'object/project/ir-library';
+
+// ニュースなど
+@use 'object/project/news-detail';
 
 // Utility
 @use 'object/utility/visually-hidden';

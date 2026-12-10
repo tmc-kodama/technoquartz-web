@@ -1,0 +1,82 @@
+// =============================================================
+// c-pager：記事ページ末尾の前後の記事へのリンク＋「一覧へ戻る」ボタン
+// 使う場所：地域貢献の詳細、ニュース詳細
+// Figma：Pager（地域貢献 詳細 PC 759:15174 / ニュース詳細 PC 759:12649）
+// 前後の記事が無いときは、その <a> を置かない（PC は「一覧へ戻る」が中央の列に残る）
+// 修飾子：--list-full-sp（SP で「一覧へ戻る」を横幅いっぱいにする）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-pager {
+  display: grid;
+  gap: rem(20);
+  align-items: center;
+  padding-top: rem(24);
+  border-top: 1px solid $color-line-gray;
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: rem(40);
+    padding-top: rem(40);
+  }
+
+  &__link {
+    display: grid;
+    gap: rem(6);
+    font-size: rem(15);
+    font-weight: $font-weight-medium;
+    line-height: 1.7;
+    text-decoration: none;
+
+    @include hover {
+      text-decoration: underline;
+    }
+
+    &--next {
+      @include mq('lg') {
+        grid-column: 3;
+        text-align: right;
+      }
+    }
+  }
+
+  &__label {
+    font-family: $font-family-en;
+    font-size: rem(14);
+    line-height: 1.5;
+    color: $color-text-gray;
+  }
+
+  &__list {
+    justify-self: start;
+    padding: rem(14) rem(20);
+    font-size: rem(16);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    text-decoration: none;
+    background-color: $color-white;
+    border: 1px solid $color-black;
+    border-radius: rem(30);
+    transition:
+      color $duration-base,
+      background-color $duration-base;
+
+    @include mq('lg') {
+      grid-column: 2;
+      padding-inline: rem(40);
+    }
+
+    @include hover {
+      color: $color-white;
+      background-color: $color-black;
+    }
+  }
+
+  // SP で「一覧へ戻る」を横幅いっぱいにする（ニュース詳細の Figma）
+  &--list-full-sp &__list {
+    @include mq-down('lg') {
+      justify-self: stretch;
+      text-align: center;
+    }
+  }
+}

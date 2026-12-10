@@ -22,8 +22,8 @@
     align-items: center;
 
     @include mq('lg') {
-      grid-template-columns: minmax(0, 1fr) rem(560);
-      gap: rem(80);
+      grid-template-columns: minmax(0, 1fr) minmax(0, rem(560));
+      gap: fluid(40, 80);
     }
   }
 
@@ -165,7 +165,6 @@
 .p-service-sub {
   display: grid;
   gap: rem(30);
-  scroll-margin-top: rem(100);
 
   @include mq('lg') {
     gap: rem(40);
@@ -299,7 +298,7 @@
   }
 
   // 素材などのタグは下端に揃える
-  .c-tag {
+  &__tag {
     margin-top: auto;
   }
 }
@@ -355,7 +354,7 @@
   &__text {
     font-size: rem(15);
     line-height: 1.9;
-    color: $color-line-light;
+    color: $color-text-on-dark;
     text-align: left;
   }
 }

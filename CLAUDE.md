@@ -27,7 +27,8 @@
 
 ```
 src/
-  pages/            静的HTML（画面ごと）
+  pages/            静的HTML（画面ごと。URL と同じ階層で置く：company/index.html など）
+  partials/         共通パーツ（ヘッダー・フッターなど）。ページから <!-- @include ファイル名 --> で読み込む
   scss/
     foundation/     変数・関数・mixin・リセット・ベース
     layout/         l-header, l-footer, l-container など
@@ -51,6 +52,8 @@ docs/               規約・レビュー・セキュリティ・画面一覧・
 - 見出しは h1 を1ページ1つ、階層を飛ばさない
 - 画像は必ず `alt`。装飾画像は `alt=""`
 - `<img>` に `width` `height` を指定し、ファーストビュー以外は `loading="lazy"`
+- 画像・JS のパスは `@/images/...` `@/js/...` と書く（どの階層のページでも同じ書き方で済む）
+- ページの `<body>` に `data-category="company"` のようにカテゴリーを書くと、ヘッダーの該当項目に下線が付く
 - ボタンは `<button>`、遷移は `<a>`。`div` にクリックイベントを付けない
 
 ### CSS（FLOCSS＋BEM）
@@ -59,7 +62,7 @@ docs/               規約・レビュー・セキュリティ・画面一覧・
 - BEM：`.c-card__title--large`。ネストはBlock直下の1段まで
 - JSから触るクラスは `js-` を付け、`js-` にスタイルを書かない
 - 色・余白・文字サイズは `foundation/_variables.scss` の変数のみ使う（直書き禁止）
-- 単位は rem。可変サイズは `clamp()`。ブレイクポイントは 768px／1024px の mixin を使う
+- 単位は rem。可変サイズは `clamp()`（`fluid()` 関数）。ブレイクポイントは 768px／1024px の mixin を使う。1280px（`xl`）はヘッダー・フッターの PC 表示専用
 - `!important` は utility 以外で使わない
 
 ### JS

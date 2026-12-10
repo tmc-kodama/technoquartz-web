@@ -3,25 +3,41 @@
   "rules": {
     "selector-class-pattern": [
       "^(l|c|p|u|is|js)-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
-      { "message": "FLOCSS＋BEMの命名（例：c-card__title--large）にしてください" }
+      {
+        "message": "FLOCSS＋BEMの命名（例：c-card__title--large）にしてください"
+      }
     ],
     "selector-max-id": 0,
     "declaration-no-important": true,
     "max-nesting-depth": [
       2,
-      { "ignore": ["pseudo-classes"], "ignoreAtRules": ["include", "media"] }
+      {
+        "ignore": ["pseudo-classes"],
+        "ignoreAtRules": ["include", "media"]
+      }
     ],
     "at-rule-disallowed-list": ["import"],
-    "scss/load-no-partial-leading-underscore": true
+    "scss/load-no-partial-leading-underscore": true,
+    "declaration-block-no-redundant-longhand-properties": [
+      true,
+      {
+        "ignoreShorthands": ["grid-template", "place-content", "inset"],
+        "message": "短縮プロパティにしてください（grid-template・place-content・inset は読みやすさを優先して個別指定を許可）"
+      }
+    ]
   },
   "overrides": [
     {
       "files": ["src/scss/foundation/**/*.scss"],
-      "rules": { "selector-class-pattern": null }
+      "rules": {
+        "selector-class-pattern": null
+      }
     },
     {
       "files": ["src/scss/object/utility/**/*.scss"],
-      "rules": { "declaration-no-important": null }
+      "rules": {
+        "declaration-no-important": null
+      }
     }
   ]
 }

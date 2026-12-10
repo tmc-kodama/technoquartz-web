@@ -24,8 +24,8 @@ ol {
   margin: 0;
 }
 
-ul[role='list'],
-ol[role='list'] {
+// :where() で詳細度を 0 にし、各部品の padding 指定を邪魔しないようにする
+:where(ul[role='list'], ol[role='list']) {
   padding: 0;
   list-style: none;
 }

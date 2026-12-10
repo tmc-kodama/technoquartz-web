@@ -3,10 +3,18 @@
 // =============================================================
 @use 'sass:map';
 @use 'variables' as v;
+@use 'functions' as f;
 
 /// ブレイクポイント以上で適用する。例：@include mq('md') { ... }
 @mixin mq($key) {
   @media (width >= map.get(v.$breakpoints, $key)) {
+    @content;
+  }
+}
+
+/// ブレイクポイント未満で適用する。SP だけの指定に使う。例：@include mq-down('xl') { ... }
+@mixin mq-down($key) {
+  @media (width < map.get(v.$breakpoints, $key)) {
     @content;
   }
 }
@@ -18,4 +26,20 @@
       @content;
     }
   }
+}
+
+/// 英字見出しのグラデーション文字（Figma: gradation_dark）
+@mixin text-gradient-dark {
+  color: transparent;
+  background-image: linear-gradient(to bottom, v.$color-black, #5c5c5c);
+  background-clip: text;
+}
+
+/// 黒丸に白矢印のアイコン（Figma: Component 2）。::after などで使う
+@mixin arrow-circle($size: 20) {
+  flex-shrink: 0;
+  width: f.rem($size);
+  height: f.rem($size);
+  content: '';
+  background: url('@/images/icons/arrow-circle.svg') no-repeat center / contain;
 }

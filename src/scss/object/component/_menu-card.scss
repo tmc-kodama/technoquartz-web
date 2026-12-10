@@ -1,0 +1,51 @@
+// =============================================================
+// c-menu-card：画像＋ラベルのリンクカード（幅 200px）
+// 使う場所：メガメニュー
+// 修飾子：__image--placeholder（画像未支給のときのグレー枠）
+// =============================================================
+@use '../../foundation' as *;
+
+.c-menu-card {
+  display: flex;
+  flex-direction: column;
+  width: rem(200);
+  overflow: hidden;
+  text-decoration: none;
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: rem(140);
+    object-fit: cover;
+    transition: scale 0.4s;
+
+    &--placeholder {
+      background-color: $color-placeholder;
+    }
+  }
+
+  &__label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    justify-content: space-between;
+    height: rem(50);
+    padding: rem(10);
+    font-size: rem(14);
+    font-weight: $font-weight-medium;
+    line-height: 1.7;
+    background-color: $color-white;
+
+    &::after {
+      @include arrow-circle;
+    }
+  }
+
+  @include hover {
+    .c-menu-card__image {
+      scale: 1.05;
+    }
+  }
+}

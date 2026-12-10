@@ -1,0 +1,49 @@
+// =============================================================
+// c-breadcrumb：ぱんくずリスト
+// 使う場所：TOP 以外の全ページ（フッターの直前）
+// Figma：footer_pc 内「ぱんくず」。SP デザインには無いため 1024px 未満は表示しない
+// =============================================================
+@use '../../foundation' as *;
+
+.c-breadcrumb {
+  display: none;
+  background-color: $color-white;
+
+  @include mq('lg') {
+    display: block;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(10);
+    align-items: center;
+    width: min(100% - #{rem(80)}, $content-width);
+    padding: rem(15) 0;
+    margin-inline: auto;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    font-size: rem(14);
+
+    & + &::before {
+      width: rem(5);
+      height: rem(9);
+      content: '';
+      background: url('@/images/icons/chevron-right.svg') no-repeat center / contain;
+    }
+  }
+
+  &__link {
+    color: $color-text-gray;
+    text-decoration: none;
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+}

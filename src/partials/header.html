@@ -1,0 +1,106 @@
+<!--
+  共通ヘッダー（Figma: header_pc / header_sp / mega menu panel）
+  - 1280px 以上：横並びナビ＋メガメニュー
+  - 1280px 未満：ロゴ＋ハンバーガー。メニューはドロワーで開く
+  - 現在のカテゴリーは <body data-category="company"> のように指定すると下線が付く
+  WordPress 化：header.php に移す。リンク先は home_url() などで出力する。
+-->
+<a class="u-skip-link" href="#main">本文へ移動</a>
+<header class="l-header">
+  <div class="l-header__inner">
+    <a class="l-header__logo" href="/">
+      <img
+        src="@/images/common/logo.png"
+        alt="TECHNO QUARTZ 株式会社テクノクオーツ"
+        width="240"
+        height="32"
+      />
+    </a>
+
+    <nav class="l-header__nav" aria-label="グローバルナビゲーション">
+      <ul class="l-header__menu" role="list">
+        <li class="l-header__menu-item">
+          <a class="l-header__menu-link" href="/about/" data-category-link="about"
+            >テクノクオーツを知る</a
+          >
+        </li>
+        <li class="l-header__menu-item">
+          <a class="l-header__menu-link" href="/business/" data-category-link="business"
+            >事業紹介</a
+          >
+        </li>
+        <li class="l-header__menu-item">
+          <a class="l-header__menu-link" href="/research/" data-category-link="research"
+            >研究・開発</a
+          >
+        </li>
+        <li class="l-header__menu-item js-mega">
+          <button
+            class="l-header__menu-link l-header__menu-link--toggle js-mega-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mega-company"
+            data-category-link="company"
+          >
+            企業情報
+          </button>
+          <!-- @include mega-company.html -->
+        </li>
+        <li class="l-header__menu-item js-mega">
+          <button
+            class="l-header__menu-link l-header__menu-link--toggle js-mega-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mega-sustainability"
+            data-category-link="sustainability"
+          >
+            サステナビリティ
+          </button>
+          <!-- @include mega-sustainability.html -->
+        </li>
+        <li class="l-header__menu-item">
+          <a class="l-header__menu-link" href="/recruit/" data-category-link="recruit">採用情報</a>
+        </li>
+      </ul>
+
+      <a class="l-header__search" href="/search/">
+        <img src="@/images/icons/search.svg" alt="サイト内検索" width="20" height="21" />
+      </a>
+
+      <ul class="l-header__lang" role="list" aria-label="言語切り替え">
+        <li>
+          <a class="l-header__lang-link is-current" href="/" lang="ja" aria-current="true">JP</a>
+        </li>
+        <li><a class="l-header__lang-link" href="/en/" lang="en">EN</a></li>
+      </ul>
+
+      <a class="l-header__contact" href="/contact/">お問い合わせ</a>
+    </nav>
+
+    <button
+      class="l-header__drawer-toggle js-drawer-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="drawer"
+    >
+      <span class="l-header__drawer-icon" aria-hidden="true"></span>
+      <span class="u-visually-hidden">メニュー</span>
+    </button>
+  </div>
+
+  <!-- SP ドロワー（Figma にデザインが無いため、SP フッターのメニューと同じ見た目で作成） -->
+  <div class="l-drawer js-drawer" id="drawer" hidden>
+    <nav class="l-drawer__inner" aria-label="メニュー">
+      <!-- @include site-nav.html -->
+      <div class="l-drawer__actions">
+        <a class="l-drawer__contact" href="/contact/">お問い合わせ</a>
+        <ul class="l-drawer__lang" role="list" aria-label="言語切り替え">
+          <li>
+            <a class="l-drawer__lang-link is-current" href="/" lang="ja" aria-current="true">JP</a>
+          </li>
+          <li><a class="l-drawer__lang-link" href="/en/" lang="en">EN</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>

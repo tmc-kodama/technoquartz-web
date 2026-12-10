@@ -1,0 +1,28 @@
+// =============================================================
+// c-arrow-link：文字＋丸矢印のテキストリンク
+// 使う場所：メガメニューの「企業情報トップ」など
+// Figma：text_link_pc
+// =============================================================
+@use '../../foundation' as *;
+
+.c-arrow-link {
+  display: inline-flex;
+  gap: rem(6);
+  align-items: center;
+  font-size: rem(16);
+  font-weight: $font-weight-medium;
+  line-height: 1.6;
+  text-decoration: none;
+
+  &::after {
+    @include arrow-circle;
+
+    transition: translate $duration-base;
+  }
+
+  @include hover {
+    &::after {
+      translate: rem(3) 0;
+    }
+  }
+}

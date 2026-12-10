@@ -6,26 +6,44 @@
 // 色（Figma: color/*）
 $color-black: #222;
 $color-dark-gray: #464646;
+$color-text-gray: #888; // Figma: color/text-gray（ぱんくずの非現在地）
 $color-line-gray: #ccc;
+$color-light-gray: #f8f8f8; // Figma: color/light-gray2（メガメニュー背景）
+$color-placeholder: #c7c7c7; // 画像未支給の枠
 $color-white: #fff;
+$color-white-line: rgb(255 255 255 / 10%); // 濃色背景上の区切り線
 $color-red: #fb1730;
-$color-navy: #20222a; // Figma: 20222A（フッター等の濃色背景）
+$color-navy: #20222a; // Figma: 20222A
 
 // 文字
-$font-family-base: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', meiryo, sans-serif;
+$font-family-base:
+  'Noto Sans JP Variable', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', meiryo,
+  sans-serif;
+$font-family-en: 'Roboto Condensed', $font-family-base; // 英字見出し（COMPANY など）
 $font-size-root: 16px; // 1rem = 16px
 $line-height-base: 1.5;
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
 
 // ブレイクポイント（min-width で上書きしていくモバイルファースト）
+// xl はヘッダー・フッターの PC 表示専用。項目数が多く 1024px では収まらないため。
 $breakpoints: (
   'md': 768px,
   'lg': 1024px,
+  'xl': 1280px,
 );
 
 // レイアウト
 $design-width-pc: 1600px; // Figma PC フレーム幅
 $design-width-sp: 375px; // Figma SP フレーム幅
-$content-width: 1200px; // コンテンツ最大幅（デザイン確認後に調整）
+$content-width: 1200px; // コンテンツ最大幅（Figma PC: 左右 200px 余白）
+$header-height-sp: 60px;
+$header-height-pc: 100px;
+
+// 動き
+$duration-base: 0.2s;
 
 // z-index（重なり順は一覧で管理する）
 $z-index: (

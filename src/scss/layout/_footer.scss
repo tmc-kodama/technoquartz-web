@@ -1,0 +1,135 @@
+// =============================================================
+// l-footer：共通フッター
+// 使う場所：全ページ（src/partials/footer.html）
+// Figma：footer_pc（760:33144）／footer_sp（762:34863）
+// - 1280px 未満：メニュー → 会社情報 → プライバシーポリシー の縦並び
+// - 1280px 以上：左に会社情報、区切り線、右にメニュー 4 列
+// =============================================================
+@use '../foundation' as *;
+
+.l-footer {
+  color: $color-white;
+  background-color: $color-dark-gray;
+
+  &__inner {
+    display: grid;
+    grid-template-areas:
+      'nav'
+      'info'
+      'legal';
+    row-gap: rem(40);
+    padding-block: rem(20) rem(60);
+
+    @include mq('xl') {
+      grid-template-areas:
+        'info divider nav'
+        'legal divider nav';
+      grid-template-rows: auto 1fr;
+      grid-template-columns: rem(200) 1px rem(860);
+      column-gap: rem(69);
+      align-content: start;
+      justify-content: space-between;
+      max-width: $content-width;
+      padding-block: rem(100);
+      margin-inline: auto;
+
+      // 会社情報とメニューの間の縦線
+      &::before {
+        grid-area: divider;
+        content: '';
+        background-color: $color-white-line;
+      }
+    }
+  }
+
+  &__nav {
+    grid-area: nav;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    grid-area: info;
+    gap: rem(20);
+    align-items: flex-start;
+    padding-inline: rem(20);
+
+    @include mq('xl') {
+      gap: rem(40);
+      padding-inline: 0;
+    }
+  }
+
+  &__logo {
+    width: rem(180);
+
+    @include mq('xl') {
+      width: rem(200);
+    }
+  }
+
+  &__address {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    font-size: rem(12);
+
+    @include mq('xl') {
+      font-size: rem(14);
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__certs {
+    display: flex;
+    gap: rem(10);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @include mq('xl') {
+      gap: rem(20);
+    }
+
+    img {
+      width: rem(60);
+      border-radius: rem(6);
+
+      @include mq('xl') {
+        width: rem(80);
+      }
+    }
+  }
+
+  &__legal {
+    display: flex;
+    flex-direction: column;
+    grid-area: legal;
+    gap: rem(10);
+    align-items: flex-start;
+    padding-inline: rem(20);
+    font-size: rem(12);
+    line-height: 1.6;
+
+    @include mq('xl') {
+      align-self: end;
+      padding-inline: 0;
+      line-height: 1.5;
+    }
+  }
+
+  &__privacy {
+    text-decoration: none;
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__copyright {
+    font-size: inherit;
+  }
+}

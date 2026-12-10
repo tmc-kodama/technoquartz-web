@@ -1,0 +1,21 @@
+// =============================================================
+// u-skip-link：キーボード操作時だけ現れる「本文へ移動」リンク
+// 使う場所：ヘッダーの先頭
+// =============================================================
+@use 'sass:map';
+@use '../../foundation' as *;
+
+.u-skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: map.get($z-index, 'modal');
+  padding: rem(10) rem(20);
+  color: $color-white;
+  background-color: $color-black;
+  translate: 0 -100%;
+
+  &:focus {
+    translate: 0 0;
+  }
+}

@@ -1,0 +1,153 @@
+// =============================================================
+// c-site-nav：サイト全体のメニュー
+// 使う場所：フッター（src/partials/footer.html）と SP ドロワー（header.html）
+// Figma：footer_pc のリンク群 / footer_sp の menu
+// - 基本（SP）：1 列。項目ごとに区切り線、＋ボタンで下層を開閉
+// - フッター内かつ 1280px 以上：4 列。下層リンクは常に表示し、＋ボタンは隠す
+// =============================================================
+@use '../../foundation' as *;
+
+// 各項目の頭に付く赤い点
+%c-site-nav-dot {
+  &::before {
+    flex-shrink: 0;
+    width: rem(4);
+    height: rem(4);
+    content: '';
+    background-color: $color-red;
+    border-radius: 50%;
+  }
+}
+
+.c-site-nav {
+  color: $color-white;
+
+  &__column {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__item {
+    padding: rem(16) rem(20);
+    border-bottom: 1px solid $color-white-line;
+  }
+
+  // 一番上の項目は上の余白なし（Figma: 先頭の区切り線は非表示）
+  &__column:first-child &__item:first-child {
+    padding-top: 0;
+  }
+
+  &__head {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__link {
+    @extend %c-site-nav-dot;
+
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    font-size: rem(14);
+    text-decoration: none;
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+
+  // ＋ボタン（開くと − になる）
+  &__toggle {
+    position: relative;
+    flex-shrink: 0;
+    width: rem(33);
+    height: rem(33);
+    margin: rem(-6) rem(-10) rem(-6) 0;
+    background: none;
+    border: 0;
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: rem(13);
+      height: 1px;
+      content: '';
+      background-color: $color-white;
+      translate: -50% -50%;
+      transition: rotate $duration-base;
+    }
+
+    &::after {
+      rotate: 90deg;
+    }
+
+    &[aria-expanded='true']::after {
+      rotate: 0deg;
+    }
+  }
+
+  &__sub {
+    display: none;
+    padding: rem(12) 0 0 rem(14);
+    margin: 0;
+    list-style: none;
+  }
+
+  &__item.is-open &__sub {
+    display: grid;
+    gap: rem(12);
+  }
+
+  &__sub-link {
+    font-size: rem(14);
+    line-height: 1.6;
+    text-decoration: none;
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+
+  // ---- フッター内の PC 表示 ----
+  @include mq('xl') {
+    .l-footer & {
+      display: flex;
+      gap: rem(30);
+      justify-content: space-between;
+      white-space: nowrap;
+
+      &__column {
+        display: flex;
+        flex-direction: column;
+        gap: rem(28);
+      }
+
+      &__item,
+      &__column:first-child &__item:first-child {
+        padding: 0;
+        border: 0;
+      }
+
+      &__link {
+        gap: rem(8);
+        font-size: rem(16);
+        line-height: 1.6;
+      }
+
+      &__toggle {
+        display: none;
+      }
+
+      &__sub {
+        display: grid;
+        gap: rem(12);
+        padding: rem(16) rem(12) 0;
+      }
+    }
+  }
+}

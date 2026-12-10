@@ -12,7 +12,7 @@
 
 ## npm（開発用）
 
-Vite、Sass、Prettier、Stylelint、ESLint、@wordpress/env。
+Vite、Sass、Prettier、Stylelint、ESLint、@wordpress/env、wrangler（確認用プレビューサイトを Cloudflare に公開するため。`docs/preview.md`）。
 `package.json` の `overrides` で `ws` を修正版に固定している（@wordpress/env が古い版に依存していたため）。@wordpress/env 側が更新されたら外す。
 
 ## WordPress プラグイン（予定）

@@ -1,0 +1,14 @@
+// Cloudflare Workers の設定（確認用プレビューサイトの公開に使う）
+// 静的ファイルだけを配信するので、Worker のスクリプト（main）は置かない。
+// 手順と運用ルールは docs/preview.md を参照。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "technoquartz-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // npm run build の出力先（vite.config.js の outDir と合わせる）
+    "directory": "./dist",
+  },
+  // PR・ブランチごとのプレビューURLを有効にする（中身は本番と同じ設定で良いので空）
+  "previews": {},
+}

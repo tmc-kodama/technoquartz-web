@@ -1,0 +1,113 @@
+// =============================================================
+// p-privacy：プライバシーポリシー（/privacy/）
+// Figma：プライバシーポリシー_pc 759:12187 / _sp 778:28336
+// 導入文 → 番号付きの条項 7 つ → お問い合わせの案内
+// =============================================================
+@use '../../foundation' as *;
+
+.p-privacy {
+  padding-block: rem(80);
+  background-color: $color-light-gray;
+
+  @include mq('lg') {
+    padding-block: rem(100);
+  }
+
+  // 本文は読みやすい幅に絞る（Figma：960px）
+  &__inner {
+    display: grid;
+    gap: rem(40);
+    max-width: calc(#{rem(960)} + #{rem(40)} * 2); // l-container の左右の余白を足す
+
+    @include mq('lg') {
+      gap: rem(50);
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+  }
+
+  // 条項の一覧
+  &__items {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: 1px solid $color-dark-gray;
+  }
+
+  &__item {
+    position: relative;
+    display: grid;
+    gap: rem(14);
+    padding-block: rem(30);
+    border-bottom: 1px solid $color-line-gray;
+
+    // PC は番号を左に置き、見出し・本文を右に揃える（番号の幅 36px ＋間隔 30px。__num の文字サイズを変えたらここも直す）
+    @include mq('lg') {
+      padding: rem(40) 0 rem(40) rem(66);
+    }
+  }
+
+  &__title {
+    display: flex;
+    gap: rem(14);
+    align-items: baseline;
+    margin: 0;
+    font-size: fluid(18, 22);
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__num {
+    font-family: $font-family-en;
+    font-size: fluid(26, 32);
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    color: $color-red;
+
+    @include mq('lg') {
+      position: absolute;
+      top: rem(40);
+      left: 0;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: rem(16);
+    line-height: 2;
+  }
+
+  // 補足の箇条書き（少し小さく、濃いグレー）
+  &__notes {
+    display: grid;
+    gap: rem(10);
+    padding: 0 0 0 rem(16);
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.9;
+    color: $color-dark-gray;
+    list-style-type: disc; // <ol> の中の <ul> はブラウザ標準だと白丸になるため、黒丸に揃える
+  }
+
+  &__note::marker {
+    font-size: 0.8em;
+    color: $color-black;
+  }
+
+  // お問い合わせの案内（グレーの箱）
+  &__contact {
+    padding: rem(30) rem(20);
+    margin: 0;
+    font-size: rem(15);
+    line-height: 1.9;
+    background-color: $color-light-gray1;
+
+    @include mq('lg') {
+      padding: rem(24) rem(40);
+    }
+  }
+}

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>事業紹介｜テクノクオーツ株式会社</title>
+    <meta
+      name="description"
+      content="テクノクオーツの事業紹介。熱酸化から洗浄まで、半導体製造の各プロセスで使われる石英ガラス・シリコン部品と、洗浄・表面処理・分析評価のソリューションをご紹介します。"
+    />
+    <script type="module" src="@/js/main.js"></script>
+  </head>
+  <body data-category="business">
+    <!-- 事業紹介トップ（Figma: 事業紹介トップ_pc 759:18485 / _sp 756:14928） -->
+    <!-- SP デザインにある「OUR BUSINESS」「MATERIAL」は PC デザインに無いため、PC に合わせて入れていない（PR で確認） -->
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ページ見出し -->
+      <div class="c-page-hero">
+        <img
+          class="c-page-hero__image"
+          src="@/images/business/hero.webp"
+          alt=""
+          width="1600"
+          height="460"
+          fetchpriority="high"
+        />
+        <div class="l-container c-page-hero__container">
+          <h1 class="c-page-hero__title">
+            <span class="c-page-hero__title-en" lang="en">SERVICES</span>
+            <span class="c-page-hero__title-ja">事業紹介</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- 対象プロセス一覧：タブで 9 工程を切り替える（js/modules/tabs.js） -->
+      <section class="p-business-process" aria-labelledby="process-title">
+        <div class="l-container p-business-process__inner">
+          <div class="p-business-process__head">
+            <h2 class="c-section-title c-section-title--center" id="process-title">
+              <span class="c-section-title__en" lang="en">PROCESS</span>
+              <span class="c-section-title__ja">対象プロセス一覧（全9工程）</span>
+            </h2>
+            <p class="p-business-process__lead">
+              タブを切り替えて、各工程の詳細をご確認いただけます。
+            </p>
+          </div>
+
+          <div class="p-business-process__body js-tabs">
+            <!-- SP はタブが画面に収まらないため、横にスクロールさせる -->
+            <div class="p-business-process__tabs js-tabs-list" aria-label="対象プロセス">
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-01"
+                type="button"
+                aria-controls="process-01"
+                data-label="01 熱酸化"
+              >
+                <span class="p-business-process__tab-num" lang="en">01</span
+                ><span class="p-business-process__tab-name">熱酸化</span>
+              </button>
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-02"
+                type="button"
+                aria-controls="process-02"
+                data-label="02 成膜"
+              >
+                <span class="p-business-process__tab-num" lang="en">02</span
+                ><span class="p-business-process__tab-name">成膜</span>
+              </button>
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-03"
+                type="button"
+                aria-controls="process-03"
+                data-label="03 レジスト・露光・現像"
+              >
+                <span class="p-business-process__tab-num" lang="en">03</span
+                ><span class="p-business-process__tab-name">レジスト・<br />露光・現像</span>
+              </button>
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-04"
+                type="button"
+                aria-controls="process-04"
+                data-label="04 エッチング"
+              >
+                <span class="p-business-process__tab-num" lang="en">04</span
+                ><span class="p-business-process__tab-name">エッチング</span>
+              </button>
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-05"
+                type="button"
+                aria-controls="process-05"
+                data-label="05 アッシャー"
+              >
+                <span class="p-business-process__tab-num" lang="en">05</span
+                ><span class="p-business-process__tab-name">アッシャー</span>
+              </button>
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-06"
+                type="button"
+                aria-controls="process-06"
+                data-label="06 イオン注入"
+              >
+                <span class="p-business-process__tab-num" lang="en">06</span
+                ><span class="p-business-process__tab-name">イオン注入</span>
+              </button>
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-07"
+                type="button"
+                aria-controls="process-07"
+                data-label="07 アニール・活性化"
+              >
+                <span class="p-business-process__tab-num" lang="en">07</span
+                ><span class="p-business-process__tab-name">アニール・<br />活性化</span>
+              </button>
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-08"
+                type="button"
+                aria-controls="process-08"
+                data-label="08 CMP"
+              >
+                <span class="p-business-process__tab-num" lang="en">08</span
+                ><span class="p-business-process__tab-name">CMP</span>
+              </button>
+              <button
+                class="p-business-process__tab js-tabs-tab"
+                id="process-tab-09"
+                type="button"
+                aria-controls="process-09"
+                data-label="09 洗浄"
+              >
+                <span class="p-business-process__tab-num" lang="en">09</span
+                ><span class="p-business-process__tab-name">洗浄</span>
+              </button>
+            </div>
+
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-01"
+              aria-labelledby="process-tab-01"
+            >
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">01</span
+                  ><span class="p-business-process__name">熱酸化</span>
+                </h3>
+                <p class="p-business-process__desc">
+                  シリコンウェハの表面を高温の酸素・水蒸気雰囲気で酸化させ、絶縁膜となる酸化膜（SiO<sub>2</sub>）を形成する工程です。
+                </p>
+              </div>
+              <div class="p-business-process__group">
+                <h4 class="c-dot-heading">熱酸化で使用している取扱装置</h4>
+                <ul class="p-business-process__equipment" role="list">
+                  <li class="p-business-equipment">
+                    <img
+                      class="p-business-equipment__image"
+                      src="@/images/business/equipment-vertical.webp"
+                      alt=""
+                      width="1140"
+                      height="854"
+                      loading="lazy"
+                    />
+                    <div class="p-business-equipment__body">
+                      <p class="p-business-equipment__en" lang="en">VERTICAL FURNACE</p>
+                      <h5 class="p-business-equipment__name">縦型拡散炉</h5>
+                      <p class="p-business-equipment__text">
+                        ウェハを縦方向に多数枚積載して処理する、量産ラインの主流装置です。
+                      </p>
+                    </div>
+                  </li>
+                  <li class="p-business-equipment">
+                    <img
+                      class="p-business-equipment__image"
+                      src="@/images/business/equipment-horizontal.webp"
+                      alt=""
+                      width="1140"
+                      height="854"
+                      loading="lazy"
+                    />
+                    <div class="p-business-equipment__body">
+                      <p class="p-business-equipment__en" lang="en">HORIZONTAL FURNACE</p>
+                      <h5 class="p-business-equipment__name">横型拡散炉</h5>
+                      <p class="p-business-equipment__text">
+                        ウェハを横方向に並べて炉内へ挿入する、研究開発・少量生産向けの装置です。
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="p-business-process__group">
+                <h4 class="c-dot-heading">熱酸化で使用される弊社加工品の例</h4>
+                <ul class="p-business-process__products" role="list">
+                  <li class="p-business-product">
+                    <img
+                      class="p-business-product__image"
+                      src="@/images/business/product-quartz-boat.webp"
+                      alt=""
+                      width="592"
+                      height="448"
+                      loading="lazy"
+                    />
+                    <div class="p-business-product__body">
+                      <h5 class="p-business-product__name">石英ボート</h5>
+                      <p class="p-business-product__text">
+                        ウェハを多数枚保持し、炉内へ搬送するための治具です。
+                      </p>
+                      <span class="c-tag p-business-product__tag"
+                        >使用装置：縦型拡散炉・横型拡散炉</span
+                      >
+                    </div>
+                  </li>
+                  <li class="p-business-product">
+                    <img
+                      class="p-business-product__image"
+                      src="@/images/business/product-thermocouple-tube.webp"
+                      alt=""
+                      width="592"
+                      height="448"
+                      loading="lazy"
+                    />
+                    <div class="p-business-product__body">
+                      <h5 class="p-business-product__name">熱電対保護管</h5>
+                      <p class="p-business-product__text">
+                        炉内温度を安定して計測するための保護部品です。
+                      </p>
+                      <span class="c-tag p-business-product__tag">使用装置：横型拡散炉</span>
+                    </div>
+                  </li>
+                  <li class="p-business-product">
+                    <img
+                      class="p-business-product__image"
+                      src="@/images/business/product-furnace-jig.webp"
+                      alt=""
+                      width="592"
+                      height="448"
+                      loading="lazy"
+                    />
+                    <div class="p-business-product__body">
+                      <h5 class="p-business-product__name">炉内治具</h5>
+                      <p class="p-business-product__text">
+                        高温環境下でウェハ・部材を支持する治具一式です。
+                      </p>
+                      <span class="c-tag p-business-product__tag"
+                        >使用装置：縦型拡散炉・横型拡散炉</span
+                      >
+                    </div>
+                  </li>
+                  <li class="p-business-product">
+                    <img
+                      class="p-business-product__image"
+                      src="@/images/business/product-reaction-tube.webp"
+                      alt=""
+                      width="592"
+                      height="448"
+                      loading="lazy"
+                    />
+                    <div class="p-business-product__body">
+                      <h5 class="p-business-product__name">石英反応管（炉心管）</h5>
+                      <p class="p-business-product__text">
+                        ウェハを収める炉の中心部。高温でも変形しにくい石英ガラスで製作します。
+                      </p>
+                      <span class="c-tag p-business-product__tag">使用装置：縦型拡散炉</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-02"
+              aria-labelledby="process-tab-02"
+            >
+              <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">02</span
+                  ><span class="p-business-process__name">成膜</span>
+                </h3>
+              </div>
+            </div>
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-03"
+              aria-labelledby="process-tab-03"
+            >
+              <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">03</span
+                  ><span class="p-business-process__name">レジスト・露光・現像</span>
+                </h3>
+              </div>
+            </div>
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-04"
+              aria-labelledby="process-tab-04"
+            >
+              <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">04</span
+                  ><span class="p-business-process__name">エッチング</span>
+                </h3>
+              </div>
+            </div>
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-05"
+              aria-labelledby="process-tab-05"
+            >
+              <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">05</span
+                  ><span class="p-business-process__name">アッシャー</span>
+                </h3>
+              </div>
+            </div>
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-06"
+              aria-labelledby="process-tab-06"
+            >
+              <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">06</span
+                  ><span class="p-business-process__name">イオン注入</span>
+                </h3>
+              </div>
+            </div>
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-07"
+              aria-labelledby="process-tab-07"
+            >
+              <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">07</span
+                  ><span class="p-business-process__name">アニール・活性化</span>
+                </h3>
+              </div>
+            </div>
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-08"
+              aria-labelledby="process-tab-08"
+            >
+              <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">08</span
+                  ><span class="p-business-process__name">CMP</span>
+                </h3>
+              </div>
+            </div>
+            <div
+              class="p-business-process__panel js-tabs-panel"
+              id="process-09"
+              aria-labelledby="process-tab-09"
+            >
+              <!-- 02〜09 の内容（説明・取扱装置・加工品の例）はデザイン未作成。01 と同じ組み方で追加する -->
+              <div class="p-business-process__intro">
+                <h3 class="p-business-process__title">
+                  <span class="p-business-process__num" lang="en">09</span
+                  ><span class="p-business-process__name">洗浄</span>
+                </h3>
+              </div>
+            </div>
+
+            <!-- 前後の工程へ移動する。文言・番号は JS で書き込む（JS が無い環境では表示しない） -->
+            <div class="p-business-process__pager js-tabs-pager" hidden>
+              <button
+                class="p-business-process__pager-button p-business-process__pager-button--prev js-tabs-prev"
+                type="button"
+              >
+                <span class="js-tabs-prev-label" data-prefix="前のプロセス："></span>
+              </button>
+              <p class="p-business-process__pager-count" lang="en">
+                <span class="js-tabs-current">01</span> / <span class="js-tabs-total">09</span>
+              </p>
+              <button
+                class="p-business-process__pager-button p-business-process__pager-button--next js-tabs-next"
+                type="button"
+              >
+                <span class="js-tabs-next-label" data-prefix="次のプロセス："></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ソリューションサービス -->
+      <section class="p-business-solutions" aria-labelledby="solution-title">
+        <div class="l-container p-business-solutions__inner">
+          <div class="p-business-solutions__head">
+            <h2 class="c-section-title c-section-title--center" id="solution-title">
+              <span class="c-section-title__en" lang="en">SOLUTION</span>
+              <span class="c-section-title__ja">ソリューションサービス</span>
+            </h2>
+            <p class="p-business-solutions__lead">
+              各プロセスに共通してご利用いただけるサービスです。
+            </p>
+          </div>
+          <!-- 「各種コーティング・表面処理」は下層が 2 ページ（耐プラズマ表面処理・フッ素樹脂コーティング）あるため、仮に耐プラズマ表面処理へリンクしている -->
+          <ul class="p-business-solutions__list" role="list">
+            <li>
+              <a class="p-business-solution" href="/business/cleaning/">
+                <img
+                  class="p-business-solution__image"
+                  src="@/images/business/solution-cleaning.webp"
+                  alt=""
+                  width="1120"
+                  height="720"
+                  loading="lazy"
+                />
+                <span class="p-business-solution__body">
+                  <span class="p-business-solution__name">洗浄・再生</span>
+                  <span class="p-business-solution__text"
+                    >使用を重ねた石英ガラス・シリコン部品を、素材と汚れに合わせた方法で洗浄。再生して繰り返し使える状態に戻します。</span
+                  >
+                  <span class="p-business-solution__more" aria-hidden="true">詳細を見る</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="p-business-solution" href="/business/plasma-resistant/">
+                <img
+                  class="p-business-solution__image"
+                  src="@/images/business/solution-coating.webp"
+                  alt=""
+                  width="1120"
+                  height="720"
+                  loading="lazy"
+                />
+                <span class="p-business-solution__body">
+                  <span class="p-business-solution__name">各種コーティング・表面処理</span>
+                  <span class="p-business-solution__text"
+                    >CVDイットリアによる耐プラズマ表面処理や、フッ素樹脂（PFA）コーティングで、部品の寿命と清浄性を高めます。</span
+                  >
+                  <span class="p-business-solution__more" aria-hidden="true">詳細を見る</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="p-business-solution" href="/business/analysis/">
+                <img
+                  class="p-business-solution__image"
+                  src="@/images/business/solution-analysis.webp"
+                  alt=""
+                  width="1120"
+                  height="720"
+                  loading="lazy"
+                />
+                <span class="p-business-solution__body">
+                  <span class="p-business-solution__name">各種分析・評価</span>
+                  <span class="p-business-solution__text"
+                    >元素分析や表面観察から、熱・機械・光学特性の評価まで。品質管理や試作品の評価を支えます。</span
+                  >
+                  <span class="p-business-solution__more" aria-hidden="true">詳細を見る</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 選ばれる理由・実績・事例紹介（リンク先のページはデザイン未作成のため、URL は仮） -->
+      <section class="p-business-links" aria-label="事業紹介の関連ページ">
+        <div class="l-container">
+          <ul class="p-business-links__list" role="list">
+            <li>
+              <a class="c-link-card" href="/business/reasons/">
+                <!-- 写真は未支給のため、グレーの枠のまま -->
+                <span class="c-link-card__media p-business-links__placeholder"></span>
+                <span class="c-link-card__label">選ばれる理由</span>
+              </a>
+            </li>
+            <li>
+              <a class="c-link-card" href="/business/cases/">
+                <span class="c-link-card__media"
+                  ><img
+                    class="c-link-card__image"
+                    src="@/images/business/card-results.webp"
+                    alt=""
+                    width="1160"
+                    height="652"
+                    loading="lazy"
+                /></span>
+                <span class="c-link-card__label">実績・事例紹介</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <nav class="c-breadcrumb" aria-label="現在地">
+      <ol class="c-breadcrumb__list" role="list">
+        <li class="c-breadcrumb__item"><a class="c-breadcrumb__link" href="/">TOP</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">事業紹介</li>
+      </ol>
+    </nav>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

@@ -54,6 +54,11 @@
     line-height: 1.4;
   }
 
+  // 英文の社名（TECHNO QUARTZ VIETNAM など）は長いため小さくする（Figma: 40px）
+  &__title--en {
+    font-size: fluid(28, 40);
+  }
+
   &__text {
     margin: rem(30) 0 0;
     font-size: fluid(14, 16);

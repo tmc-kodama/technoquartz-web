@@ -28,6 +28,8 @@ $color-layer-buffer: #d9d9d9;
 $color-layer-quartz: #e8eef5;
 $color-white: #fff;
 $color-white-line: rgb(255 255 255 / 10%); // 濃色背景上の区切り線
+$color-overlay-caption: rgb(34 34 34 / 60%); // 写真に重ねる説明の帯（トップページの蔵王工場）
+$color-light-band: rgb(255 255 255 / 60%); // 背景にかかる白い光の帯の始まり（トップページ）
 $color-red: #fb1730;
 $color-navy: #20222a; // Figma: 20222A
 $color-gradient-end: #5c5c5c; // 英字見出しのグラデーション終点（Figma: gradation_dark）
@@ -91,6 +93,7 @@ $breakpoints: (
 $design-width-pc: 1600px; // Figma PC フレーム幅
 $design-width-sp: 375px; // Figma SP フレーム幅
 $content-width: 1200px; // コンテンツ最大幅（Figma PC: 左右 200px 余白）
+$content-width-wide: 1320px; // トップページのコンテンツ幅（Figma PC: 左右 140px 余白）
 $header-height-sp: 3.75rem; // 60px
 $header-height-pc: 6.25rem; // 100px
 

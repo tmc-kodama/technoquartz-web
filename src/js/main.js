@@ -16,6 +16,7 @@ import { initAccordion } from './modules/accordion.js';
 import { initMapEmbed } from './modules/map-embed.js';
 import { initDisclosureGroup } from './modules/disclosure-group.js';
 import { initCardFilter } from './modules/card-filter.js';
+import { initTabs } from './modules/tabs.js';
 
 initDrawer();
 initMegaMenu();
@@ -23,3 +24,4 @@ initAccordion();
 initMapEmbed();
 initDisclosureGroup();
 initCardFilter();
+initTabs();

@@ -388,15 +388,15 @@
   }
 
   // 修飾子：--row（見出しの下にリンクだけを並べるパネル。各種方針・ガバナンス）
-  // SP は他のパネルと同じ縦 1 列。PC はリンクを等幅で横 1 列に並べ、1 つずつ上下に線を引く
+  // SP は他のパネルと同じ縦 1 列。PC はリンクを等幅で横に並べ、1 つずつ上下に線を引く
   &__links--row {
     margin-top: rem(20);
 
     @include mq('lg') {
+      // 1 列 220px 以上を保つ。1600px 幅では 4 本でも 1 行に収まり、狭い PC 幅では折り返す
       display: grid;
-      grid-auto-columns: minmax(0, 1fr);
-      grid-auto-flow: column;
-      column-gap: rem(40);
+      grid-template-columns: repeat(auto-fit, minmax(rem(220), 1fr));
+      gap: rem(20) rem(40);
       margin-top: rem(40);
       border-top: 0;
     }

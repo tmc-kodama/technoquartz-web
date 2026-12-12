@@ -147,28 +147,29 @@
                 </button>
               </div>
             </article>
-            <!-- 各種方針のパネルは Figma に無いため、サイトメニューの構成から仮で作っている -->
+            <!-- 各種方針・ガバナンスのパネルは、リンクを PC で横 1 列に並べる（--row） -->
             <div class="p-approach-panel p-approach-panel--col1" id="approach-policy-panel" hidden>
               <p class="p-approach-panel__title">各種方針</p>
-              <div class="p-approach-panel__groups">
-                <ul class="p-approach-panel__links" role="list">
-                  <li class="p-approach-panel__link-item">
-                    <a class="c-arrow-link" href="/sustainability/policy/basic/">各種方針</a>
-                  </li>
-                  <li class="p-approach-panel__link-item">
-                    <a class="c-arrow-link" href="/sustainability/policy/basic/">基本方針</a>
-                  </li>
-                  <li class="p-approach-panel__link-item">
-                    <a class="c-arrow-link" href="/sustainability/policy/environment/">環境方針</a>
-                  </li>
-                  <li class="p-approach-panel__link-item">
-                    <a class="c-arrow-link" href="/sustainability/policy/procurement/">調達方針</a>
-                  </li>
-                  <li class="p-approach-panel__link-item">
-                    <a class="c-arrow-link" href="/sustainability/policy/quality/">品質方針</a>
-                  </li>
-                </ul>
-              </div>
+              <ul class="p-approach-panel__links p-approach-panel__links--row" role="list">
+                <li class="p-approach-panel__link-item">
+                  <a class="c-arrow-link" href="/sustainability/policy/basic/"
+                    >サステナビリティ基本方針</a
+                  >
+                </li>
+                <li class="p-approach-panel__link-item">
+                  <a class="c-arrow-link" href="/sustainability/policy/environment/"
+                    >環境方針（ISO14001）</a
+                  >
+                </li>
+                <li class="p-approach-panel__link-item">
+                  <a class="c-arrow-link" href="/sustainability/policy/quality/"
+                    >品質方針（ISO9001）</a
+                  >
+                </li>
+                <li class="p-approach-panel__link-item">
+                  <a class="c-arrow-link" href="/sustainability/policy/procurement/">調達方針</a>
+                </li>
+              </ul>
             </div>
 
             <!-- 環境（下層は 1 ページのため、パネルではなく直接リンク） -->
@@ -182,7 +183,10 @@
                   height="348"
                   loading="lazy"
                 />
-                <span class="p-approach-card__label" lang="en"
+                <span
+                  class="p-approach-card__label p-approach-card__label--esg"
+                  lang="en"
+                  aria-hidden="true"
                   ><span class="p-approach-card__label-initial">E</span>ENVIRONMENT</span
                 >
               </div>
@@ -208,7 +212,10 @@
                   height="348"
                   loading="lazy"
                 />
-                <span class="p-approach-card__label" lang="en"
+                <span
+                  class="p-approach-card__label p-approach-card__label--esg"
+                  lang="en"
+                  aria-hidden="true"
                   ><span class="p-approach-card__label-initial">S</span>SOCIAL</span
                 >
               </div>
@@ -272,7 +279,10 @@
                   height="348"
                   loading="lazy"
                 />
-                <span class="p-approach-card__label" lang="en"
+                <span
+                  class="p-approach-card__label p-approach-card__label--esg"
+                  lang="en"
+                  aria-hidden="true"
                   ><span class="p-approach-card__label-initial">G</span>GOVERNANCE</span
                 >
               </div>
@@ -291,32 +301,29 @@
                 </button>
               </div>
             </article>
-            <!-- ガバナンスのパネルは Figma に無いため、サイトメニューの構成から仮で作っている -->
             <div
               class="p-approach-panel p-approach-panel--col4"
               id="approach-governance-panel"
               hidden
             >
               <p class="p-approach-panel__title">ガバナンス</p>
-              <div class="p-approach-panel__groups">
-                <ul class="p-approach-panel__links" role="list">
-                  <li class="p-approach-panel__link-item">
-                    <a class="c-arrow-link" href="/sustainability/governance/#governance"
-                      >コーポレートガバナンス</a
-                    >
-                  </li>
-                  <li class="p-approach-panel__link-item">
-                    <a class="c-arrow-link" href="/sustainability/governance/#compliance"
-                      >コンプライアンス</a
-                    >
-                  </li>
-                  <li class="p-approach-panel__link-item">
-                    <a class="c-arrow-link" href="/sustainability/governance/#risk-management"
-                      >リスクマネジメント</a
-                    >
-                  </li>
-                </ul>
-              </div>
+              <ul class="p-approach-panel__links p-approach-panel__links--row" role="list">
+                <li class="p-approach-panel__link-item">
+                  <a class="c-arrow-link" href="/sustainability/governance/#governance"
+                    >コーポレートガバナンス</a
+                  >
+                </li>
+                <li class="p-approach-panel__link-item">
+                  <a class="c-arrow-link" href="/sustainability/governance/#compliance"
+                    >コンプライアンス</a
+                  >
+                </li>
+                <li class="p-approach-panel__link-item">
+                  <a class="c-arrow-link" href="/sustainability/governance/#risk-management"
+                    >リスクマネジメント</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>

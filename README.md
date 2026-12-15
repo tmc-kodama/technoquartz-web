@@ -12,6 +12,7 @@
 | [docs/pages.md](./docs/pages.md)           | 画面一覧と Figma の対応、実装状況                             |
 | [docs/components.md](./docs/components.md) | 部品一覧                                                      |
 | [docs/plugins.md](./docs/plugins.md)       | 利用ライブラリ・プラグイン一覧                                |
+| [docs/wordpress.md](./docs/wordpress.md)   | WordPress 化の仕様（投稿タイプ・編集範囲・URL など）          |
 
 ## 必要なもの
 
